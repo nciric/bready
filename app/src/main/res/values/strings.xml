@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bready</string>
+
+    <!-- Navigation & Top Menu -->
+    <string name="nav_recipes">Recipes</string>
+    <string name="nav_timer">Timer</string>
+    <string name="menu_more_options">More options</string>
+    <string name="menu_export_json">Export Recipes (JSON)</string>
+    <string name="menu_import_json">Import Recipes (JSON)</string>
+    <string name="action_back">Back</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_clone">Clone Recipe</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Recipe List -->
+    <string name="recipe_list_title">Bread Recipes</string>
+    <string name="recipe_list_empty_title">No recipes yet</string>
+    <string name="recipe_list_empty_subtitle">Tap + to create your first sourdough or bread formula.</string>
+    <string name="action_new_recipe">New Recipe</string>
+    <string name="recipe_summary_format">%1$dg dough · %2$d ingredients · %3$d steps</string>
+    <string name="recipe_hydration_badge">Hydration %1$s</string>
+    <string name="recipe_flour_badge">Flour %1$dg</string>
+    <string name="delete_recipe_title">Delete recipe?</string>
+    <string name="delete_recipe_message">Are you sure you want to delete \"%1$s\"? This cannot be undone.</string>
+    <string name="recipe_cloned_message">Cloned \"%1$s\"</string>
+    <string name="recipe_deleted_message">Deleted \"%1$s\"</string>
+    <string name="recipe_copy_name_format">%1$s (Copy)</string>
+
+    <!-- Recipe Detail & Non-Destructive Scaler -->
+    <string name="recipe_detail_title">Recipe Details</string>
+    <string name="recipe_not_found">Recipe not found.</string>
+    <string name="section_notes">Notes</string>
+    <string name="section_no_notes">No bake notes yet.</string>
+    <string name="section_loaf_scaler">Loaf Scaler</string>
+    <string name="scaler_subtitle">Preview scaled weights without modifying your saved formula.</string>
+    <string name="scaler_base_weight">Base Dough Weight: %1$s g</string>
+    <string name="scaler_scale_factor">Scale: %1$.2fx</string>
+    <string name="scaler_target_weight_label">Target Dough Weight (g)</string>
+    <string name="scaler_reset_1x">Reset to 1x</string>
+    <string name="scaler_save_new">Save Scaled as New Recipe</string>
+    <string name="scaler_preset_half">0.5x</string>
+    <string name="scaler_preset_1x">1x</string>
+    <string name="scaler_preset_1_5x">1.5x</string>
+    <string name="scaler_preset_2x">2x</string>
+    <string name="scaled_recipe_name_format">%1$s (%2$sg)</string>
+    <string name="scaled_recipe_saved_message">Saved scaled recipe \"%1$s\"</string>
+    <string name="section_ingredients">Ingredients &amp; Baker\'s %</string>
+    <string name="label_total_flour">Total Flour: %1$s g</string>
+    <string name="label_flour_tag">Flour</string>
+    <string name="label_zero_flour_warning">No flour marked — baker\'s percentages unavailable</string>
+    <string name="bakers_pct_unavailable">—</string>
+    <string name="weight_grams_format">%1$s g</string>
+    <string name="weight_base_hint">(base %1$s g)</string>
+    <string name="section_schedule">Baking Schedule</string>
+    <string name="step_duration_minutes">%1$d min</string>
+    <string name="step_duration_hours_minutes">%1$dh %2$dm</string>
+    <string name="action_start_timer">Start Timer</string>
+    <string name="step_order_format">Step %1$d</string>
+
+    <!-- Recipe Create / Edit -->
+    <string name="recipe_create_title">New Recipe</string>
+    <string name="recipe_edit_title">Edit Recipe</string>
+    <string name="field_recipe_name">Recipe Name</string>
+    <string name="field_recipe_notes">Notes &amp; Bake Log</string>
+    <string name="label_live_totals">Live Formula Summary</string>
+    <string name="label_total_dough_grams">Total Dough: %1$s g</string>
+    <string name="action_add_ingredient">Add Ingredient</string>
+    <string name="field_ingredient_name">Ingredient</string>
+    <string name="field_weight_grams">Weight (g)</string>
+    <string name="label_is_flour">Flour</string>
+    <string name="label_bakers_pct_short">Baker\'s %</string>
+    <string name="action_remove_ingredient">Remove ingredient</string>
+    <string name="action_add_step">Add Schedule Step</string>
+    <string name="field_stage_name">Stage Name</string>
+    <string name="field_duration_minutes">Duration (min)</string>
+    <string name="field_step_notes">Stage Instructions / Notes</string>
+    <string name="action_move_up">Move up</string>
+    <string name="action_move_down">Move down</string>
+    <string name="action_remove_step">Remove step</string>
+    <string name="validation_name_required">Please enter a recipe name.</string>
+    <string name="validation_ingredient_required">Add at least one named ingredient with weight &gt; 0.</string>
+    <string name="recipe_saved_message">Recipe saved</string>
+
+    <!-- Smart Stage Timer -->
+    <string name="timer_title">Bake Stage Timer</string>
+    <string name="timer_active_banner">Active Timer: %1$s · %2$s left</string>
+    <string name="timer_overtime_banner">Timer Done: %1$s · +%2$s overtime</string>
+    <string name="timer_no_active">No active timer</string>
+    <string name="timer_setup_subtitle">Start a custom timer or tap Start Timer on any recipe step.</string>
+    <string name="timer_stage_name_label">Stage Name</string>
+    <string name="timer_default_custom_stage">Custom Bake Stage</string>
+    <string name="timer_duration_label">Planned Duration (minutes)</string>
+    <string name="timer_start_button">Start Stage Timer</string>
+    <string name="timer_remaining_label">Time Remaining</string>
+    <string name="timer_overtime_label">Overtime</string>
+    <string name="timer_elapsed_label">Total Elapsed Time</string>
+    <string name="timer_planned_plus_added">Planned: %1$d min · Added: +%2$d min</string>
+    <string name="timer_add_15m">+15m</string>
+    <string name="timer_add_30m">+30m</string>
+    <string name="timer_finish_and_log">Finish &amp; Log Stage</string>
+    <string name="timer_cancel_button">Discard Timer</string>
+    <string name="timer_linked_recipe">Linked Recipe: %1$s</string>
+    <string name="timer_notification_permission_rationale">Enable notifications to receive an alert when a baking stage finishes.</string>
+    <string name="timer_enable_notifications">Allow Notifications</string>
+    <string name="timer_exact_alarm_fallback_note">Using battery-friendly alarm scheduling; exact alarms are restricted in system settings.</string>
+    <string name="timer_logged_message">Logged \"%1$s\" (%2$d min elapsed)</string>
+    <string name="timer_finished_standalone">Finished \"%1$s\" (%2$d min elapsed)</string>
+    <string name="timer_bake_log_entry">[%1$s] %2$s: %3$d min actual (planned %4$d min, +%5$d min added)</string>
+    <string name="timer_step_log_entry">[%1$s] Actual: %2$d min (+%3$d min added)</string>
+
+    <!-- Timer Notifications -->
+    <string name="notification_channel_name">Baking Stage Alarms</string>
+    <string name="notification_channel_description">Alerts when a bread-baking stage timer reaches its target time.</string>
+    <string name="notification_timer_title">Stage Complete: %1$s</string>
+    <string name="notification_timer_body">Planned baking stage time reached. Tap to check elapsed time or add more time.</string>
+
+    <!-- JSON Backup & Restore -->
+    <string name="export_default_filename">bready-recipes-backup.json</string>
+    <string name="export_success">Exported %1$d recipes to JSON</string>
+    <string name="export_error">Failed to export recipes: %1$s</string>
+    <string name="import_success">Imported %1$d recipes from JSON</string>
+    <string name="import_error">Failed to import JSON: %1$s</string>
+    <string name="import_empty_error">The selected JSON file contains no recipes.</string>
+
+    <!-- Pre-Seeded Starter Recipes -->
+    <string name="seed_recipe1_name" formatted="false">100% Home-Milled Whole Wheat Sourdough</string>
+    <string name="seed_recipe1_notes" formatted="false">Total dough weight: 1505g. True hydration including 100% hydration starter is 79.5%. Ambient kitchen temp: 19–21°C.</string>
+    <string name="seed_recipe2_name" formatted="false">60/40 Whole Wheat &amp; White Sourdough</string>
+    <string name="seed_recipe2_notes" formatted="false">60% home-milled whole wheat / 40% white flour variant with adjusted hydration (540g water). Total dough weight: 1465g.</string>
+
+    <string name="seed_ing_whole_wheat">Home-Milled Whole Wheat Flour</string>
+    <string name="seed_ing_white_flour">White Flour</string>
+    <string name="seed_ing_water">Water</string>
+    <string name="seed_ing_starter" formatted="false">Active Sourdough Starter (100% hydration)</string>
+    <string name="seed_ing_salt">Salt</string>
+
+    <string name="seed_step1_name">Feed Starter (Build Levain)</string>
+    <string name="seed_step1_notes">Take 20g seed starter from fridge. Mix with 80g fresh-milled flour + 80g warm water (20–24°C, target 26–28°C mix temp; 180g total). Peaks in ~4.5–5.5h at 19–21°C.</string>
+
+    <string name="seed_step2_name">Mill Flour &amp; Start Autolyse</string>
+    <string name="seed_step2_notes">Mill flour berries. Mix flour + cool/room-temp water (18–20°C) on Mixer Speed 2 (Fwd/Rev) just until all dry flour is scooped from bottom; rest covered for 60 min.</string>
+
+    <string name="seed_step3_name">Final Mix (Add Starter &amp; Salt)</string>
+    <string name="seed_step3_notes">Add 160g peaked starter + 15g salt to autolysed dough. Mixer Speed 6–7 for 4–6 min (DDT 23–24°C, 26°C max). Stop as soon as dough clears bowl sides (\'pumpkin\' stage). Save remaining 20g starter in fridge unfed.</string>
+
+    <string name="seed_step4_name">Hands-Off Bulk Fermentation</string>
+    <string name="seed_step4_notes" formatted="false">Transfer dough to lightly oiled straight-sided tub. Leave untouched on counter at 19–21°C. No manual folding needed. Cap at 30–35% volume rise (~4.5–5 hrs) to prevent overproofing.</string>
+
+    <string name="seed_step5_name">Shape &amp; Cold Retard</string>
+    <string name="seed_step5_notes">Gently turn out dough, shape without degassing, place in banneton, and put in fridge (~4°C coldest lower/back shelf) for 14–15 hours overnight.</string>
+
+    <string name="seed_step6_name">Preheat Oven &amp; Cloche</string>
+    <string name="seed_step6_notes">Place cloche in oven and preheat thoroughly to 500°F (260°C) for 30–45 min so cloche fully saturates with heat.</string>
+
+    <string name="seed_step7_name">Bake Covered</string>
+    <string name="seed_step7_notes">Take cold dough straight from fridge (do not let warm up on counter), score, load into hot cloche, drop oven temp to 430°F (220°C), and bake 20 min covered.</string>
+
+    <string name="seed_step8_name">Bake Uncovered &amp; Cool</string>
+    <string name="seed_step8_notes">Remove cloche lid and bake at 430°F (220°C) for 13–15 min uncovered until deep golden brown. Cool completely on wire rack before slicing.</string>
+</resources>

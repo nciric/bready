@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bready</string>
+
+    <!-- Navigare și meniu superior -->
+    <string name="nav_recipes">Rețete</string>
+    <string name="nav_timer">Cronometru</string>
+    <string name="menu_more_options">Mai multe opțiuni</string>
+    <string name="menu_export_json">Exportă rețete (JSON)</string>
+    <string name="menu_import_json">Importă rețete (JSON)</string>
+    <string name="action_back">Înapoi</string>
+    <string name="action_save">Salvează</string>
+    <string name="action_cancel">Anulează</string>
+    <string name="action_delete">Șterge</string>
+    <string name="action_edit">Editează</string>
+    <string name="action_clone">Clonează rețeta</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Lista de rețete -->
+    <string name="recipe_list_title">Rețete de pâine</string>
+    <string name="recipe_list_empty_title">Nicio rețetă încă</string>
+    <string name="recipe_list_empty_subtitle">Atinge + pentru a crea prima ta formulă de pâine sau maia.</string>
+    <string name="action_new_recipe">Rețetă nouă</string>
+    <string name="recipe_summary_format">%1$dg aluat · %2$d ingrediente · %3$d pași</string>
+    <string name="recipe_hydration_badge">Hidratare %1$s</string>
+    <string name="recipe_flour_badge">Făină %1$dg</string>
+    <string name="delete_recipe_title">Ștergi rețeta?</string>
+    <string name="delete_recipe_message">Sigur vrei să ștergi \"%1$s\"? Această acțiune nu poate fi anulată.</string>
+    <string name="recipe_cloned_message">Clonată \"%1$s\"</string>
+    <string name="recipe_deleted_message">Ștearsă \"%1$s\"</string>
+    <string name="recipe_copy_name_format">%1$s (Copie)</string>
+
+    <!-- Detalii rețetă și scalare -->
+    <string name="recipe_detail_title">Detalii rețetă</string>
+    <string name="recipe_not_found">Rețeta nu a fost găsită.</string>
+    <string name="section_notes">Note</string>
+    <string name="section_no_notes">Încă nu există note de coacere.</string>
+    <string name="section_loaf_scaler">Scalare pâine</string>
+    <string name="scaler_subtitle">Previzualizează greutățile scalate fără a modifica formula salvată.</string>
+    <string name="scaler_base_weight">Greutate de bază a aluatului: %1$s g</string>
+    <string name="scaler_scale_factor">Scară: %1$.2fx</string>
+    <string name="scaler_target_weight_label">Greutate țintă a aluatului (g)</string>
+    <string name="scaler_reset_1x">Resetează la 1x</string>
+    <string name="scaler_save_new">Salvează scalarea ca rețetă nouă</string>
+    <string name="scaler_preset_half">0.5x</string>
+    <string name="scaler_preset_1x">1x</string>
+    <string name="scaler_preset_1_5x">1.5x</string>
+    <string name="scaler_preset_2x">2x</string>
+    <string name="scaled_recipe_name_format">%1$s (%2$sg)</string>
+    <string name="scaled_recipe_saved_message">Rețetă scalată salvată \"%1$s\"</string>
+    <string name="section_ingredients">Ingrediente și % brutarului</string>
+    <string name="label_total_flour">Total făină: %1$s g</string>
+    <string name="label_flour_tag">Făină</string>
+    <string name="label_zero_flour_warning">Nicio făină marcată — procentele brutarului nu sunt disponibile</string>
+    <string name="bakers_pct_unavailable">—</string>
+    <string name="weight_grams_format">%1$s g</string>
+    <string name="weight_base_hint">(bază %1$s g)</string>
+    <string name="section_schedule">Program de coacere</string>
+    <string name="step_duration_minutes">%1$d min</string>
+    <string name="step_duration_hours_minutes">%1$dh %2$dm</string>
+    <string name="action_start_timer">Pornește cronometrul</string>
+    <string name="step_order_format">Pasul %1$d</string>
+
+    <!-- Creare / Editare rețetă -->
+    <string name="recipe_create_title">Rețetă nouă</string>
+    <string name="recipe_edit_title">Editează rețeta</string>
+    <string name="field_recipe_name">Numele rețetei</string>
+    <string name="field_recipe_notes">Note și jurnal de coacere</string>
+    <string name="label_live_totals">Rezumat formulă live</string>
+    <string name="label_total_dough_grams">Total aluat: %1$s g</string>
+    <string name="action_add_ingredient">Adaugă ingredient</string>
+    <string name="field_ingredient_name">Ingredient</string>
+    <string name="field_weight_grams">Greutate (g)</string>
+    <string name="label_is_flour">Făină</string>
+    <string name="label_bakers_pct_short">% brutar</string>
+    <string name="action_remove_ingredient">Elimină ingredientul</string>
+    <string name="action_add_step">Adaugă pas</string>
+    <string name="field_stage_name">Numele etapei</string>
+    <string name="field_duration_minutes">Durată (min)</string>
+    <string name="field_step_notes">Instrucțiuni / note etapă</string>
+    <string name="action_move_up">Mută sus</string>
+    <string name="action_move_down">Mută jos</string>
+    <string name="action_remove_step">Elimină pasul</string>
+    <string name="validation_name_required">Te rog introdu numele rețetei.</string>
+    <string name="validation_ingredient_required">Adaugă cel puțin un ingredient cu nume și greutate &gt; 0.</string>
+    <string name="recipe_saved_message">Rețetă salvată</string>
+
+    <!-- Cronometru inteligent de etapă -->
+    <string name="timer_title">Cronometru etapă de coacere</string>
+    <string name="timer_active_banner">Cronometru activ: %1$s · %2$s rămas</string>
+    <string name="timer_overtime_banner">Cronometru terminat: %1$s · +%2$s depășire</string>
+    <string name="timer_no_active">Niciun cronometru activ</string>
+    <string name="timer_setup_subtitle">Pornește un cronometru personalizat sau atinge Pornește cronometrul pe orice pas al rețetei.</string>
+    <string name="timer_stage_name_label">Numele etapei</string>
+    <string name="timer_default_custom_stage">Etapă personalizată de coacere</string>
+    <string name="timer_duration_label">Durată planificată (minute)</string>
+    <string name="timer_start_button">Pornește cronometrul etapei</string>
+    <string name="timer_remaining_label">Timp rămas</string>
+    <string name="timer_overtime_label">Depășire</string>
+    <string name="timer_elapsed_label">Timp total scurs</string>
+    <string name="timer_planned_plus_added">Planificat: %1$d min · Adăugat: +%2$d min</string>
+    <string name="timer_add_15m">+15m</string>
+    <string name="timer_add_30m">+30m</string>
+    <string name="timer_finish_and_log">Finalizează și notează etapa</string>
+    <string name="timer_cancel_button">Renunță la cronometru</string>
+    <string name="timer_linked_recipe">Rețetă asociată: %1$s</string>
+    <string name="timer_notification_permission_rationale">Activează notificările pentru a primi o alertă la finalizarea etapei de coacere.</string>
+    <string name="timer_enable_notifications">Permite notificările</string>
+    <string name="timer_exact_alarm_fallback_note">Se folosește programarea economă a alarmei; alarmele exacte sunt restricționate în setările sistemului.</string>
+    <string name="timer_logged_message">Notat \"%1$s\" (%2$d min scurse)</string>
+    <string name="timer_finished_standalone">Finalizat \"%1$s\" (%2$d min scurse)</string>
+    <string name="timer_bake_log_entry">[%1$s] %2$s: %3$d min real (planificat %4$d min, +%5$d min adăugat)</string>
+    <string name="timer_step_log_entry">[%1$s] Real: %2$d min (+%3$d min adăugat)</string>
+
+    <!-- Notificări cronometru -->
+    <string name="notification_channel_name">Alarme etape de coacere</string>
+    <string name="notification_channel_description">Alerte când cronometrul unei etape de coacere ajunge la timpul țintă.</string>
+    <string name="notification_timer_title">Etapă finalizată: %1$s</string>
+    <string name="notification_timer_body">Timpul planificat al etapei a fost atins. Atinge pentru a verifica timpul scurs sau a adăuga minute.</string>
+
+    <!-- Copie de rezervă JSON -->
+    <string name="export_default_filename">bready-retete-backup.json</string>
+    <string name="export_success">Exportate %1$d rețete în JSON</string>
+    <string name="export_error">Eroare la exportul rețetelor: %1$s</string>
+    <string name="import_success">Importate %1$d rețete din JSON</string>
+    <string name="import_error">Eroare la importul JSON: %1$s</string>
+    <string name="import_empty_error">Fișierul JSON selectat nu conține rețete.</string>
+
+    <!-- Rețete preîncărcate -->
+    <string name="seed_recipe1_name" formatted="false">Pâine cu maia 100% grâu integral măcinat acasă</string>
+    <string name="seed_recipe1_notes" formatted="false">Greutate totală aluat: 1505g. Hidratarea reală incluzând maiaua cu hidratare 100% este 79.5%. Temperatura ambientală a bucătăriei: 19–21°C.</string>
+    <string name="seed_recipe2_name" formatted="false">Pâine cu maia 60/40 grâu integral și făină albă</string>
+    <string name="seed_recipe2_notes" formatted="false">Variantă 60% grâu integral măcinat acasă / 40% făină albă cu hidratare ajustată (540g apă). Greutate totală aluat: 1465g.</string>
+
+    <string name="seed_ing_whole_wheat">Făină integrală de grâu măcinată acasă</string>
+    <string name="seed_ing_white_flour">Făină albă</string>
+    <string name="seed_ing_water">Apă</string>
+    <string name="seed_ing_starter" formatted="false">Maia activă (hidratare 100%)</string>
+    <string name="seed_ing_salt">Sare</string>
+
+    <string name="seed_step1_name">Hrănirea maielei (Pregătire levain)</string>
+    <string name="seed_step1_notes">Ia 20g maia de bază din frigider. Amestecă cu 80g făină proaspăt măcinată + 80g apă caldă (20–24°C, țintă 26–28°C temp. amestec; 180g total). Atinge vârful în ~4.5–5.5h la 19–21°C.</string>
+
+    <string name="seed_step2_name">Măcinarea făinii și începutul autolizei</string>
+    <string name="seed_step2_notes">Macină boabele de grâu. Amestecă făina + apa rece/la temperatura camerei (18–20°C) la viteza 2 a mixerului (Înainte/Înapoi) doar până când toată făina uscată este ridicată de pe fund; lasă acoperit 60 min.</string>
+
+    <string name="seed_step3_name">Frământare finală (Adăugare maia și sare)</string>
+    <string name="seed_step3_notes">Adaugă 160g maia la vârf + 15g sare peste aluatul autolizat. Mixer viteza 6–7 timp de 4–6 min (DDT 23–24°C, max 26°C). Oprește imediat ce aluatul se desprinde de pereții bolului (stadiul \'dovleac\'). Păstrează restul de 20g maia în frigider nehrănită.</string>
+
+    <string name="seed_step4_name">Fermentare în vrac fără intervenție</string>
+    <string name="seed_step4_notes" formatted="false">Transferă aluatul într-o cutie cu pereți drepți ușor unsă cu ulei. Lasă neatins pe blat la 19–21°C. Nu sunt necesare împăturiri manuale. Limitează creșterea la 30–35% în volum (~4.5–5 ore) pentru a preveni supradospirea.</string>
+
+    <string name="seed_step5_name">Modelare și dospire la rece</string>
+    <string name="seed_step5_notes">Răstoarnă ușor aluatul, modelează fără a degaza, pune în banneton și așază în frigider (~4°C cel mai rece raft de jos/spate) timp de 14–15 ore peste noapte.</string>
+
+    <string name="seed_step6_name">Preîncălzire cuptor și cloche</string>
+    <string name="seed_step6_notes">Pune vasul cloche în cuptor și preîncălzește temeinic la 500°F (260°C) timp de 30–45 min pentru ca vasul să se satureze complet cu căldură.</string>
+
+    <string name="seed_step7_name">Coacere acoperită</string>
+    <string name="seed_step7_notes">Scoate aluatul rece direct din frigider (nu îl lăsa să se încălzească pe blat), crestează, pune în vasul fierbinte, redu temperatura cuptorului la 430°F (220°C) și coace 20 min acoperit.</string>
+
+    <string name="seed_step8_name">Coacere descoperită și răcire</string>
+    <string name="seed_step8_notes">Îndepărtează capacul și coace la 430°F (220°C) timp de 13–15 min descoperit până devine auriu intens. Răcește complet pe un grătar înainte de feliere.</string>
+</resources>

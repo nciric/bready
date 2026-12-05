@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bready</string>
+
+    <!-- Navigazione e menu superiore -->
+    <string name="nav_recipes">Ricette</string>
+    <string name="nav_timer">Timer</string>
+    <string name="menu_more_options">Altre opzioni</string>
+    <string name="menu_export_json">Esporta ricette (JSON)</string>
+    <string name="menu_import_json">Importa ricette (JSON)</string>
+    <string name="action_back">Indietro</string>
+    <string name="action_save">Salva</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_edit">Modifica</string>
+    <string name="action_clone">Clona ricetta</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Lista ricette -->
+    <string name="recipe_list_title">Ricette di pane</string>
+    <string name="recipe_list_empty_title">Nessuna ricetta ancora</string>
+    <string name="recipe_list_empty_subtitle">Tocca + per creare la tua prima ricetta di lievito madre o pane.</string>
+    <string name="action_new_recipe">Nuova ricetta</string>
+    <string name="recipe_summary_format">%1$dg impasto · %2$d ingredienti · %3$d fasi</string>
+    <string name="recipe_hydration_badge">Idratazione %1$s</string>
+    <string name="recipe_flour_badge">Farina %1$dg</string>
+    <string name="delete_recipe_title">Eliminare la ricetta?</string>
+    <string name="delete_recipe_message">Sei sicuro di voler eliminare \"%1$s\"? L\'operazione non può essere annullata.</string>
+    <string name="recipe_cloned_message">Clonata \"%1$s\"</string>
+    <string name="recipe_deleted_message">Eliminata \"%1$s\"</string>
+    <string name="recipe_copy_name_format">%1$s (Copia)</string>
+
+    <!-- Dettaglio ricetta e scalatore -->
+    <string name="recipe_detail_title">Dettagli ricetta</string>
+    <string name="recipe_not_found">Ricetta non trovata.</string>
+    <string name="section_notes">Note</string>
+    <string name="section_no_notes">Nessuna nota di cottura al momento.</string>
+    <string name="section_loaf_scaler">Scalatore pagnotta</string>
+    <string name="scaler_subtitle">Visualizza i pesi scalati senza modificare la formula salvata.</string>
+    <string name="scaler_base_weight">Peso base impasto: %1$s g</string>
+    <string name="scaler_scale_factor">Scala: %1$.2fx</string>
+    <string name="scaler_target_weight_label">Peso target impasto (g)</string>
+    <string name="scaler_reset_1x">Ripristina a 1x</string>
+    <string name="scaler_save_new">Salva scalata come nuova ricetta</string>
+    <string name="scaler_preset_half">0.5x</string>
+    <string name="scaler_preset_1x">1x</string>
+    <string name="scaler_preset_1_5x">1.5x</string>
+    <string name="scaler_preset_2x">2x</string>
+    <string name="scaled_recipe_name_format">%1$s (%2$sg)</string>
+    <string name="scaled_recipe_saved_message">Ricetta scalata salvata \"%1$s\"</string>
+    <string name="section_ingredients">Ingredienti e % del panettiere</string>
+    <string name="label_total_flour">Farina totale: %1$s g</string>
+    <string name="label_flour_tag">Farina</string>
+    <string name="label_zero_flour_warning">Nessuna farina selezionata — percentuali del panettiere non disponibili</string>
+    <string name="bakers_pct_unavailable">—</string>
+    <string name="weight_grams_format">%1$s g</string>
+    <string name="weight_base_hint">(base %1$s g)</string>
+    <string name="section_schedule">Tabella di lavorazione</string>
+    <string name="step_duration_minutes">%1$d min</string>
+    <string name="step_duration_hours_minutes">%1$dh %2$dm</string>
+    <string name="action_start_timer">Avvia timer</string>
+    <string name="step_order_format">Fase %1$d</string>
+
+    <!-- Creazione / Modifica ricetta -->
+    <string name="recipe_create_title">Nuova ricetta</string>
+    <string name="recipe_edit_title">Modifica ricetta</string>
+    <string name="field_recipe_name">Nome ricetta</string>
+    <string name="field_recipe_notes">Note e diario di cottura</string>
+    <string name="label_live_totals">Riepilogo formula in tempo reale</string>
+    <string name="label_total_dough_grams">Impasto totale: %1$s g</string>
+    <string name="action_add_ingredient">Aggiungi ingrediente</string>
+    <string name="field_ingredient_name">Ingrediente</string>
+    <string name="field_weight_grams">Peso (g)</string>
+    <string name="label_is_flour">Farina</string>
+    <string name="label_bakers_pct_short">% panett.</string>
+    <string name="action_remove_ingredient">Rimuovi ingrediente</string>
+    <string name="action_add_step">Aggiungi fase</string>
+    <string name="field_stage_name">Nome fase</string>
+    <string name="field_duration_minutes">Durata (min)</string>
+    <string name="field_step_notes">Istruzioni / note fase</string>
+    <string name="action_move_up">Sposta su</string>
+    <string name="action_move_down">Sposta giù</string>
+    <string name="action_remove_step">Rimuovi fase</string>
+    <string name="validation_name_required">Inserisci un nome per la ricetta.</string>
+    <string name="validation_ingredient_required">Aggiungi almeno un ingrediente con nome e peso &gt; 0.</string>
+    <string name="recipe_saved_message">Ricetta salvata</string>
+
+    <!-- Timer intelligente delle fasi -->
+    <string name="timer_title">Timer fase di panificazione</string>
+    <string name="timer_active_banner">Timer attivo: %1$s · %2$s rimanenti</string>
+    <string name="timer_overtime_banner">Timer scaduto: %1$s · +%2$s oltre</string>
+    <string name="timer_no_active">Nessun timer attivo</string>
+    <string name="timer_setup_subtitle">Avvia un timer personalizzato o tocca Avvia timer su qualsiasi fase della ricetta.</string>
+    <string name="timer_stage_name_label">Nome della fase</string>
+    <string name="timer_default_custom_stage">Fase di cottura personalizzata</string>
+    <string name="timer_duration_label">Durata prevista (minuti)</string>
+    <string name="timer_start_button">Avvia timer fase</string>
+    <string name="timer_remaining_label">Tempo rimanente</string>
+    <string name="timer_overtime_label">Tempo extra</string>
+    <string name="timer_elapsed_label">Tempo totale trascorso</string>
+    <string name="timer_planned_plus_added">Previsto: %1$d min · Aggiunto: +%2$d min</string>
+    <string name="timer_add_15m">+15m</string>
+    <string name="timer_add_30m">+30m</string>
+    <string name="timer_finish_and_log">Termina e registra fase</string>
+    <string name="timer_cancel_button">Annulla timer</string>
+    <string name="timer_linked_recipe">Ricetta collegata: %1$s</string>
+    <string name="timer_notification_permission_rationale">Attiva le notifiche per ricevere un avviso al termine di una fase.</string>
+    <string name="timer_enable_notifications">Consenti notifiche</string>
+    <string name="timer_exact_alarm_fallback_note">Pianificazione sveglia a risparmio energetico; gli allarmi esatti sono limitati nelle impostazioni di sistema.</string>
+    <string name="timer_logged_message">Registrato \"%1$s\" (%2$d min trascorsi)</string>
+    <string name="timer_finished_standalone">Completato \"%1$s\" (%2$d min trascorsi)</string>
+    <string name="timer_bake_log_entry">[%1$s] %2$s: %3$d min effettivi (previsti %4$d min, +%5$d min aggiunti)</string>
+    <string name="timer_step_log_entry">[%1$s] Effettivi: %2$d min (+%3$d min aggiunti)</string>
+
+    <!-- Notifiche timer -->
+    <string name="notification_channel_name">Allarmi fasi di panificazione</string>
+    <string name="notification_channel_description">Avvisi quando il timer di una fase di panificazione raggiunge il tempo target.</string>
+    <string name="notification_timer_title">Fase completata: %1$s</string>
+    <string name="notification_timer_body">Tempo previsto per questa fase raggiunto. Tocca per controllare il tempo trascorso o aggiungere minuti.</string>
+
+    <!-- Backup JSON -->
+    <string name="export_default_filename">bready-ricette-backup.json</string>
+    <string name="export_success">Esportate %1$d ricette in JSON</string>
+    <string name="export_error">Errore durante l\'esportazione: %1$s</string>
+    <string name="import_success">Importate %1$d ricette da JSON</string>
+    <string name="import_error">Errore durante l\'importazione JSON: %1$s</string>
+    <string name="import_empty_error">Il file JSON selezionato non contiene ricette.</string>
+
+    <!-- Ricette precaricate -->
+    <string name="seed_recipe1_name" formatted="false">Pane con lievito madre 100% grano integrale macinato in casa</string>
+    <string name="seed_recipe1_notes" formatted="false">Peso totale impasto: 1505g. Idratazione reale incluso lievito madre al 100% di idratazione: 79.5%. Temperatura ambiente cucina: 19–21°C.</string>
+    <string name="seed_recipe2_name" formatted="false">Pane con lievito madre 60/40 integrale e farina bianca</string>
+    <string name="seed_recipe2_notes" formatted="false">Variante 60% grano integrale macinato in casa / 40% farina bianca con idratazione regolata (540g acqua). Peso totale impasto: 1465g.</string>
+
+    <string name="seed_ing_whole_wheat">Farina di grano integrale macinata in casa</string>
+    <string name="seed_ing_white_flour">Farina bianca</string>
+    <string name="seed_ing_water">Acqua</string>
+    <string name="seed_ing_starter" formatted="false">Lievito madre attivo (idratazione 100%)</string>
+    <string name="seed_ing_salt">Sale</string>
+
+    <string name="seed_step1_name">Rinfresco lievito madre (Preparazione levain)</string>
+    <string name="seed_step1_notes">Prendi 20g di pasta madre dal frigo. Mescola con 80g di farina appena macinata + 80g di acqua tiepida (20–24°C, temp. impasto target 26–28°C; 180g totali). Raggiunge il picco in ~4.5–5.5h a 19–21°C.</string>
+
+    <string name="seed_step2_name">Macinatura farina e avvio autolisi</string>
+    <string name="seed_step2_notes">Macina i chicchi di grano. Mescola farina + acqua fresca/ambiente (18–20°C) in planetaria a velocità 2 (Avanti/Indietro) solo finché tutta la farina asciutta è raccolta dal fondo; lascia riposare coperto per 60 min.</string>
+
+    <string name="seed_step3_name">Impasto finale (Aggiunta lievito e sale)</string>
+    <string name="seed_step3_notes">Aggiungi 160g di lievito madre al picco + 15g di sale all\'impasto in autolisi. Planetaria velocità 6–7 per 4–6 min (T° impasto 23–24°C, 26°C max). Ferma appena l\'impasto si stacca dalle pareti (\'stadio zucca\'). Conserva i restanti 20g di lievito in frigo senza rinfrescare.</string>
+
+    <string name="seed_step4_name">Puntata in massa senza manipolazioni</string>
+    <string name="seed_step4_notes" formatted="false">Trasferisci l\'impasto in un contenitore dritto leggermente oliato. Lascia indisturbato sul piano a 19–21°C. Nessuna piega manuale necessaria. Limita la crescita al 30–35% del volume (~4.5–5 ore) per evitare sovramaturazione.</string>
+
+    <string name="seed_step5_name">Formatura e maturazione a freddo</string>
+    <string name="seed_step5_notes">Rovescia delicatamente l\'impasto, forma senza sgonfiare, metti nel cestino (banneton) e riponi in frigo (~4°C ripiano più freddo in basso/dietro) per 14–15 ore tutta la notte.</string>
+
+    <string name="seed_step6_name">Preriscaldamento forno e campana (cloche)</string>
+    <string name="seed_step6_notes">Metti la campana in forno e preriscalda a fondo a 500°F (260°C) per 30–45 min affinché si saturi completamente di calore.</string>
+
+    <string name="seed_step7_name">Cottura con coperchio</string>
+    <string name="seed_step7_notes">Prendi l\'impasto freddo direttamente dal frigo (non lasciarlo scaldare sul piano), incidi, inforna nella campana rovente, abbassa il forno a 430°F (220°C) e cuoci 20 min coperto.</string>
+
+    <string name="seed_step8_name">Cottura scoperta e raffreddamento</string>
+    <string name="seed_step8_notes">Togli il coperchio e cuoci a 430°F (220°C) per 13–15 min scoperto fino a doratura intensa. Lascia raffreddare completamente su griglia prima di tagliare.</string>
+</resources>

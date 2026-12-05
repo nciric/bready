@@ -1,0 +1,44 @@
+package com.example.bready
+
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import com.example.bready.data.timer.NotificationHelper
+import com.example.bready.ui.BreadyApp
+import com.example.bready.ui.theme.BreadyTheme
+
+class MainActivity : ComponentActivity() {
+
+    private var timerNavNonce by mutableIntStateOf(0)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        if (intent?.getBooleanExtra(NotificationHelper.EXTRA_OPEN_TIMER, false) == true) {
+            timerNavNonce++
+        }
+
+        val container = (application as BreadyApplication).container
+        setContent {
+            BreadyTheme {
+                BreadyApp(
+                    container = container,
+                    timerNavNonce = timerNavNonce
+                )
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getBooleanExtra(NotificationHelper.EXTRA_OPEN_TIMER, false)) {
+            timerNavNonce++
+        }
+    }
+}

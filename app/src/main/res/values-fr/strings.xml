@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bready</string>
+
+    <!-- Navigation et menu supérieur -->
+    <string name="nav_recipes">Recettes</string>
+    <string name="nav_timer">Minuteur</string>
+    <string name="menu_more_options">Plus d\'options</string>
+    <string name="menu_export_json">Exporter les recettes (JSON)</string>
+    <string name="menu_import_json">Importer des recettes (JSON)</string>
+    <string name="action_back">Retour</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_edit">Modifier</string>
+    <string name="action_clone">Cloner la recette</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Liste des recettes -->
+    <string name="recipe_list_title">Recettes de pain</string>
+    <string name="recipe_list_empty_title">Aucune recette pour l\'instant</string>
+    <string name="recipe_list_empty_subtitle">Appuyez sur + pour créer votre première formule de pain ou levain.</string>
+    <string name="action_new_recipe">Nouvelle recette</string>
+    <string name="recipe_summary_format">%1$dg de pâte · %2$d ingrédients · %3$d étapes</string>
+    <string name="recipe_hydration_badge">Hydratation %1$s</string>
+    <string name="recipe_flour_badge">Farine %1$dg</string>
+    <string name="delete_recipe_title">Supprimer la recette ?</string>
+    <string name="delete_recipe_message">Voulez-vous vraiment supprimer \"%1$s\" ? Cette action est irréversible.</string>
+    <string name="recipe_cloned_message">\"%1$s\" clonée</string>
+    <string name="recipe_deleted_message">\"%1$s\" supprimée</string>
+    <string name="recipe_copy_name_format">%1$s (Copie)</string>
+
+    <!-- Détails de la recette et calculateur -->
+    <string name="recipe_detail_title">Détails de la recette</string>
+    <string name="recipe_not_found">Recette introuvable.</string>
+    <string name="section_notes">Notes</string>
+    <string name="section_no_notes">Aucune note de cuisson pour l\'instant.</string>
+    <string name="section_loaf_scaler">Ajustement du poids</string>
+    <string name="scaler_subtitle">Prévisualisez les poids ajustés sans modifier la recette enregistrée.</string>
+    <string name="scaler_base_weight">Poids de pâte de base : %1$s g</string>
+    <string name="scaler_scale_factor">Échelle : %1$.2fx</string>
+    <string name="scaler_target_weight_label">Poids cible de la pâte (g)</string>
+    <string name="scaler_reset_1x">Réinitialiser à 1x</string>
+    <string name="scaler_save_new">Enregistrer comme nouvelle recette</string>
+    <string name="scaler_preset_half">0.5x</string>
+    <string name="scaler_preset_1x">1x</string>
+    <string name="scaler_preset_1_5x">1.5x</string>
+    <string name="scaler_preset_2x">2x</string>
+    <string name="scaled_recipe_name_format">%1$s (%2$sg)</string>
+    <string name="scaled_recipe_saved_message">Recette ajustée enregistrée \"%1$s\"</string>
+    <string name="section_ingredients">Ingrédients et % du boulanger</string>
+    <string name="label_total_flour">Farine totale : %1$s g</string>
+    <string name="label_flour_tag">Farine</string>
+    <string name="label_zero_flour_warning">Aucune farine cochée — pourcentages du boulanger indisponibles</string>
+    <string name="bakers_pct_unavailable">—</string>
+    <string name="weight_grams_format">%1$s g</string>
+    <string name="weight_base_hint">(base %1$s g)</string>
+    <string name="section_schedule">Planning de panification</string>
+    <string name="step_duration_minutes">%1$d min</string>
+    <string name="step_duration_hours_minutes">%1$dh %2$dm</string>
+    <string name="action_start_timer">Lancer le minuteur</string>
+    <string name="step_order_format">Étape %1$d</string>
+
+    <!-- Création / Édition de recette -->
+    <string name="recipe_create_title">Nouvelle recette</string>
+    <string name="recipe_edit_title">Modifier la recette</string>
+    <string name="field_recipe_name">Nom de la recette</string>
+    <string name="field_recipe_notes">Notes et journal de cuisson</string>
+    <string name="label_live_totals">Résumé de la formule en direct</string>
+    <string name="label_total_dough_grams">Pâte totale : %1$s g</string>
+    <string name="action_add_ingredient">Ajouter un ingrédient</string>
+    <string name="field_ingredient_name">Ingrédient</string>
+    <string name="field_weight_grams">Poids (g)</string>
+    <string name="label_is_flour">Farine</string>
+    <string name="label_bakers_pct_short">% boul.</string>
+    <string name="action_remove_ingredient">Supprimer l\'ingrédient</string>
+    <string name="action_add_step">Ajouter une étape</string>
+    <string name="field_stage_name">Nom de l\'étape</string>
+    <string name="field_duration_minutes">Durée (min)</string>
+    <string name="field_step_notes">Instructions / notes de l\'étape</string>
+    <string name="action_move_up">Monter</string>
+    <string name="action_move_down">Descendre</string>
+    <string name="action_remove_step">Supprimer l\'étape</string>
+    <string name="validation_name_required">Veuillez saisir un nom de recette.</string>
+    <string name="validation_ingredient_required">Ajoutez au moins un ingrédient nommé avec un poids &gt; 0.</string>
+    <string name="recipe_saved_message">Recette enregistrée</string>
+
+    <!-- Minuteur intelligent d'étape -->
+    <string name="timer_title">Minuteur d\'étape</string>
+    <string name="timer_active_banner">Minuteur actif : %1$s · %2$s restant</string>
+    <string name="timer_overtime_banner">Minuteur terminé : %1$s · +%2$s dépassé</string>
+    <string name="timer_no_active">Aucun minuteur actif</string>
+    <string name="timer_setup_subtitle">Lancez un minuteur personnalisé ou appuyez sur Lancer le minuteur sur n\'importe quelle étape.</string>
+    <string name="timer_stage_name_label">Nom de l\'étape</string>
+    <string name="timer_default_custom_stage">Étape de cuisson personnalisée</string>
+    <string name="timer_duration_label">Durée prévue (minutes)</string>
+    <string name="timer_start_button">Démarrer le minuteur</string>
+    <string name="timer_remaining_label">Temps restant</string>
+    <string name="timer_overtime_label">Dépassement</string>
+    <string name="timer_elapsed_label">Temps total écoulé</string>
+    <string name="timer_planned_plus_added">Prévu : %1$d min · Ajouté : +%2$d min</string>
+    <string name="timer_add_15m">+15m</string>
+    <string name="timer_add_30m">+30m</string>
+    <string name="timer_finish_and_log">Terminer et enregistrer l\'étape</string>
+    <string name="timer_cancel_button">Abandonner le minuteur</string>
+    <string name="timer_linked_recipe">Recette associée : %1$s</string>
+    <string name="timer_notification_permission_rationale">Activez les notifications pour recevoir une alerte lorsqu\'une étape est terminée.</string>
+    <string name="timer_enable_notifications">Autoriser les notifications</string>
+    <string name="timer_exact_alarm_fallback_note">Planification économe en batterie utilisée ; les alarmes exactes sont restreintes dans les paramètres système.</string>
+    <string name="timer_logged_message">\"%1$s\" enregistré (%2$d min écoulées)</string>
+    <string name="timer_finished_standalone">\"%1$s\" terminé (%2$d min écoulées)</string>
+    <string name="timer_bake_log_entry">[%1$s] %2$s : %3$d min réel (prévu %4$d min, +%5$d min ajouté)</string>
+    <string name="timer_step_log_entry">[%1$s] Réel : %2$d min (+%3$d min ajouté)</string>
+
+    <!-- Notifications du minuteur -->
+    <string name="notification_channel_name">Alarmes d\'étapes de cuisson</string>
+    <string name="notification_channel_description">Alertes lorsqu\'un minuteur d\'étape de panification atteint l\'heure cible.</string>
+    <string name="notification_timer_title">Étape terminée : %1$s</string>
+    <string name="notification_timer_body">Le temps prévu pour cette étape est écoulé. Appuyez pour voir le temps écoulé ou ajouter du temps.</string>
+
+    <!-- Sauvegarde JSON -->
+    <string name="export_default_filename">bready-recettes-sauvegarde.json</string>
+    <string name="export_success">%1$d recettes exportées en JSON</string>
+    <string name="export_error">Échec de l\'exportation : %1$s</string>
+    <string name="import_success">%1$d recettes importées depuis JSON</string>
+    <string name="import_error">Échec de l\'importation JSON : %1$s</string>
+    <string name="import_empty_error">Le fichier JSON sélectionné ne contient aucune recette.</string>
+
+    <!-- Recettes pré-enregistrées -->
+    <string name="seed_recipe1_name" formatted="false">Pain au levain 100% blé complet moulu maison</string>
+    <string name="seed_recipe1_notes" formatted="false">Poids total de pâte : 1505g. L\'hydratation réelle incluant le levain à 100% d\'hydratation est de 79.5%. Température ambiante : 19–21°C.</string>
+    <string name="seed_recipe2_name" formatted="false">Pain au levain 60/40 blé complet et farine blanche</string>
+    <string name="seed_recipe2_notes" formatted="false">Variante 60% blé complet moulu maison / 40% farine blanche avec hydratation ajustée (540g d\'eau). Poids total de pâte : 1465g.</string>
+
+    <string name="seed_ing_whole_wheat">Farine de blé complet moulue maison</string>
+    <string name="seed_ing_white_flour">Farine blanche</string>
+    <string name="seed_ing_water">Eau</string>
+    <string name="seed_ing_starter" formatted="false">Levain actif (hydratation 100%)</string>
+    <string name="seed_ing_salt">Sel</string>
+
+    <string name="seed_step1_name">Rafraîchir le levain (Préparer le levain)</string>
+    <string name="seed_step1_notes">Prendre 20g de levain chef du réfrigérateur. Mélanger avec 80g de farine fraîchement moulue + 80g d\'eau tiède (20–24°C, température cible du mélange 26–28°C ; 180g total). Atteint son pic en ~4.5–5.5h à 19–21°C.</string>
+
+    <string name="seed_step2_name">Moudre la farine et lancer l\'autolyse</string>
+    <string name="seed_step2_notes">Moudre les grains de blé. Mélanger farine + eau fraîche/tempérée (18–20°C) au robot vitesse 2 (Avant/Arrière) juste jusqu\'à incorporer toute la farine sèche du fond ; laisser reposer couvert 60 min.</string>
+
+    <string name="seed_step3_name">Pétrissage final (Ajout du levain et du sel)</string>
+    <string name="seed_step3_notes">Ajouter 160g de levain au pic + 15g de sel à la pâte autolysée. Robot vitesse 6–7 pendant 4–6 min (T° pâte 23–24°C, 26°C max). Arrêter dès que la pâte se décolle des parois (stade \'citrouille\'). Conserver les 20g restants de levain au réfrigérateur sans rafraîchir.</string>
+
+    <string name="seed_step4_name">Pointage en masse sans manipulation</string>
+    <string name="seed_step4_notes" formatted="false">Transférer la pâte dans un bac droit légèrement huilé. Laisser sans toucher sur le plan de travail à 19–21°C. Aucun rabat manuel requis. Limiter la pousse à 30–35% de volume (~4.5–5 h) pour éviter la sur-fermentation.</string>
+
+    <string name="seed_step5_name">Façonnage et apprêt au froid</string>
+    <string name="seed_step5_notes">Renverser délicatement la pâte, façonner sans dégazer, placer en banneton et mettre au réfrigérateur (~4°C étagère la plus froide en bas/au fond) pendant 14–15 heures toute la nuit.</string>
+
+    <string name="seed_step6_name">Préchauffer le four et la cloche</string>
+    <string name="seed_step6_notes">Placer la cloche dans le four et préchauffer à fond à 500°F (260°C) pendant 30–45 min afin qu\'elle soit parfaitement saturée de chaleur.</string>
+
+    <string name="seed_step7_name">Cuisson couverte</string>
+    <string name="seed_step7_notes">Sortir la pâte froide directement du réfrigérateur (ne pas la laisser tiédir sur le comptoir), grigner, déposer dans la cloche brûlante, baisser le four à 430°F (220°C) et cuire 20 min à couvert.</string>
+
+    <string name="seed_step8_name">Cuisson découverte et refroidissement</string>
+    <string name="seed_step8_notes">Retirer le couvercle de la cloche et cuire à 430°F (220°C) pendant 13–15 min à découvert jusqu\'à obtenir une belle croûte dorée intense. Laisser refroidir complètement sur grille avant de trancher.</string>
+</resources>

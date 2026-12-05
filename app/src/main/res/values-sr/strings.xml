@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bready</string>
+
+    <!-- Navigacija i gornji meni -->
+    <string name="nav_recipes">Recepti</string>
+    <string name="nav_timer">Tajmer</string>
+    <string name="menu_more_options">Više opcija</string>
+    <string name="menu_export_json">Izvezi recepte (JSON)</string>
+    <string name="menu_import_json">Uvezi recepte (JSON)</string>
+    <string name="action_back">Nazad</string>
+    <string name="action_save">Sačuvaj</string>
+    <string name="action_cancel">Otkaži</string>
+    <string name="action_delete">Obriši</string>
+    <string name="action_edit">Izmeni</string>
+    <string name="action_clone">Dupliraj recept</string>
+    <string name="action_ok">U redu</string>
+
+    <!-- Lista recepata -->
+    <string name="recipe_list_title">Recepti za hleb</string>
+    <string name="recipe_list_empty_title">Još nema recepata</string>
+    <string name="recipe_list_empty_subtitle">Dodirnite + da napravite svoj prvi recept za kiselo testo ili hleb.</string>
+    <string name="action_new_recipe">Novi recept</string>
+    <string name="recipe_summary_format">%1$dg testa · %2$d sastojaka · %3$d koraka</string>
+    <string name="recipe_hydration_badge">Hidratacija %1$s</string>
+    <string name="recipe_flour_badge">Brašno %1$dg</string>
+    <string name="delete_recipe_title">Obrisati recept?</string>
+    <string name="delete_recipe_message">Da li ste sigurni da želite da obrišete \"%1$s\"? Ova radnja se ne može opozvati.</string>
+    <string name="recipe_cloned_message">Dupliran recept \"%1$s\"</string>
+    <string name="recipe_deleted_message">Obrisan recept \"%1$s\"</string>
+    <string name="recipe_copy_name_format">%1$s (Kopija)</string>
+
+    <!-- Detalji recepta i skaliranje -->
+    <string name="recipe_detail_title">Detalji recepta</string>
+    <string name="recipe_not_found">Recept nije pronađen.</string>
+    <string name="section_notes">Beleške</string>
+    <string name="section_no_notes">Još nema beleški o pečenju.</string>
+    <string name="section_loaf_scaler">Skaler vekne</string>
+    <string name="scaler_subtitle">Pregledajte skalirane težine bez izmene sačuvanog recepta.</string>
+    <string name="scaler_base_weight">Osnovna težina testa: %1$s g</string>
+    <string name="scaler_scale_factor">Skala: %1$.2fx</string>
+    <string name="scaler_target_weight_label">Ciljna težina testa (g)</string>
+    <string name="scaler_reset_1x">Vrati na 1x</string>
+    <string name="scaler_save_new">Sačuvaj skalirano kao novi recept</string>
+    <string name="scaler_preset_half">0.5x</string>
+    <string name="scaler_preset_1x">1x</string>
+    <string name="scaler_preset_1_5x">1.5x</string>
+    <string name="scaler_preset_2x">2x</string>
+    <string name="scaled_recipe_name_format">%1$s (%2$sg)</string>
+    <string name="scaled_recipe_saved_message">Sačuvan skalirani recept \"%1$s\"</string>
+    <string name="section_ingredients">Sastojci i pekarski %</string>
+    <string name="label_total_flour">Ukupno brašna: %1$s g</string>
+    <string name="label_flour_tag">Brašno</string>
+    <string name="label_zero_flour_warning">Nema označenog brašna — pekarski procenti nisu dostupni</string>
+    <string name="bakers_pct_unavailable">—</string>
+    <string name="weight_grams_format">%1$s g</string>
+    <string name="weight_base_hint">(osnova %1$s g)</string>
+    <string name="section_schedule">Raspored pečenja</string>
+    <string name="step_duration_minutes">%1$d min</string>
+    <string name="step_duration_hours_minutes">%1$dh %2$dm</string>
+    <string name="action_start_timer">Pokreni tajmer</string>
+    <string name="step_order_format">Korak %1$d</string>
+
+    <!-- Kreiranje / Izmena recepta -->
+    <string name="recipe_create_title">Novi recept</string>
+    <string name="recipe_edit_title">Izmena recepta</string>
+    <string name="field_recipe_name">Naziv recepta</string>
+    <string name="field_recipe_notes">Beleške i dnevnik pečenja</string>
+    <string name="label_live_totals">Pregled formule uživo</string>
+    <string name="label_total_dough_grams">Ukupno testa: %1$s g</string>
+    <string name="action_add_ingredient">Dodaj sastojak</string>
+    <string name="field_ingredient_name">Sastojak</string>
+    <string name="field_weight_grams">Težina (g)</string>
+    <string name="label_is_flour">Brašno</string>
+    <string name="label_bakers_pct_short">Pekarski %</string>
+    <string name="action_remove_ingredient">Ukloni sastojak</string>
+    <string name="action_add_step">Dodaj korak</string>
+    <string name="field_stage_name">Naziv faze</string>
+    <string name="field_duration_minutes">Trajanje (min)</string>
+    <string name="field_step_notes">Uputstvo / beleške faze</string>
+    <string name="action_move_up">Pomeri gore</string>
+    <string name="action_move_down">Pomeri dole</string>
+    <string name="action_remove_step">Ukloni korak</string>
+    <string name="validation_name_required">Unesite naziv recepta.</string>
+    <string name="validation_ingredient_required">Dodajte bar jedan imenovani sastojak sa težinom &gt; 0.</string>
+    <string name="recipe_saved_message">Recept je sačuvan</string>
+
+    <!-- Pametni tajmer faza -->
+    <string name="timer_title">Tajmer faze pečenja</string>
+    <string name="timer_active_banner">Aktivan tajmer: %1$s · preostalo %2$s</string>
+    <string name="timer_overtime_banner">Tajmer završen: %1$s · +%2$s preko</string>
+    <string name="timer_no_active">Nema aktivnog tajmera</string>
+    <string name="timer_setup_subtitle">Pokrenite prilagođeni tajmer ili dodirnite Pokreni tajmer na bilo kom koraku recepta.</string>
+    <string name="timer_stage_name_label">Naziv faze</string>
+    <string name="timer_default_custom_stage">Prilagođena faza pečenja</string>
+    <string name="timer_duration_label">Planirano trajanje (minuti)</string>
+    <string name="timer_start_button">Pokreni tajmer faze</string>
+    <string name="timer_remaining_label">Preostalo vreme</string>
+    <string name="timer_overtime_label">Prekoračenje</string>
+    <string name="timer_elapsed_label">Ukupno proteklo vreme</string>
+    <string name="timer_planned_plus_added">Planirano: %1$d min · Dodato: +%2$d min</string>
+    <string name="timer_add_15m">+15m</string>
+    <string name="timer_add_30m">+30m</string>
+    <string name="timer_finish_and_log">Završi i zabeleži fazu</string>
+    <string name="timer_cancel_button">Otkaži tajmer</string>
+    <string name="timer_linked_recipe">Povezani recept: %1$s</string>
+    <string name="timer_notification_permission_rationale">Uključite obaveštenja da biste dobili alarm kada se faza pečenja završi.</string>
+    <string name="timer_enable_notifications">Dozvoli obaveštenja</string>
+    <string name="timer_exact_alarm_fallback_note">Koristi se štedljivo zakazivanje alarma; tačni alarmi su ograničeni u podešavanjima sistema.</string>
+    <string name="timer_logged_message">Zabeleženo \"%1$s\" (proteklo %2$d min)</string>
+    <string name="timer_finished_standalone">Završeno \"%1$s\" (proteklo %2$d min)</string>
+    <string name="timer_bake_log_entry">[%1$s] %2$s: %3$d min stvarno (planirano %4$d min, +%5$d min dodato)</string>
+    <string name="timer_step_log_entry">[%1$s] Stvarno: %2$d min (+%3$d min dodato)</string>
+
+    <!-- Obaveštenja tajmera -->
+    <string name="notification_channel_name">Alarmi faza pečenja</string>
+    <string name="notification_channel_description">Obaveštenja kada tajmer faze pečenja hleba dostigne ciljno vreme.</string>
+    <string name="notification_timer_title">Faza završena: %1$s</string>
+    <string name="notification_timer_body">Dostignuto je planirano vreme faze pečenja. Dodirnite za proveru proteklog vremena ili dodavanje minuta.</string>
+
+    <!-- JSON rezervna kopija -->
+    <string name="export_default_filename">bready-recepti-kopija.json</string>
+    <string name="export_success">Izvezeno %1$d recepata u JSON</string>
+    <string name="export_error">Neuspešan izvoz recepata: %1$s</string>
+    <string name="import_success">Uvezeno %1$d recepata iz JSON-a</string>
+    <string name="import_error">Neuspešan uvoz JSON-a: %1$s</string>
+    <string name="import_empty_error">Izabrana JSON datoteka ne sadrži recepte.</string>
+
+    <!-- Početni recepti -->
+    <string name="seed_recipe1_name" formatted="false">100% integralni pšenični hleb od domaćeg brašna sa kiselim testom</string>
+    <string name="seed_recipe1_notes" formatted="false">Ukupna težina testa: 1505g. Prava hidratacija uključujući starter sa 100% hidratacije iznosi 79.5%. Sobna temperatura: 19–21°C.</string>
+    <string name="seed_recipe2_name" formatted="false">60/40 integralni i beli hleb sa kiselim testom</string>
+    <string name="seed_recipe2_notes" formatted="false">Varijanta 60% sveže mlevenog integralnog / 40% belog brašna sa prilagođenom hidratacijom (540g vode). Ukupna težina testa: 1465g.</string>
+
+    <string name="seed_ing_whole_wheat">Sveže mleveno integralno pšenično brašno</string>
+    <string name="seed_ing_white_flour">Belo brašno</string>
+    <string name="seed_ing_water">Voda</string>
+    <string name="seed_ing_starter" formatted="false">Aktivni starter kiselog testa (100% hidratacija)</string>
+    <string name="seed_ing_salt">So</string>
+
+    <string name="seed_step1_name">Hranjenje startera (Priprema kvasca)</string>
+    <string name="seed_step1_notes">Uzmite 20g osnovnog startera iz frižidera. Pomešajte sa 80g sveže mlevenog brašna + 80g tople vode (20–24°C, ciljna temp. smese 26–28°C; ukupno 180g). Dostigne vrhunac za ~4.5–5.5h na 19–21°C.</string>
+
+    <string name="seed_step2_name">Mlevenje brašna i početak autolize</string>
+    <string name="seed_step2_notes">Sameljite pšenicu. Pomešajte brašno + hladnu/sobnu vodu (18–20°C) na brzini miksera 2 (napred/nazad) samo dok se svo suvo brašno ne pokupi sa dna; ostavite pokriveno 60 min.</string>
+
+    <string name="seed_step3_name">Završno mešenje (Dodavanje startera i soli)</string>
+    <string name="seed_step3_notes">Dodajte 160g aktivnog startera na vrhuncu + 15g soli u autolizovano testo. Mikser brzina 6–7 tokom 4–6 min (DDT 23–24°C, maks. 26°C). Zaustavite čim testo očisti strane posude (faza \'bundeve\'). Sačuvajte preostalih 20g startera u frižideru bez hranjenja.</string>
+
+    <string name="seed_step4_name">Glavna fermentacija bez diranja</string>
+    <string name="seed_step4_notes" formatted="false">Prebacite testo u blago nauljenu posudu ravnih zidova. Ostavite netaknuto na radnoj površini na 19–21°C. Ručno preklapanje nije potrebno. Ograničite rast zapremine na 30–35% (~4.5–5 sati) da sprečite prekomerno narastanje.</string>
+
+    <string name="seed_step5_name">Oblikovanje i hladna fermentacija</string>
+    <string name="seed_step5_notes">Nežno istresite testo, oblikujte bez istiskivanja gasa, stavite u korpicu (baneton) i ostavite u frižideru (~4°C najhladnija donja/zadnja polica) 14–15 sati preko noći.</string>
+
+    <string name="seed_step6_name">Zagrevanje rerne i poklopljene posude</string>
+    <string name="seed_step6_notes">Stavite keramičku posudu (kloš) u rernu i dobro zagrejte na 500°F (260°C) tokom 30–45 min da se posuda potpuno natopi toplotom.</string>
+
+    <string name="seed_step7_name">Pečenje poklopljeno</string>
+    <string name="seed_step7_notes">Uzmite hladno testo direktno iz frižidera (ne ostavljajte da se ugreje na pultu), zarežite, ubacite u vrelu posudu, spustite temperaturu rerne na 430°F (220°C) i pecite 20 min poklopljeno.</string>
+
+    <string name="seed_step8_name">Pečenje otklopljeno i hlađenje</string>
+    <string name="seed_step8_notes">Skinite poklopac posude i pecite na 430°F (220°C) 13–15 min otklopljeno dok ne dobije duboku zlatno-smeđu boju. Potpuno ohladite na žičanoj rešetki pre sečenja.</string>
+</resources>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bready</string>
+
+    <!-- Navigation & Hauptmenü -->
+    <string name="nav_recipes">Rezepte</string>
+    <string name="nav_timer">Timer</string>
+    <string name="menu_more_options">Weitere Optionen</string>
+    <string name="menu_export_json">Rezepte exportieren (JSON)</string>
+    <string name="menu_import_json">Rezepte importieren (JSON)</string>
+    <string name="action_back">Zurück</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_edit">Bearbeiten</string>
+    <string name="action_clone">Rezept klonen</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Rezeptliste -->
+    <string name="recipe_list_title">Brotrezepte</string>
+    <string name="recipe_list_empty_title">Noch keine Rezepte</string>
+    <string name="recipe_list_empty_subtitle">Tippe auf +, um dein erstes Sauerteig- oder Brotrezept zu erstellen.</string>
+    <string name="action_new_recipe">Neues Rezept</string>
+    <string name="recipe_summary_format">%1$dg Teig · %2$d Zutaten · %3$d Schritte</string>
+    <string name="recipe_hydration_badge">Hydration %1$s</string>
+    <string name="recipe_flour_badge">Mehl %1$dg</string>
+    <string name="delete_recipe_title">Rezept löschen?</string>
+    <string name="delete_recipe_message">Möchtest du \"%1$s\" wirklich löschen? Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="recipe_cloned_message">\"%1$s\" geklont</string>
+    <string name="recipe_deleted_message">\"%1$s\" gelöscht</string>
+    <string name="recipe_copy_name_format">%1$s (Kopie)</string>
+
+    <!-- Rezeptdetails & Skalierung -->
+    <string name="recipe_detail_title">Rezeptdetails</string>
+    <string name="recipe_not_found">Rezept nicht gefunden.</string>
+    <string name="section_notes">Notizen</string>
+    <string name="section_no_notes">Noch keine Backnotizen.</string>
+    <string name="section_loaf_scaler">Teig-Skalierer</string>
+    <string name="scaler_subtitle">Skalierte Gewichte anzeigen, ohne das gespeicherte Rezept zu überschreiben.</string>
+    <string name="scaler_base_weight">Basis-Teiggewicht: %1$s g</string>
+    <string name="scaler_scale_factor">Faktor: %1$.2fx</string>
+    <string name="scaler_target_weight_label">Ziel-Teiggewicht (g)</string>
+    <string name="scaler_reset_1x">Auf 1x zurücksetzen</string>
+    <string name="scaler_save_new">Skaliert als neues Rezept speichern</string>
+    <string name="scaler_preset_half">0.5x</string>
+    <string name="scaler_preset_1x">1x</string>
+    <string name="scaler_preset_1_5x">1.5x</string>
+    <string name="scaler_preset_2x">2x</string>
+    <string name="scaled_recipe_name_format">%1$s (%2$sg)</string>
+    <string name="scaled_recipe_saved_message">Skaliertes Rezept \"%1$s\" gespeichert</string>
+    <string name="section_ingredients">Zutaten &amp; Bäckerprozente</string>
+    <string name="label_total_flour">Gesamtmehl: %1$s g</string>
+    <string name="label_flour_tag">Mehl</string>
+    <string name="label_zero_flour_warning">Kein Mehl markiert — Bäckerprozente nicht verfügbar</string>
+    <string name="bakers_pct_unavailable">—</string>
+    <string name="weight_grams_format">%1$s g</string>
+    <string name="weight_base_hint">(Basis %1$s g)</string>
+    <string name="section_schedule">Backzeitplan</string>
+    <string name="step_duration_minutes">%1$d Min.</string>
+    <string name="step_duration_hours_minutes">%1$dh %2$dm</string>
+    <string name="action_start_timer">Timer starten</string>
+    <string name="step_order_format">Schritt %1$d</string>
+
+    <!-- Rezept erstellen / bearbeiten -->
+    <string name="recipe_create_title">Neues Rezept</string>
+    <string name="recipe_edit_title">Rezept bearbeiten</string>
+    <string name="field_recipe_name">Rezeptname</string>
+    <string name="field_recipe_notes">Notizen &amp; Backprotokoll</string>
+    <string name="label_live_totals">Live-Rezeptübersicht</string>
+    <string name="label_total_dough_grams">Gesamtteig: %1$s g</string>
+    <string name="action_add_ingredient">Zutat hinzufügen</string>
+    <string name="field_ingredient_name">Zutat</string>
+    <string name="field_weight_grams">Gewicht (g)</string>
+    <string name="label_is_flour">Mehl</string>
+    <string name="label_bakers_pct_short">Bäcker-%</string>
+    <string name="action_remove_ingredient">Zutat entfernen</string>
+    <string name="action_add_step">Schritt hinzufügen</string>
+    <string name="field_stage_name">Phasenname</string>
+    <string name="field_duration_minutes">Dauer (Min.)</string>
+    <string name="field_step_notes">Phasenhinweise / Notizen</string>
+    <string name="action_move_up">Nach oben</string>
+    <string name="action_move_down">Nach unten</string>
+    <string name="action_remove_step">Schritt entfernen</string>
+    <string name="validation_name_required">Bitte gib einen Rezeptnamen ein.</string>
+    <string name="validation_ingredient_required">Füge mindestens eine benannte Zutat mit Gewicht &gt; 0 hinzu.</string>
+    <string name="recipe_saved_message">Rezept gespeichert</string>
+
+    <!-- Intelligenter Phasen-Timer -->
+    <string name="timer_title">Backphasen-Timer</string>
+    <string name="timer_active_banner">Aktiver Timer: %1$s · noch %2$s</string>
+    <string name="timer_overtime_banner">Timer abgelaufen: %1$s · +%2$s darüber</string>
+    <string name="timer_no_active">Kein aktiver Timer</string>
+    <string name="timer_setup_subtitle">Starte einen eigenen Timer oder tippe bei einem Rezeptschritt auf Timer starten.</string>
+    <string name="timer_stage_name_label">Phasenname</string>
+    <string name="timer_default_custom_stage">Eigene Backphase</string>
+    <string name="timer_duration_label">Geplante Dauer (Minuten)</string>
+    <string name="timer_start_button">Phasen-Timer starten</string>
+    <string name="timer_remaining_label">Restzeit</string>
+    <string name="timer_overtime_label">Überzeit</string>
+    <string name="timer_elapsed_label">Gesamte verstrichene Zeit</string>
+    <string name="timer_planned_plus_added">Geplant: %1$d Min. · Hinzugefügt: +%2$d Min.</string>
+    <string name="timer_add_15m">+15m</string>
+    <string name="timer_add_30m">+30m</string>
+    <string name="timer_finish_and_log">Beenden &amp; Phase protokollieren</string>
+    <string name="timer_cancel_button">Timer verwerfen</string>
+    <string name="timer_linked_recipe">Verknüpftes Rezept: %1$s</string>
+    <string name="timer_notification_permission_rationale">Aktiviere Benachrichtigungen, um benachrichtigt zu werden, wenn eine Backphase endet.</string>
+    <string name="timer_enable_notifications">Benachrichtigungen erlauben</string>
+    <string name="timer_exact_alarm_fallback_note">Es wird akkuschonende Alarmplanung verwendet; exakte Alarme sind in den Systemeinstellungen eingeschränkt.</string>
+    <string name="timer_logged_message">\"%1$s\" protokolliert (%2$d Min. vergangen)</string>
+    <string name="timer_finished_standalone">\"%1$s\" beendet (%2$d Min. vergangen)</string>
+    <string name="timer_bake_log_entry">[%1$s] %2$s: %3$d Min. tatsächlich (geplant %4$d Min., +%5$d Min. hinzugefügt)</string>
+    <string name="timer_step_log_entry">[%1$s] Tatsächlich: %2$d Min. (+%3$d Min. hinzugefügt)</string>
+
+    <!-- Timer-Benachrichtigungen -->
+    <string name="notification_channel_name">Backphasen-Alarme</string>
+    <string name="notification_channel_description">Benachrichtigt, wenn ein Backphasen-Timer seine Zielzeit erreicht.</string>
+    <string name="notification_timer_title">Phase abgeschlossen: %1$s</string>
+    <string name="notification_timer_body">Geplante Zeit für diese Backphase erreicht. Tippen, um verstrichene Zeit zu prüfen oder Zeit hinzuzufügen.</string>
+
+    <!-- JSON-Backup -->
+    <string name="export_default_filename">bready-rezepte-backup.json</string>
+    <string name="export_success">%1$d Rezepte als JSON exportiert</string>
+    <string name="export_error">Export fehlgeschlagen: %1$s</string>
+    <string name="import_success">%1$d Rezepte aus JSON importiert</string>
+    <string name="import_error">JSON-Import fehlgeschlagen: %1$s</string>
+    <string name="import_empty_error">Die ausgewählte JSON-Datei enthält keine Rezepte.</string>
+
+    <!-- Vorgespeicherte Starter-Rezepte -->
+    <string name="seed_recipe1_name" formatted="false">100% frisch gemahlenes Vollkorn-Weizensauerteigbrot</string>
+    <string name="seed_recipe1_notes" formatted="false">Gesamtteiggewicht: 1505g. Wahre Hydration inklusive 100%-Hydration-Anstellgut beträgt 79.5%. Raumtemperatur: 19–21°C.</string>
+    <string name="seed_recipe2_name" formatted="false">60/40 Vollkorn- &amp; Weißmehl-Sauerteigbrot</string>
+    <string name="seed_recipe2_notes" formatted="false">Variante mit 60% frisch gemahlenem Vollkornmehl / 40% Weißmehl und angepasster Hydration (540g Wasser). Gesamtteiggewicht: 1465g.</string>
+
+    <string name="seed_ing_whole_wheat">Frisch gemahlenes Weizenvollkornmehl</string>
+    <string name="seed_ing_white_flour">Weißmehl</string>
+    <string name="seed_ing_water">Wasser</string>
+    <string name="seed_ing_starter" formatted="false">Aktiver Sauerteig-Starter (100% Hydration)</string>
+    <string name="seed_ing_salt">Salz</string>
+
+    <string name="seed_step1_name">Starter auffrischen (Levain ansetzen)</string>
+    <string name="seed_step1_notes">20g Anstellgut aus dem Kühlschrank nehmen. Mit 80g frisch gemahlenem Mehl + 80g warmem Wasser mischen (20–24°C, Zieltemperatur 26–28°C; 180g gesamt). Erreicht sein Maximum in ~4.5–5.5h bei 19–21°C.</string>
+
+    <string name="seed_step2_name">Mehl mahlen &amp; Autolyse starten</string>
+    <string name="seed_step2_notes">Getreide mahlen. Mehl + kühles/raumtemperiertes Wasser (18–20°C) auf Knetstufe 2 (Vor/Zurück) nur so lange mischen, bis alles trockene Mehl vom Boden aufgenommen ist; abgedeckt 60 Min. ruhen lassen.</string>
+
+    <string name="seed_step3_name">Hauptkneten (Starter &amp; Salz zugeben)</string>
+    <string name="seed_step3_notes">160g reifen Starter + 15g Salz zum Autolyseteig geben. Knetmaschine Stufe 6–7 für 4–6 Min. (Teigtemperatur 23–24°C, max. 26°C). Stoppen, sobald sich der Teig vom Schüsselrand löst (\'Kürbis\'-Stadium). Restliche 20g Starter ungefüttert im Kühlschrank aufbewahren.</string>
+
+    <string name="seed_step4_name">Ruhige Stockgare ohne Dehnen &amp; Falten</string>
+    <string name="seed_step4_notes" formatted="false">Teig in eine leicht geölte, geradwandige Teigwanne geben. Unberührt bei 19–21°C auf der Arbeitsfläche stehen lassen. Kein manuelles Falten nötig. Bei 30–35% Volumenzunahme (~4.5–5 Std.) beenden, um Übergare zu vermeiden.</string>
+
+    <string name="seed_step5_name">Formen &amp; kalte Stückgare</string>
+    <string name="seed_step5_notes">Teig vorsichtig herausholen, ohne Entgasen formen, ins Gärkörbchen legen und im Kühlschrank (~4°C kältestes unteres/hinteres Fach) 14–15 Stunden über Nacht reifen lassen.</string>
+
+    <string name="seed_step6_name">Ofen &amp; Backhaube vorheizen</string>
+    <string name="seed_step6_notes">Backhaube (Cloche) in den Ofen stellen und gründlich auf 500°F (260°C) für 30–45 Min. vorheizen, damit sie vollständig mit Hitze gesättigt ist.</string>
+
+    <string name="seed_step7_name">Bedeckt backen</string>
+    <string name="seed_step7_notes">Kalten Teig direkt aus dem Kühlschrank nehmen (nicht auf der Arbeitsfläche aufwärmen lassen), einschneiden, in die heiße Cloche setzen, Ofentemperatur auf 430°F (220°C) senken und 20 Min. bedeckt backen.</string>
+
+    <string name="seed_step8_name">Offen fertigbacken &amp; abkühlen</string>
+    <string name="seed_step8_notes">Deckel abnehmen und bei 430°F (220°C) 13–15 Min. offen backen, bis die Kruste tief goldbraun ist. Vor dem Anschneiden vollständig auf einem Kuchengitter abkühlen lassen.</string>
+</resources>
