@@ -1,0 +1,71 @@
+# Bready
+
+An offline-first native Android bread-baking companion built with Kotlin, Jetpack Compose (Material 3), and Room.
+
+Bready is free, contains no ads or trackers, and stores all recipes and bake logs locally on your device.
+
+## Features
+
+- **Pre-Seeded Starter Formulas**
+  - *100% Home-Milled Whole Wheat Sourdough* (1505 g total dough weight)
+  - *60/40 Whole Wheat & White Sourdough* (1465 g total dough weight)
+  - Shared 8-step sourdough schedule from levain build to cooling
+- **Baker's Percentages**
+  - Automatically computes each ingredient's percentage relative to total flour weight (`(weight / totalFlour) * 100`), handling zero-flour edge cases safely.
+- **Non-Destructive Loaf Scaler**
+  - Scale any recipe by target dough weight or quick presets (`0.5x`, `1x`, `1.5x`, `2x`) without modifying the saved formula.
+  - Rounds scaled weights to `0.1 g` under `20 g` (for salt/starter/yeast) and to the nearest whole gram at `20 g` and above.
+  - Includes **Reset to 1x** and **Save Scaled as New Recipe**.
+- **Recipe Cloning & Live Formula Editor**
+  - Clone any recipe into `[Name] (Copy)` and open directly in edit mode to tweak flour ratios while watching baker's percentages update live.
+- **Timestamp-Based Smart Stage Timer**
+  - One-tap **Start Timer** from any schedule step, or start a standalone custom timer.
+  - Persists `stageStartTimeMillis`, `targetEndTimeMillis`, and `totalAddedMinutes` so timing stays accurate across backgrounding and app restarts.
+  - Displays both **Time Remaining** (or overtime) and **Total Elapsed Time**, with `+15m` / `+30m` quick-add buttons and **Finish & Log Stage** to record actual durations into your recipe and step notes.
+  - Schedules `AlarmManager` notifications (with graceful fallback when exact alarms are restricted).
+- **Backup & Restore**
+  - Android Auto Backup (`android:allowBackup="true"`) plus manual **Export Recipes (JSON)** and **Import Recipes (JSON)** via Android's Storage Access Framework (`CreateDocument` / `OpenDocument`).
+- **Localized Strings**
+  - Externalized resources for English (`en`), Serbian Cyrillic (`sr`), Romanian (`ro`), German (`de`), French (`fr`), and Italian (`it`), integrated with Android system per-app language settings (`locales_config.xml`).
+
+## Tech Stack
+
+- **Language:** Kotlin
+- **UI:** Jetpack Compose, Material 3, Navigation Compose
+- **Persistence:** Room (`Recipe`, `Ingredient`, `ScheduleStep`) + `SharedPreferences` for active timer timestamps
+- **Serialization:** `kotlinx.serialization.json`
+- **Min / Target SDK:** API 24 (Android 7.0) / API 37
+
+## Project Structure
+
+```text
+app/src/main/java/com/example/bready/
+├── data/
+│   ├── backup/       # JSON export/import models and serializer
+│   ├── local/        # Room entities, DAO, database, and first-launch seeder
+│   ├── repository/   # OfflineRecipeRepository
+│   └── timer/        # Timestamp state, AlarmManager scheduler, notifications
+├── domain/           # Pure Kotlin BakerMath calculations
+└── ui/
+    ├── components/   # Overflow menu, badges, subtle wheat backdrop
+    ├── recipes/      # Recipe List, Detail (+ Loaf Scaler), Create/Edit/Clone
+    ├── theme/        # Material 3 light & dark bakery color schemes
+    └── timer/        # Smart Stage Timer screen & ViewModel
+```
+
+## Building & Testing
+
+```bash
+# Run unit tests
+./gradlew testDebugUnitTest
+
+# Build debug APK
+./gradlew assembleDebug
+
+# Build release Android App Bundle (for Google Play)
+./gradlew bundleRelease
+```
+
+## Privacy
+
+Bready has no `INTERNET` permission, no ads, no analytics, and no third-party tracking. See [PRIVACY.md](PRIVACY.md) for details.
