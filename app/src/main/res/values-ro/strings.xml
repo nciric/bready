@@ -118,6 +118,9 @@
     <string name="notification_channel_description">Alerte când cronometrul unei etape de coacere ajunge la timpul țintă.</string>
     <string name="notification_timer_title">Etapă finalizată: %1$s</string>
     <string name="notification_timer_body">Timpul planificat al etapei a fost atins. Atinge pentru a verifica timpul scurs sau a adăuga minute.</string>
+    <string name="notification_action_add_15m">+15m</string>
+    <string name="notification_action_add_30m">+30m</string>
+    <string name="notification_action_silence">Oprește alarma</string>
 
     <!-- Copie de rezervă JSON -->
     <string name="export_default_filename">bready-retete-backup.json</string>

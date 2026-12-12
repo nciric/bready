@@ -118,6 +118,9 @@
     <string name="notification_channel_description">Benachrichtigt, wenn ein Backphasen-Timer seine Zielzeit erreicht.</string>
     <string name="notification_timer_title">Phase abgeschlossen: %1$s</string>
     <string name="notification_timer_body">Geplante Zeit für diese Backphase erreicht. Tippen, um verstrichene Zeit zu prüfen oder Zeit hinzuzufügen.</string>
+    <string name="notification_action_add_15m">+15m</string>
+    <string name="notification_action_add_30m">+30m</string>
+    <string name="notification_action_silence">Stumm</string>
 
     <!-- JSON-Backup -->
     <string name="export_default_filename">bready-rezepte-backup.json</string>

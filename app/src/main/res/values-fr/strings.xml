@@ -118,6 +118,9 @@
     <string name="notification_channel_description">Alertes lorsqu\'un minuteur d\'étape de panification atteint l\'heure cible.</string>
     <string name="notification_timer_title">Étape terminée : %1$s</string>
     <string name="notification_timer_body">Le temps prévu pour cette étape est écoulé. Appuyez pour voir le temps écoulé ou ajouter du temps.</string>
+    <string name="notification_action_add_15m">+15m</string>
+    <string name="notification_action_add_30m">+30m</string>
+    <string name="notification_action_silence">Couper le son</string>
 
     <!-- Sauvegarde JSON -->
     <string name="export_default_filename">bready-recettes-sauvegarde.json</string>

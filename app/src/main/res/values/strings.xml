@@ -118,6 +118,9 @@
     <string name="notification_channel_description">Alerts when a bread-baking stage timer reaches its target time.</string>
     <string name="notification_timer_title">Stage Complete: %1$s</string>
     <string name="notification_timer_body">Planned baking stage time reached. Tap to check elapsed time or add more time.</string>
+    <string name="notification_action_add_15m">+15m</string>
+    <string name="notification_action_add_30m">+30m</string>
+    <string name="notification_action_silence">Silence</string>
 
     <!-- JSON Backup & Restore -->
     <string name="export_default_filename">bready-recipes-backup.json</string>

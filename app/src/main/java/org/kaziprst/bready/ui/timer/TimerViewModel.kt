@@ -1,6 +1,7 @@
 package org.kaziprst.bready.ui.timer
 
 import android.content.Context
+import android.content.SharedPreferences
 import org.kaziprst.bready.R
 import org.kaziprst.bready.data.timer.NotificationHelper
 import org.kaziprst.bready.data.timer.TimerAlarmScheduler
@@ -47,12 +48,45 @@ class TimerViewModel(
     )
     val uiState: StateFlow<TimerUiState> = _uiState.asStateFlow()
 
+    private var lastNotifiedTargetMillis: Long = _uiState.value.timer.let { timer ->
+        if (timer.isActive && System.currentTimeMillis() >= timer.targetEndTimeMillis) {
+            timer.targetEndTimeMillis
+        } else {
+            0L
+        }
+    }
+
+    private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
+        val reloaded = timerPreferences.load()
+        _uiState.update {
+            it.copy(
+                timer = reloaded,
+                nowMillis = System.currentTimeMillis()
+            )
+        }
+        if (reloaded.isActive && System.currentTimeMillis() < reloaded.targetEndTimeMillis) {
+            lastNotifiedTargetMillis = 0L
+        }
+    }
+
     init {
+        timerPreferences.registerListener(prefsListener)
         viewModelScope.launch {
             while (true) {
                 delay(500L)
-                if (_uiState.value.timer.isActive) {
-                    _uiState.update { it.copy(nowMillis = System.currentTimeMillis()) }
+                val currentTimer = _uiState.value.timer
+                if (currentTimer.isActive) {
+                    val now = System.currentTimeMillis()
+                    _uiState.update { it.copy(nowMillis = now) }
+                    if (now >= currentTimer.targetEndTimeMillis &&
+                        lastNotifiedTargetMillis != currentTimer.targetEndTimeMillis
+                    ) {
+                        lastNotifiedTargetMillis = currentTimer.targetEndTimeMillis
+                        val label = currentTimer.label.ifBlank {
+                            appContext.getString(R.string.timer_default_custom_stage)
+                        }
+                        NotificationHelper.showTimerCompleteNotification(appContext, label)
+                    }
                 }
             }
         }
@@ -83,6 +117,7 @@ class TimerViewModel(
             nowMillis = now
         )
         NotificationHelper.cancelTimerNotification(appContext)
+        lastNotifiedTargetMillis = 0L
         timerPreferences.save(newState)
         val exact = alarmScheduler.schedule(newState.targetEndTimeMillis, newState.label)
         _uiState.update {
@@ -99,6 +134,7 @@ class TimerViewModel(
         if (!current.isActive) return
         val updated = current.withAddedMinutes(minutes)
         NotificationHelper.cancelTimerNotification(appContext)
+        lastNotifiedTargetMillis = 0L
         timerPreferences.save(updated)
         val exact = alarmScheduler.schedule(updated.targetEndTimeMillis, updated.label)
         _uiState.update {
@@ -116,6 +152,7 @@ class TimerViewModel(
         val now = System.currentTimeMillis()
         val reset = current.resetFrom(now)
         NotificationHelper.cancelTimerNotification(appContext)
+        lastNotifiedTargetMillis = 0L
         timerPreferences.save(reset)
         val exact = alarmScheduler.schedule(reset.targetEndTimeMillis, reset.label)
         _uiState.update {
@@ -137,5 +174,10 @@ class TimerViewModel(
                 nowMillis = System.currentTimeMillis()
             )
         }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        timerPreferences.unregisterListener(prefsListener)
     }
 }

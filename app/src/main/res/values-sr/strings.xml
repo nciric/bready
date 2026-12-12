@@ -118,6 +118,9 @@
     <string name="notification_channel_description">Обавештења када тајмер фазе печења хлеба достигне циљно време.</string>
     <string name="notification_timer_title">Фаза завршена: %1$s</string>
     <string name="notification_timer_body">Достигнуто је планирано време фазе печења. Додирните за проверу протеклог времена или додавање минута.</string>
+    <string name="notification_action_add_15m">+15m</string>
+    <string name="notification_action_add_30m">+30m</string>
+    <string name="notification_action_silence">Утишај</string>
 
     <!-- JSON резервна копија -->
     <string name="export_default_filename">bready-recepti-kopija.json</string>

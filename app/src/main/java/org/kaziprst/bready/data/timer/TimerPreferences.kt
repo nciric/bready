@@ -35,6 +35,14 @@ class TimerPreferences(context: Context) {
         }
     }
 
+    fun registerListener(listener: android.content.SharedPreferences.OnSharedPreferenceChangeListener) {
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+    }
+
+    fun unregisterListener(listener: android.content.SharedPreferences.OnSharedPreferenceChangeListener) {
+        prefs.unregisterOnSharedPreferenceChangeListener(listener)
+    }
+
     fun clear() {
         prefs.edit { clear() }
     }

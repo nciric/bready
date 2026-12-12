@@ -118,6 +118,9 @@
     <string name="notification_channel_description">Avvisi quando il timer di una fase di panificazione raggiunge il tempo target.</string>
     <string name="notification_timer_title">Fase completata: %1$s</string>
     <string name="notification_timer_body">Tempo previsto per questa fase raggiunto. Tocca per controllare il tempo trascorso o aggiungere minuti.</string>
+    <string name="notification_action_add_15m">+15m</string>
+    <string name="notification_action_add_30m">+30m</string>
+    <string name="notification_action_silence">Silenzia</string>
 
     <!-- Backup JSON -->
     <string name="export_default_filename">bready-ricette-backup.json</string>
