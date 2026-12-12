@@ -14,7 +14,6 @@
     <string name="action_delete">Delete</string>
     <string name="action_edit">Edit</string>
     <string name="action_clone">Clone Recipe</string>
-    <string name="action_ok">OK</string>
 
     <!-- Recipe List -->
     <string name="recipe_list_title">Bread Recipes</string>
@@ -22,7 +21,6 @@
     <string name="recipe_list_empty_subtitle">Tap + to create your first sourdough or bread formula.</string>
     <string name="action_new_recipe">New Recipe</string>
     <string name="recipe_summary_format">%1$dg dough · %2$d ingredients · %3$d steps</string>
-    <string name="recipe_hydration_badge">Hydration %1$s</string>
     <string name="recipe_flour_badge">Flour %1$dg</string>
     <string name="delete_recipe_title">Delete recipe?</string>
     <string name="delete_recipe_message">Are you sure you want to delete \"%1$s\"? This cannot be undone.</string>
@@ -48,7 +46,7 @@
     <string name="scaler_preset_2x">2x</string>
     <string name="scaled_recipe_name_format">%1$s (%2$sg)</string>
     <string name="scaled_recipe_saved_message">Saved scaled recipe \"%1$s\"</string>
-    <string name="section_ingredients">Ingredients &amp; Baker\'s %</string>
+    <string name="section_ingredients" formatted="false">Ingredients &amp; Baker\'s %</string>
     <string name="label_total_flour">Total Flour: %1$s g</string>
     <string name="label_flour_tag">Flour</string>
     <string name="label_zero_flour_warning">No flour marked — baker\'s percentages unavailable</string>
@@ -57,8 +55,8 @@
     <string name="weight_base_hint">(base %1$s g)</string>
     <string name="section_schedule">Baking Schedule</string>
     <string name="step_duration_minutes">%1$d min</string>
+    <string name="step_duration_hours">%1$dh</string>
     <string name="step_duration_hours_minutes">%1$dh %2$dm</string>
-    <string name="action_start_timer">Start Timer</string>
     <string name="step_order_format">Step %1$d</string>
 
     <!-- Recipe Create / Edit -->
@@ -72,7 +70,6 @@
     <string name="field_ingredient_name">Ingredient</string>
     <string name="field_weight_grams">Weight (g)</string>
     <string name="label_is_flour">Flour</string>
-    <string name="label_bakers_pct_short">Baker\'s %</string>
     <string name="action_remove_ingredient">Remove ingredient</string>
     <string name="action_add_step">Add Schedule Step</string>
     <string name="field_stage_name">Stage Name</string>
@@ -85,32 +82,36 @@
     <string name="validation_ingredient_required">Add at least one named ingredient with weight &gt; 0.</string>
     <string name="recipe_saved_message">Recipe saved</string>
 
-    <!-- Smart Stage Timer -->
-    <string name="timer_title">Bake Stage Timer</string>
+    <!-- Global Bake Timer -->
+    <string name="timer_title">Bake Timer</string>
     <string name="timer_active_banner">Active Timer: %1$s · %2$s left</string>
     <string name="timer_overtime_banner">Timer Done: %1$s · +%2$s overtime</string>
     <string name="timer_no_active">No active timer</string>
-    <string name="timer_setup_subtitle">Start a custom timer or tap Start Timer on any recipe step.</string>
-    <string name="timer_stage_name_label">Stage Name</string>
-    <string name="timer_default_custom_stage">Custom Bake Stage</string>
-    <string name="timer_duration_label">Planned Duration (minutes)</string>
-    <string name="timer_start_button">Start Stage Timer</string>
+    <string name="timer_setup_subtitle">Set a global bake timer to track remaining time, total time, and estimated finish.</string>
+    <string name="timer_stage_name_label">Timer Label (optional)</string>
+    <string name="timer_default_custom_stage">Bake Timer</string>
+    <string name="timer_duration_label">Duration (minutes)</string>
+    <string name="timer_start_button">Start Timer</string>
     <string name="timer_remaining_label">Time Remaining</string>
     <string name="timer_overtime_label">Overtime</string>
-    <string name="timer_elapsed_label">Total Elapsed Time</string>
-    <string name="timer_planned_plus_added">Planned: %1$d min · Added: +%2$d min</string>
+    <string name="timer_elapsed_label">Total Elapsed</string>
+    <string name="timer_finish_time">Finish: %1$s</string>
+    <string name="timer_total_time">Total time: %1$s</string>
+    <string name="timer_total_time_with_added">Total time: %1$s (base %2$s + %3$dm added)</string>
+    <string name="timer_add_5m">+5m</string>
     <string name="timer_add_15m">+15m</string>
     <string name="timer_add_30m">+30m</string>
-    <string name="timer_finish_and_log">Finish &amp; Log Stage</string>
-    <string name="timer_cancel_button">Discard Timer</string>
-    <string name="timer_linked_recipe">Linked Recipe: %1$s</string>
-    <string name="timer_notification_permission_rationale">Enable notifications to receive an alert when a baking stage finishes.</string>
+    <string name="timer_add_1h">+1h</string>
+    <string name="timer_reset_button">Reset</string>
+    <string name="timer_stop_button">Stop</string>
+    <string name="timer_preset_15m">15m</string>
+    <string name="timer_preset_30m">30m</string>
+    <string name="timer_preset_1h">1h</string>
+    <string name="timer_preset_2h">2h</string>
+    <string name="timer_preset_4h">4h</string>
+    <string name="timer_notification_permission_rationale">Enable notifications to receive an alert when the bake timer finishes.</string>
     <string name="timer_enable_notifications">Allow Notifications</string>
     <string name="timer_exact_alarm_fallback_note">Using battery-friendly alarm scheduling; exact alarms are restricted in system settings.</string>
-    <string name="timer_logged_message">Logged \"%1$s\" (%2$d min elapsed)</string>
-    <string name="timer_finished_standalone">Finished \"%1$s\" (%2$d min elapsed)</string>
-    <string name="timer_bake_log_entry">[%1$s] %2$s: %3$d min actual (planned %4$d min, +%5$d min added)</string>
-    <string name="timer_step_log_entry">[%1$s] Actual: %2$d min (+%3$d min added)</string>
 
     <!-- Timer Notifications -->
     <string name="notification_channel_name">Baking Stage Alarms</string>

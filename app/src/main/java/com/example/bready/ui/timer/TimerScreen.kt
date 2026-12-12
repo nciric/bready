@@ -2,10 +2,13 @@ package com.example.bready.ui.timer
 
 import android.Manifest
 import android.os.Build
+import android.text.format.DateFormat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,9 +22,10 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.Button
@@ -30,6 +34,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -57,6 +62,8 @@ import androidx.compose.ui.unit.dp
 import com.example.bready.R
 import com.example.bready.data.timer.NotificationHelper
 import com.example.bready.ui.components.BreadyOverflowMenu
+import com.example.bready.ui.components.formatStepDuration
+import java.util.Date
 import java.util.Locale
 import kotlin.math.abs
 
@@ -64,12 +71,13 @@ import kotlin.math.abs
 @Composable
 fun TimerScreen(
     uiState: TimerUiState,
-    onCustomStageNameChange: (String) -> Unit,
-    onCustomDurationChange: (String) -> Unit,
-    onStartCustomTimer: () -> Unit,
+    onLabelChange: (String) -> Unit,
+    onDurationChange: (String) -> Unit,
+    onSelectPresetMinutes: (Int) -> Unit,
+    onStartTimer: () -> Unit,
     onAddMinutes: (Int) -> Unit,
-    onFinishAndLog: () -> Unit,
-    onDiscardTimer: () -> Unit,
+    onResetTimer: () -> Unit,
+    onClearTimer: () -> Unit,
     onExportJson: () -> Unit,
     onImportJson: () -> Unit,
     modifier: Modifier = Modifier
@@ -148,20 +156,22 @@ fun TimerScreen(
                 ActiveTimerCard(
                     uiState = uiState,
                     onAddMinutes = onAddMinutes,
-                    onFinishAndLog = onFinishAndLog,
-                    onDiscardTimer = onDiscardTimer
+                    onResetTimer = onResetTimer,
+                    onClearTimer = onClearTimer
                 )
             } else {
-                CustomTimerSetupCard(
-                    stageName = uiState.customStageName,
-                    durationText = uiState.customDurationText,
-                    onStageNameChange = onCustomStageNameChange,
-                    onDurationChange = onCustomDurationChange,
+                GlobalTimerSetupCard(
+                    labelInput = uiState.labelInput,
+                    durationText = uiState.durationMinutesInput,
+                    nowMillis = uiState.nowMillis,
+                    onLabelChange = onLabelChange,
+                    onDurationChange = onDurationChange,
+                    onSelectPresetMinutes = onSelectPresetMinutes,
                     onStartClick = {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !hasNotificationPermission) {
                             permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                         }
-                        onStartCustomTimer()
+                        onStartTimer()
                     }
                 )
             }
@@ -169,17 +179,22 @@ fun TimerScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ActiveTimerCard(
     uiState: TimerUiState,
     onAddMinutes: (Int) -> Unit,
-    onFinishAndLog: () -> Unit,
-    onDiscardTimer: () -> Unit
+    onResetTimer: () -> Unit,
+    onClearTimer: () -> Unit
 ) {
+    val context = LocalContext.current
     val timer = uiState.timer
     val remaining = uiState.remainingMillis
     val elapsed = uiState.elapsedMillis
     val isOvertime = uiState.isOvertime
+    val finishTimeFormatted = remember(timer.targetEndTimeMillis) {
+        DateFormat.getTimeFormat(context).format(Date(timer.targetEndTimeMillis))
+    }
 
     ElevatedCard(
         colors = CardDefaults.elevatedCardColors(
@@ -193,31 +208,59 @@ private fun ActiveTimerCard(
     ) {
         Column(
             modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 Text(
-                    text = timer.stageName,
+                    text = timer.label.ifBlank { stringResource(R.string.timer_default_custom_stage) },
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold
                 )
-                timer.recipeName?.let { recipeName ->
-                    Text(
-                        text = stringResource(R.string.timer_linked_recipe, recipeName),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
+                Surface(
+                    shape = MaterialTheme.shapes.small,
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Schedule,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.timer_finish_time, finishTimeFormatted),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
-                Text(
-                    text = stringResource(
-                        R.string.timer_planned_plus_added,
-                        timer.plannedDurationMinutes,
-                        timer.totalAddedMinutes
-                    ),
-                    style = MaterialTheme.typography.labelLarge
-                )
             }
 
-            // Two live numbers: Time Remaining (or Overtime) and Total Elapsed Time
+            // Total time (including added minutes)
+            val totalFormatted = formatStepDuration(timer.totalTargetMinutes)
+            val totalText = if (timer.totalAddedMinutes > 0) {
+                stringResource(
+                    R.string.timer_total_time_with_added,
+                    totalFormatted,
+                    formatStepDuration(timer.plannedDurationMinutes),
+                    timer.totalAddedMinutes
+                )
+            } else {
+                stringResource(R.string.timer_total_time, totalFormatted)
+            }
+            Text(
+                text = totalText,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Medium
+            )
+
+            // Remaining / Overtime & Total Elapsed Time
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -294,60 +337,70 @@ private fun ActiveTimerCard(
                 )
             }
 
-            // Quick-add buttons (+15m, +30m)
+            // Quick-add buttons (+5m, +15m, +30m, +1h)
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                val quickAdds = listOf(
+                    5 to R.string.timer_add_5m,
+                    15 to R.string.timer_add_15m,
+                    30 to R.string.timer_add_30m,
+                    60 to R.string.timer_add_1h
+                )
+                quickAdds.forEach { (mins, labelRes) ->
+                    FilledTonalButton(onClick = { onAddMinutes(mins) }) {
+                        Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(stringResource(labelRes))
+                    }
+                }
+            }
+
+            // Reset & Stop/Clear
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                FilledTonalButton(
-                    onClick = { onAddMinutes(15) },
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Icon(Icons.Default.Add, contentDescription = null)
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.timer_add_15m))
-                }
-                FilledTonalButton(
-                    onClick = { onAddMinutes(30) },
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Icon(Icons.Default.Add, contentDescription = null)
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.timer_add_30m))
-                }
-            }
-
-            // Finish & Log Stage + Discard
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
-                    onClick = onFinishAndLog,
-                    modifier = Modifier.fillMaxWidth()
+                    onClick = onResetTimer,
+                    modifier = Modifier.weight(1f)
                 ) {
-                    Icon(Icons.Default.CheckCircle, contentDescription = null)
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(stringResource(R.string.timer_finish_and_log))
+                    Icon(Icons.Default.Refresh, contentDescription = null)
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(stringResource(R.string.timer_reset_button))
                 }
                 OutlinedButton(
-                    onClick = onDiscardTimer,
-                    modifier = Modifier.fillMaxWidth()
+                    onClick = onClearTimer,
+                    modifier = Modifier.weight(1f)
                 ) {
                     Icon(Icons.Default.Stop, contentDescription = null)
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(stringResource(R.string.timer_cancel_button))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(stringResource(R.string.timer_stop_button))
                 }
             }
         }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CustomTimerSetupCard(
-    stageName: String,
+private fun GlobalTimerSetupCard(
+    labelInput: String,
     durationText: String,
-    onStageNameChange: (String) -> Unit,
+    nowMillis: Long,
+    onLabelChange: (String) -> Unit,
     onDurationChange: (String) -> Unit,
+    onSelectPresetMinutes: (Int) -> Unit,
     onStartClick: () -> Unit
 ) {
+    val context = LocalContext.current
+    val parsedMinutes = durationText.toIntOrNull()?.coerceAtLeast(1) ?: 60
+    val estimatedFinish = remember(parsedMinutes, nowMillis / 15_000L) {
+        DateFormat.getTimeFormat(context).format(Date(nowMillis + parsedMinutes * 60_000L))
+    }
+
     Card(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
@@ -381,12 +434,33 @@ private fun CustomTimerSetupCard(
             )
 
             OutlinedTextField(
-                value = stageName,
-                onValueChange = onStageNameChange,
+                value = labelInput,
+                onValueChange = onLabelChange,
                 label = { Text(stringResource(R.string.timer_stage_name_label)) },
+                placeholder = { Text(stringResource(R.string.timer_default_custom_stage)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
+
+            val presets = listOf(
+                15 to R.string.timer_preset_15m,
+                30 to R.string.timer_preset_30m,
+                60 to R.string.timer_preset_1h,
+                120 to R.string.timer_preset_2h,
+                240 to R.string.timer_preset_4h
+            )
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                presets.forEach { (mins, labelRes) ->
+                    FilterChip(
+                        selected = parsedMinutes == mins,
+                        onClick = { onSelectPresetMinutes(mins) },
+                        label = { Text(stringResource(labelRes)) }
+                    )
+                }
+            }
 
             OutlinedTextField(
                 value = durationText,
@@ -396,6 +470,24 @@ private fun CustomTimerSetupCard(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth()
             )
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Schedule,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                    tint = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = stringResource(R.string.timer_finish_time, estimatedFinish),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Medium
+                )
+            }
 
             Button(
                 onClick = onStartClick,

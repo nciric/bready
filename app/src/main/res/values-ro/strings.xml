@@ -14,7 +14,6 @@
     <string name="action_delete">Șterge</string>
     <string name="action_edit">Editează</string>
     <string name="action_clone">Clonează rețeta</string>
-    <string name="action_ok">OK</string>
 
     <!-- Lista de rețete -->
     <string name="recipe_list_title">Rețete de pâine</string>
@@ -22,7 +21,6 @@
     <string name="recipe_list_empty_subtitle">Atinge + pentru a crea prima ta formulă de pâine sau maia.</string>
     <string name="action_new_recipe">Rețetă nouă</string>
     <string name="recipe_summary_format">%1$dg aluat · %2$d ingrediente · %3$d pași</string>
-    <string name="recipe_hydration_badge">Hidratare %1$s</string>
     <string name="recipe_flour_badge">Făină %1$dg</string>
     <string name="delete_recipe_title">Ștergi rețeta?</string>
     <string name="delete_recipe_message">Sigur vrei să ștergi \"%1$s\"? Această acțiune nu poate fi anulată.</string>
@@ -48,7 +46,7 @@
     <string name="scaler_preset_2x">2x</string>
     <string name="scaled_recipe_name_format">%1$s (%2$sg)</string>
     <string name="scaled_recipe_saved_message">Rețetă scalată salvată \"%1$s\"</string>
-    <string name="section_ingredients">Ingrediente și % brutarului</string>
+    <string name="section_ingredients" formatted="false">Ingrediente și % brutarului</string>
     <string name="label_total_flour">Total făină: %1$s g</string>
     <string name="label_flour_tag">Făină</string>
     <string name="label_zero_flour_warning">Nicio făină marcată — procentele brutarului nu sunt disponibile</string>
@@ -57,8 +55,8 @@
     <string name="weight_base_hint">(bază %1$s g)</string>
     <string name="section_schedule">Program de coacere</string>
     <string name="step_duration_minutes">%1$d min</string>
+    <string name="step_duration_hours">%1$dh</string>
     <string name="step_duration_hours_minutes">%1$dh %2$dm</string>
-    <string name="action_start_timer">Pornește cronometrul</string>
     <string name="step_order_format">Pasul %1$d</string>
 
     <!-- Creare / Editare rețetă -->
@@ -72,7 +70,6 @@
     <string name="field_ingredient_name">Ingredient</string>
     <string name="field_weight_grams">Greutate (g)</string>
     <string name="label_is_flour">Făină</string>
-    <string name="label_bakers_pct_short">% brutar</string>
     <string name="action_remove_ingredient">Elimină ingredientul</string>
     <string name="action_add_step">Adaugă pas</string>
     <string name="field_stage_name">Numele etapei</string>
@@ -85,32 +82,36 @@
     <string name="validation_ingredient_required">Adaugă cel puțin un ingredient cu nume și greutate &gt; 0.</string>
     <string name="recipe_saved_message">Rețetă salvată</string>
 
-    <!-- Cronometru inteligent de etapă -->
-    <string name="timer_title">Cronometru etapă de coacere</string>
+    <!-- Cronometru global de coacere -->
+    <string name="timer_title">Cronometru coacere</string>
     <string name="timer_active_banner">Cronometru activ: %1$s · %2$s rămas</string>
     <string name="timer_overtime_banner">Cronometru terminat: %1$s · +%2$s depășire</string>
     <string name="timer_no_active">Niciun cronometru activ</string>
-    <string name="timer_setup_subtitle">Pornește un cronometru personalizat sau atinge Pornește cronometrul pe orice pas al rețetei.</string>
-    <string name="timer_stage_name_label">Numele etapei</string>
-    <string name="timer_default_custom_stage">Etapă personalizată de coacere</string>
-    <string name="timer_duration_label">Durată planificată (minute)</string>
-    <string name="timer_start_button">Pornește cronometrul etapei</string>
+    <string name="timer_setup_subtitle">Setează un cronometru global pentru a urmări timpul rămas, durata totală și ora estimată de finalizare.</string>
+    <string name="timer_stage_name_label">Etichetă cronometru (opțional)</string>
+    <string name="timer_default_custom_stage">Cronometru coacere</string>
+    <string name="timer_duration_label">Durată (minute)</string>
+    <string name="timer_start_button">Pornește cronometrul</string>
     <string name="timer_remaining_label">Timp rămas</string>
     <string name="timer_overtime_label">Depășire</string>
-    <string name="timer_elapsed_label">Timp total scurs</string>
-    <string name="timer_planned_plus_added">Planificat: %1$d min · Adăugat: +%2$d min</string>
+    <string name="timer_elapsed_label">Total scurs</string>
+    <string name="timer_finish_time">Final: %1$s</string>
+    <string name="timer_total_time">Timp total: %1$s</string>
+    <string name="timer_total_time_with_added">Timp total: %1$s (bază %2$s + %3$dm adăugat)</string>
+    <string name="timer_add_5m">+5m</string>
     <string name="timer_add_15m">+15m</string>
     <string name="timer_add_30m">+30m</string>
-    <string name="timer_finish_and_log">Finalizează și notează etapa</string>
-    <string name="timer_cancel_button">Renunță la cronometru</string>
-    <string name="timer_linked_recipe">Rețetă asociată: %1$s</string>
-    <string name="timer_notification_permission_rationale">Activează notificările pentru a primi o alertă la finalizarea etapei de coacere.</string>
+    <string name="timer_add_1h">+1h</string>
+    <string name="timer_reset_button">Resetează</string>
+    <string name="timer_stop_button">Oprește</string>
+    <string name="timer_preset_15m">15m</string>
+    <string name="timer_preset_30m">30m</string>
+    <string name="timer_preset_1h">1h</string>
+    <string name="timer_preset_2h">2h</string>
+    <string name="timer_preset_4h">4h</string>
+    <string name="timer_notification_permission_rationale">Activează notificările pentru a primi o alertă la finalizarea cronometrului.</string>
     <string name="timer_enable_notifications">Permite notificările</string>
     <string name="timer_exact_alarm_fallback_note">Se folosește programarea economă a alarmei; alarmele exacte sunt restricționate în setările sistemului.</string>
-    <string name="timer_logged_message">Notat \"%1$s\" (%2$d min scurse)</string>
-    <string name="timer_finished_standalone">Finalizat \"%1$s\" (%2$d min scurse)</string>
-    <string name="timer_bake_log_entry">[%1$s] %2$s: %3$d min real (planificat %4$d min, +%5$d min adăugat)</string>
-    <string name="timer_step_log_entry">[%1$s] Real: %2$d min (+%3$d min adăugat)</string>
 
     <!-- Notificări cronometru -->
     <string name="notification_channel_name">Alarme etape de coacere</string>

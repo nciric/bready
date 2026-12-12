@@ -14,7 +14,6 @@
     <string name="action_delete">Supprimer</string>
     <string name="action_edit">Modifier</string>
     <string name="action_clone">Cloner la recette</string>
-    <string name="action_ok">OK</string>
 
     <!-- Liste des recettes -->
     <string name="recipe_list_title">Recettes de pain</string>
@@ -22,7 +21,6 @@
     <string name="recipe_list_empty_subtitle">Appuyez sur + pour créer votre première formule de pain ou levain.</string>
     <string name="action_new_recipe">Nouvelle recette</string>
     <string name="recipe_summary_format">%1$dg de pâte · %2$d ingrédients · %3$d étapes</string>
-    <string name="recipe_hydration_badge">Hydratation %1$s</string>
     <string name="recipe_flour_badge">Farine %1$dg</string>
     <string name="delete_recipe_title">Supprimer la recette ?</string>
     <string name="delete_recipe_message">Voulez-vous vraiment supprimer \"%1$s\" ? Cette action est irréversible.</string>
@@ -48,7 +46,7 @@
     <string name="scaler_preset_2x">2x</string>
     <string name="scaled_recipe_name_format">%1$s (%2$sg)</string>
     <string name="scaled_recipe_saved_message">Recette ajustée enregistrée \"%1$s\"</string>
-    <string name="section_ingredients">Ingrédients et % du boulanger</string>
+    <string name="section_ingredients" formatted="false">Ingrédients et % du boulanger</string>
     <string name="label_total_flour">Farine totale : %1$s g</string>
     <string name="label_flour_tag">Farine</string>
     <string name="label_zero_flour_warning">Aucune farine cochée — pourcentages du boulanger indisponibles</string>
@@ -57,8 +55,8 @@
     <string name="weight_base_hint">(base %1$s g)</string>
     <string name="section_schedule">Planning de panification</string>
     <string name="step_duration_minutes">%1$d min</string>
+    <string name="step_duration_hours">%1$dh</string>
     <string name="step_duration_hours_minutes">%1$dh %2$dm</string>
-    <string name="action_start_timer">Lancer le minuteur</string>
     <string name="step_order_format">Étape %1$d</string>
 
     <!-- Création / Édition de recette -->
@@ -72,7 +70,6 @@
     <string name="field_ingredient_name">Ingrédient</string>
     <string name="field_weight_grams">Poids (g)</string>
     <string name="label_is_flour">Farine</string>
-    <string name="label_bakers_pct_short">% boul.</string>
     <string name="action_remove_ingredient">Supprimer l\'ingrédient</string>
     <string name="action_add_step">Ajouter une étape</string>
     <string name="field_stage_name">Nom de l\'étape</string>
@@ -85,32 +82,36 @@
     <string name="validation_ingredient_required">Ajoutez au moins un ingrédient nommé avec un poids &gt; 0.</string>
     <string name="recipe_saved_message">Recette enregistrée</string>
 
-    <!-- Minuteur intelligent d'étape -->
-    <string name="timer_title">Minuteur d\'étape</string>
+    <!-- Minuteur global de cuisson -->
+    <string name="timer_title">Minuteur de cuisson</string>
     <string name="timer_active_banner">Minuteur actif : %1$s · %2$s restant</string>
     <string name="timer_overtime_banner">Minuteur terminé : %1$s · +%2$s dépassé</string>
     <string name="timer_no_active">Aucun minuteur actif</string>
-    <string name="timer_setup_subtitle">Lancez un minuteur personnalisé ou appuyez sur Lancer le minuteur sur n\'importe quelle étape.</string>
-    <string name="timer_stage_name_label">Nom de l\'étape</string>
-    <string name="timer_default_custom_stage">Étape de cuisson personnalisée</string>
-    <string name="timer_duration_label">Durée prévue (minutes)</string>
+    <string name="timer_setup_subtitle">Réglez un minuteur global pour suivre le temps restant, la durée totale et l\'heure de fin estimée.</string>
+    <string name="timer_stage_name_label">Nom du minuteur (optionnel)</string>
+    <string name="timer_default_custom_stage">Minuteur de cuisson</string>
+    <string name="timer_duration_label">Durée (minutes)</string>
     <string name="timer_start_button">Démarrer le minuteur</string>
     <string name="timer_remaining_label">Temps restant</string>
     <string name="timer_overtime_label">Dépassement</string>
-    <string name="timer_elapsed_label">Temps total écoulé</string>
-    <string name="timer_planned_plus_added">Prévu : %1$d min · Ajouté : +%2$d min</string>
+    <string name="timer_elapsed_label">Total écoulé</string>
+    <string name="timer_finish_time">Fin : %1$s</string>
+    <string name="timer_total_time">Temps total : %1$s</string>
+    <string name="timer_total_time_with_added">Temps total : %1$s (base %2$s + %3$dm ajoutées)</string>
+    <string name="timer_add_5m">+5m</string>
     <string name="timer_add_15m">+15m</string>
     <string name="timer_add_30m">+30m</string>
-    <string name="timer_finish_and_log">Terminer et enregistrer l\'étape</string>
-    <string name="timer_cancel_button">Abandonner le minuteur</string>
-    <string name="timer_linked_recipe">Recette associée : %1$s</string>
-    <string name="timer_notification_permission_rationale">Activez les notifications pour recevoir une alerte lorsqu\'une étape est terminée.</string>
+    <string name="timer_add_1h">+1h</string>
+    <string name="timer_reset_button">Réinitialiser</string>
+    <string name="timer_stop_button">Arrêter</string>
+    <string name="timer_preset_15m">15m</string>
+    <string name="timer_preset_30m">30m</string>
+    <string name="timer_preset_1h">1h</string>
+    <string name="timer_preset_2h">2h</string>
+    <string name="timer_preset_4h">4h</string>
+    <string name="timer_notification_permission_rationale">Activez les notifications pour recevoir une alerte à la fin du minuteur.</string>
     <string name="timer_enable_notifications">Autoriser les notifications</string>
     <string name="timer_exact_alarm_fallback_note">Planification économe en batterie utilisée ; les alarmes exactes sont restreintes dans les paramètres système.</string>
-    <string name="timer_logged_message">\"%1$s\" enregistré (%2$d min écoulées)</string>
-    <string name="timer_finished_standalone">\"%1$s\" terminé (%2$d min écoulées)</string>
-    <string name="timer_bake_log_entry">[%1$s] %2$s : %3$d min réel (prévu %4$d min, +%5$d min ajouté)</string>
-    <string name="timer_step_log_entry">[%1$s] Réel : %2$d min (+%3$d min ajouté)</string>
 
     <!-- Notifications du minuteur -->
     <string name="notification_channel_name">Alarmes d\'étapes de cuisson</string>

@@ -14,7 +14,6 @@
     <string name="action_delete">Обриши</string>
     <string name="action_edit">Измени</string>
     <string name="action_clone">Дуплирај рецепт</string>
-    <string name="action_ok">У реду</string>
 
     <!-- Листа рецепата -->
     <string name="recipe_list_title">Рецепти за хлеб</string>
@@ -22,7 +21,6 @@
     <string name="recipe_list_empty_subtitle">Додирните + да направите свој први рецепт за кисело тесто или хлеб.</string>
     <string name="action_new_recipe">Нови рецепт</string>
     <string name="recipe_summary_format">%1$dg теста · %2$d састојака · %3$d корака</string>
-    <string name="recipe_hydration_badge">Хидратација %1$s</string>
     <string name="recipe_flour_badge">Брашно %1$dg</string>
     <string name="delete_recipe_title">Обрисати рецепт?</string>
     <string name="delete_recipe_message">Да ли сте сигурни да желите да обришете \"%1$s\"? Ова радња се не може опозвати.</string>
@@ -48,7 +46,7 @@
     <string name="scaler_preset_2x">2x</string>
     <string name="scaled_recipe_name_format">%1$s (%2$sg)</string>
     <string name="scaled_recipe_saved_message">Сачуван скалирани рецепт \"%1$s\"</string>
-    <string name="section_ingredients">Састојци и пекарски %</string>
+    <string name="section_ingredients" formatted="false">Састојци и пекарски %</string>
     <string name="label_total_flour">Укупно брашна: %1$s g</string>
     <string name="label_flour_tag">Брашно</string>
     <string name="label_zero_flour_warning">Нема означеног брашна — пекарски проценти нису доступни</string>
@@ -57,8 +55,8 @@
     <string name="weight_base_hint">(основа %1$s g)</string>
     <string name="section_schedule">Распоред печења</string>
     <string name="step_duration_minutes">%1$d min</string>
+    <string name="step_duration_hours">%1$dh</string>
     <string name="step_duration_hours_minutes">%1$dh %2$dm</string>
-    <string name="action_start_timer">Покрени тајмер</string>
     <string name="step_order_format">Корак %1$d</string>
 
     <!-- Креирање / Измена рецепта -->
@@ -72,7 +70,6 @@
     <string name="field_ingredient_name">Састојак</string>
     <string name="field_weight_grams">Тежина (g)</string>
     <string name="label_is_flour">Брашно</string>
-    <string name="label_bakers_pct_short">Пекарски %</string>
     <string name="action_remove_ingredient">Уклони састојак</string>
     <string name="action_add_step">Додај корак</string>
     <string name="field_stage_name">Назив фазе</string>
@@ -85,32 +82,36 @@
     <string name="validation_ingredient_required">Додајте бар један именовани састојак са тежином &gt; 0.</string>
     <string name="recipe_saved_message">Рецепт је сачуван</string>
 
-    <!-- Паметни тајмер фаза -->
-    <string name="timer_title">Тајмер фазе печења</string>
+    <!-- Глобални тајмер печења -->
+    <string name="timer_title">Тајмер печења</string>
     <string name="timer_active_banner">Активан тајмер: %1$s · преостало %2$s</string>
     <string name="timer_overtime_banner">Тајмер завршен: %1$s · +%2$s преко</string>
     <string name="timer_no_active">Нема активног тајмера</string>
-    <string name="timer_setup_subtitle">Покрените прилагођени тајмер или додирните Покрени тајмер на било ком кораку рецепта.</string>
-    <string name="timer_stage_name_label">Назив фазе</string>
-    <string name="timer_default_custom_stage">Прилагођена фаза печења</string>
-    <string name="timer_duration_label">Планирано трајање (минути)</string>
-    <string name="timer_start_button">Покрени тајмер фазе</string>
+    <string name="timer_setup_subtitle">Подесите глобални тајмер за праћење преосталог времена, укупног трајања и процењеног завршетка.</string>
+    <string name="timer_stage_name_label">Назив тајмера (опционо)</string>
+    <string name="timer_default_custom_stage">Тајмер печења</string>
+    <string name="timer_duration_label">Трајање (минути)</string>
+    <string name="timer_start_button">Покрени тајмер</string>
     <string name="timer_remaining_label">Преостало време</string>
     <string name="timer_overtime_label">Прекорачење</string>
-    <string name="timer_elapsed_label">Укупно протекло време</string>
-    <string name="timer_planned_plus_added">Планирано: %1$d min · Додато: +%2$d min</string>
+    <string name="timer_elapsed_label">Укупно протекло</string>
+    <string name="timer_finish_time">Завршетак: %1$s</string>
+    <string name="timer_total_time">Укупно време: %1$s</string>
+    <string name="timer_total_time_with_added">Укупно време: %1$s (основа %2$s + %3$dm додато)</string>
+    <string name="timer_add_5m">+5m</string>
     <string name="timer_add_15m">+15m</string>
     <string name="timer_add_30m">+30m</string>
-    <string name="timer_finish_and_log">Заврши и забележи фазу</string>
-    <string name="timer_cancel_button">Откажи тајмер</string>
-    <string name="timer_linked_recipe">Повезани рецепт: %1$s</string>
-    <string name="timer_notification_permission_rationale">Укључите обавештења да бисте добили аларм када се фаза печења заврши.</string>
+    <string name="timer_add_1h">+1h</string>
+    <string name="timer_reset_button">Ресетуј</string>
+    <string name="timer_stop_button">Заустави</string>
+    <string name="timer_preset_15m">15m</string>
+    <string name="timer_preset_30m">30m</string>
+    <string name="timer_preset_1h">1h</string>
+    <string name="timer_preset_2h">2h</string>
+    <string name="timer_preset_4h">4h</string>
+    <string name="timer_notification_permission_rationale">Укључите обавештења да бисте добили аларм када се тајмер заврши.</string>
     <string name="timer_enable_notifications">Дозволи обавештења</string>
     <string name="timer_exact_alarm_fallback_note">Користи се штедљиво заказивање аларма; тачни аларми су ограничени у подешавањима система.</string>
-    <string name="timer_logged_message">Забележено \"%1$s\" (протекло %2$d min)</string>
-    <string name="timer_finished_standalone">Завршено \"%1$s\" (протекло %2$d min)</string>
-    <string name="timer_bake_log_entry">[%1$s] %2$s: %3$d min стварно (планирано %4$d min, +%5$d min додато)</string>
-    <string name="timer_step_log_entry">[%1$s] Стварно: %2$d min (+%3$d min додато)</string>
 
     <!-- Обавештења тајмера -->
     <string name="notification_channel_name">Аларми фаза печења</string>

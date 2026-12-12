@@ -1,9 +1,7 @@
 package com.example.bready.ui
 
-import android.Manifest
 import android.content.Context
 import android.net.Uri
-import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -34,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -46,7 +45,6 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.bready.AppContainer
 import com.example.bready.R
-import com.example.bready.data.timer.NotificationHelper
 import com.example.bready.ui.components.WheatBackdrop
 import com.example.bready.ui.recipes.RecipeDetailScreen
 import com.example.bready.ui.recipes.RecipeDetailViewModel
@@ -79,6 +77,7 @@ fun BreadyApp(
     timerNavNonce: Int = 0
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val appContext = context.applicationContext
     val navController = rememberNavController()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -92,10 +91,6 @@ fun BreadyApp(
     )
     val timerUiState by timerViewModel.uiState.collectAsStateWithLifecycle()
 
-    val notificationPermissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
-    ) { /* handled gracefully regardless of result */ }
-
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
     ) { uri: Uri? ->
@@ -107,11 +102,11 @@ fun BreadyApp(
                 listViewModel.uiState.value.recipes.size
             }.onSuccess { count ->
                 snackbarHostState.showSnackbar(
-                    context.getString(R.string.export_success, count)
+                    resources.getString(R.string.export_success, count)
                 )
             }.onFailure { err ->
                 snackbarHostState.showSnackbar(
-                    context.getString(R.string.export_error, err.localizedMessage ?: "Error")
+                    resources.getString(R.string.export_error, err.localizedMessage ?: "Error")
                 )
             }
         }
@@ -127,14 +122,14 @@ fun BreadyApp(
                 listViewModel.importRecipesJson(raw)
             }.onSuccess { importedCount ->
                 val message = if (importedCount > 0) {
-                    context.getString(R.string.import_success, importedCount)
+                    resources.getString(R.string.import_success, importedCount)
                 } else {
-                    context.getString(R.string.import_empty_error)
+                    resources.getString(R.string.import_empty_error)
                 }
                 snackbarHostState.showSnackbar(message)
             }.onFailure { err ->
                 snackbarHostState.showSnackbar(
-                    context.getString(R.string.import_error, err.localizedMessage ?: "Error")
+                    resources.getString(R.string.import_error, err.localizedMessage ?: "Error")
                 )
             }
         }
@@ -195,7 +190,9 @@ fun BreadyApp(
         ) {
             if (timerUiState.timer.isActive && currentRoute != Routes.TIMER) {
                 ActiveTimerTopBanner(
-                    stageName = timerUiState.timer.stageName,
+                    stageName = timerUiState.timer.label.ifBlank {
+                        stringResource(R.string.timer_default_custom_stage)
+                    },
                     remainingMillis = timerUiState.remainingMillis,
                     isOvertime = timerUiState.isOvertime,
                     onClick = {
@@ -221,7 +218,7 @@ fun BreadyApp(
                             listViewModel.cloneRecipe(id, copiedName) { newId ->
                                 scope.launch {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(R.string.recipe_cloned_message, copiedName)
+                                        resources.getString(R.string.recipe_cloned_message, copiedName)
                                     )
                                 }
                                 navController.navigate(Routes.edit(newId))
@@ -233,13 +230,13 @@ fun BreadyApp(
                             if (deletedName.isNotEmpty()) {
                                 scope.launch {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(R.string.recipe_deleted_message, deletedName)
+                                        resources.getString(R.string.recipe_deleted_message, deletedName)
                                     )
                                 }
                             }
                         },
                         onExportJson = {
-                            exportLauncher.launch(context.getString(R.string.export_default_filename))
+                            exportLauncher.launch(resources.getString(R.string.export_default_filename))
                         },
                         onImportJson = {
                             importLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
@@ -265,7 +262,7 @@ fun BreadyApp(
                             detailViewModel.cloneRecipe(copiedName) { newId ->
                                 scope.launch {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(R.string.recipe_cloned_message, copiedName)
+                                        resources.getString(R.string.recipe_cloned_message, copiedName)
                                     )
                                 }
                                 navController.navigate(Routes.edit(newId))
@@ -283,19 +280,13 @@ fun BreadyApp(
                             detailViewModel.saveScaledAsNewRecipe(scaledName) { newId ->
                                 scope.launch {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(R.string.scaled_recipe_saved_message, scaledName)
+                                        resources.getString(R.string.scaled_recipe_saved_message, scaledName)
                                     )
                                 }
                                 navController.navigate(Routes.detail(newId))
                             }
                         },
-                        onStartStepTimer = { id, recipeName, step ->
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                                !NotificationHelper.hasNotificationPermission(context)
-                            ) {
-                                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                            }
-                            timerViewModel.startFromRecipeStep(id, recipeName, step)
+                        onOpenTimer = {
                             navController.navigate(Routes.TIMER) {
                                 launchSingleTop = true
                             }
@@ -325,7 +316,7 @@ fun BreadyApp(
                             editViewModel.saveRecipe { savedId ->
                                 scope.launch {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(R.string.recipe_saved_message)
+                                        resources.getString(R.string.recipe_saved_message)
                                     )
                                 }
                                 navController.navigate(Routes.detail(savedId)) {
@@ -362,7 +353,7 @@ fun BreadyApp(
                             editViewModel.saveRecipe { savedId ->
                                 scope.launch {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(R.string.recipe_saved_message)
+                                        resources.getString(R.string.recipe_saved_message)
                                     )
                                 }
                                 navController.navigate(Routes.detail(savedId)) {
@@ -376,27 +367,15 @@ fun BreadyApp(
                 composable(Routes.TIMER) {
                     TimerScreen(
                         uiState = timerUiState,
-                        onCustomStageNameChange = timerViewModel::updateCustomStageName,
-                        onCustomDurationChange = timerViewModel::updateCustomDurationText,
-                        onStartCustomTimer = timerViewModel::startCustomTimer,
+                        onLabelChange = timerViewModel::updateLabelInput,
+                        onDurationChange = timerViewModel::updateDurationInput,
+                        onSelectPresetMinutes = timerViewModel::selectPresetMinutes,
+                        onStartTimer = timerViewModel::startTimer,
                         onAddMinutes = timerViewModel::addMinutes,
-                        onFinishAndLog = {
-                            timerViewModel.finishAndLogStage { stageName, elapsedMins, loggedToRecipe ->
-                                scope.launch {
-                                    val msgRes = if (loggedToRecipe) {
-                                        R.string.timer_logged_message
-                                    } else {
-                                        R.string.timer_finished_standalone
-                                    }
-                                    snackbarHostState.showSnackbar(
-                                        context.getString(msgRes, stageName, elapsedMins)
-                                    )
-                                }
-                            }
-                        },
-                        onDiscardTimer = timerViewModel::discardTimer,
+                        onResetTimer = timerViewModel::resetTimer,
+                        onClearTimer = timerViewModel::clearTimer,
                         onExportJson = {
-                            exportLauncher.launch(context.getString(R.string.export_default_filename))
+                            exportLauncher.launch(resources.getString(R.string.export_default_filename))
                         },
                         onImportJson = {
                             importLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))

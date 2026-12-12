@@ -30,7 +30,7 @@ data class EditableScheduleStep(
     val notes: String = ""
 ) {
     val parsedDurationMinutes: Int
-        get() = durationText.toIntOrNull()?.coerceAtLeast(1) ?: 1
+        get() = durationText.toIntOrNull()?.coerceAtLeast(0) ?: 0
 }
 
 enum class EditValidationError {

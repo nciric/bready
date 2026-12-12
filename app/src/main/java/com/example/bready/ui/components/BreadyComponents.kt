@@ -81,11 +81,12 @@ fun BakersPercentageChip(
 
 @Composable
 fun formatStepDuration(minutes: Int): String {
-    return if (minutes >= 60 && minutes % 60 != 0) {
-        stringResource(R.string.step_duration_hours_minutes, minutes / 60, minutes % 60)
-    } else if (minutes >= 60 && minutes % 60 == 0) {
-        stringResource(R.string.step_duration_hours_minutes, minutes / 60, 0)
-    } else {
-        stringResource(R.string.step_duration_minutes, minutes)
+    return when {
+        minutes >= 60 && minutes % 60 == 0 ->
+            stringResource(R.string.step_duration_hours, minutes / 60)
+        minutes >= 60 ->
+            stringResource(R.string.step_duration_hours_minutes, minutes / 60, minutes % 60)
+        else ->
+            stringResource(R.string.step_duration_minutes, minutes)
     }
 }

@@ -14,7 +14,6 @@
     <string name="action_delete">Löschen</string>
     <string name="action_edit">Bearbeiten</string>
     <string name="action_clone">Rezept klonen</string>
-    <string name="action_ok">OK</string>
 
     <!-- Rezeptliste -->
     <string name="recipe_list_title">Brotrezepte</string>
@@ -22,7 +21,6 @@
     <string name="recipe_list_empty_subtitle">Tippe auf +, um dein erstes Sauerteig- oder Brotrezept zu erstellen.</string>
     <string name="action_new_recipe">Neues Rezept</string>
     <string name="recipe_summary_format">%1$dg Teig · %2$d Zutaten · %3$d Schritte</string>
-    <string name="recipe_hydration_badge">Hydration %1$s</string>
     <string name="recipe_flour_badge">Mehl %1$dg</string>
     <string name="delete_recipe_title">Rezept löschen?</string>
     <string name="delete_recipe_message">Möchtest du \"%1$s\" wirklich löschen? Dies kann nicht rückgängig gemacht werden.</string>
@@ -48,7 +46,7 @@
     <string name="scaler_preset_2x">2x</string>
     <string name="scaled_recipe_name_format">%1$s (%2$sg)</string>
     <string name="scaled_recipe_saved_message">Skaliertes Rezept \"%1$s\" gespeichert</string>
-    <string name="section_ingredients">Zutaten &amp; Bäckerprozente</string>
+    <string name="section_ingredients" formatted="false">Zutaten &amp; Bäckerprozente</string>
     <string name="label_total_flour">Gesamtmehl: %1$s g</string>
     <string name="label_flour_tag">Mehl</string>
     <string name="label_zero_flour_warning">Kein Mehl markiert — Bäckerprozente nicht verfügbar</string>
@@ -57,8 +55,8 @@
     <string name="weight_base_hint">(Basis %1$s g)</string>
     <string name="section_schedule">Backzeitplan</string>
     <string name="step_duration_minutes">%1$d Min.</string>
+    <string name="step_duration_hours">%1$dh</string>
     <string name="step_duration_hours_minutes">%1$dh %2$dm</string>
-    <string name="action_start_timer">Timer starten</string>
     <string name="step_order_format">Schritt %1$d</string>
 
     <!-- Rezept erstellen / bearbeiten -->
@@ -72,7 +70,6 @@
     <string name="field_ingredient_name">Zutat</string>
     <string name="field_weight_grams">Gewicht (g)</string>
     <string name="label_is_flour">Mehl</string>
-    <string name="label_bakers_pct_short">Bäcker-%</string>
     <string name="action_remove_ingredient">Zutat entfernen</string>
     <string name="action_add_step">Schritt hinzufügen</string>
     <string name="field_stage_name">Phasenname</string>
@@ -85,32 +82,36 @@
     <string name="validation_ingredient_required">Füge mindestens eine benannte Zutat mit Gewicht &gt; 0 hinzu.</string>
     <string name="recipe_saved_message">Rezept gespeichert</string>
 
-    <!-- Intelligenter Phasen-Timer -->
-    <string name="timer_title">Backphasen-Timer</string>
+    <!-- Globaler Back-Timer -->
+    <string name="timer_title">Back-Timer</string>
     <string name="timer_active_banner">Aktiver Timer: %1$s · noch %2$s</string>
     <string name="timer_overtime_banner">Timer abgelaufen: %1$s · +%2$s darüber</string>
     <string name="timer_no_active">Kein aktiver Timer</string>
-    <string name="timer_setup_subtitle">Starte einen eigenen Timer oder tippe bei einem Rezeptschritt auf Timer starten.</string>
-    <string name="timer_stage_name_label">Phasenname</string>
-    <string name="timer_default_custom_stage">Eigene Backphase</string>
-    <string name="timer_duration_label">Geplante Dauer (Minuten)</string>
-    <string name="timer_start_button">Phasen-Timer starten</string>
+    <string name="timer_setup_subtitle">Stelle einen globalen Back-Timer ein, um Restzeit, Gesamtzeit und voraussichtliches Ende zu verfolgen.</string>
+    <string name="timer_stage_name_label">Timer-Name (optional)</string>
+    <string name="timer_default_custom_stage">Back-Timer</string>
+    <string name="timer_duration_label">Dauer (Minuten)</string>
+    <string name="timer_start_button">Timer starten</string>
     <string name="timer_remaining_label">Restzeit</string>
     <string name="timer_overtime_label">Überzeit</string>
-    <string name="timer_elapsed_label">Gesamte verstrichene Zeit</string>
-    <string name="timer_planned_plus_added">Geplant: %1$d Min. · Hinzugefügt: +%2$d Min.</string>
+    <string name="timer_elapsed_label">Gesamt vergangen</string>
+    <string name="timer_finish_time">Ende: %1$s</string>
+    <string name="timer_total_time">Gesamtzeit: %1$s</string>
+    <string name="timer_total_time_with_added">Gesamtzeit: %1$s (Basis %2$s + %3$dm hinzu)</string>
+    <string name="timer_add_5m">+5m</string>
     <string name="timer_add_15m">+15m</string>
     <string name="timer_add_30m">+30m</string>
-    <string name="timer_finish_and_log">Beenden &amp; Phase protokollieren</string>
-    <string name="timer_cancel_button">Timer verwerfen</string>
-    <string name="timer_linked_recipe">Verknüpftes Rezept: %1$s</string>
-    <string name="timer_notification_permission_rationale">Aktiviere Benachrichtigungen, um benachrichtigt zu werden, wenn eine Backphase endet.</string>
+    <string name="timer_add_1h">+1h</string>
+    <string name="timer_reset_button">Zurücksetzen</string>
+    <string name="timer_stop_button">Stoppen</string>
+    <string name="timer_preset_15m">15m</string>
+    <string name="timer_preset_30m">30m</string>
+    <string name="timer_preset_1h">1h</string>
+    <string name="timer_preset_2h">2h</string>
+    <string name="timer_preset_4h">4h</string>
+    <string name="timer_notification_permission_rationale">Aktiviere Benachrichtigungen, um benachrichtigt zu werden, wenn der Timer abläuft.</string>
     <string name="timer_enable_notifications">Benachrichtigungen erlauben</string>
     <string name="timer_exact_alarm_fallback_note">Es wird akkuschonende Alarmplanung verwendet; exakte Alarme sind in den Systemeinstellungen eingeschränkt.</string>
-    <string name="timer_logged_message">\"%1$s\" protokolliert (%2$d Min. vergangen)</string>
-    <string name="timer_finished_standalone">\"%1$s\" beendet (%2$d Min. vergangen)</string>
-    <string name="timer_bake_log_entry">[%1$s] %2$s: %3$d Min. tatsächlich (geplant %4$d Min., +%5$d Min. hinzugefügt)</string>
-    <string name="timer_step_log_entry">[%1$s] Tatsächlich: %2$d Min. (+%3$d Min. hinzugefügt)</string>
 
     <!-- Timer-Benachrichtigungen -->
     <string name="notification_channel_name">Backphasen-Alarme</string>

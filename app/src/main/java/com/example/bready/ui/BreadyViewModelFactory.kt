@@ -35,7 +35,6 @@ class BreadyViewModelFactory(
             }
             modelClass.isAssignableFrom(TimerViewModel::class.java) -> {
                 TimerViewModel(
-                    repository = container.recipeRepository,
                     timerPreferences = container.timerPreferences,
                     alarmScheduler = container.timerAlarmScheduler,
                     appContext = appContext

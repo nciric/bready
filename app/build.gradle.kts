@@ -12,7 +12,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.bready"
+        applicationId = "org.kaziprst.bready"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

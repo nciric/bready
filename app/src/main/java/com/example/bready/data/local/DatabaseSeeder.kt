@@ -24,8 +24,8 @@ object DatabaseSeeder {
     private val sharedSteps = listOf(
         SeedStep(1, R.string.seed_step1_name, 240, R.string.seed_step1_notes),
         SeedStep(2, R.string.seed_step2_name, 60, R.string.seed_step2_notes),
-        SeedStep(3, R.string.seed_step3_name, 6, R.string.seed_step3_notes),
-        SeedStep(4, R.string.seed_step4_name, 275, R.string.seed_step4_notes),
+        SeedStep(3, R.string.seed_step3_name, 5, R.string.seed_step3_notes),
+        SeedStep(4, R.string.seed_step4_name, 270, R.string.seed_step4_notes),
         SeedStep(5, R.string.seed_step5_name, 870, R.string.seed_step5_notes),
         SeedStep(6, R.string.seed_step6_name, 45, R.string.seed_step6_notes),
         SeedStep(7, R.string.seed_step7_name, 20, R.string.seed_step7_notes),

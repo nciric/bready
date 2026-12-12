@@ -11,7 +11,7 @@ class TimerAlarmReceiver : BroadcastReceiver() {
         val activeState = prefs.load()
         val stageName = intent.getStringExtra(TimerAlarmScheduler.EXTRA_STAGE_NAME)
             ?.takeIf { it.isNotBlank() }
-            ?: activeState.stageName.takeIf { it.isNotBlank() }
+            ?: activeState.label.takeIf { it.isNotBlank() }
             ?: context.getString(R.string.timer_default_custom_stage)
 
         NotificationHelper.showTimerCompleteNotification(context, stageName)

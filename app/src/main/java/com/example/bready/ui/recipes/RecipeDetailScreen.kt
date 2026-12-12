@@ -25,7 +25,6 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.SaveAs
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -55,6 +54,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.bready.R
 import com.example.bready.data.local.entity.ScheduleStep
@@ -75,7 +75,7 @@ fun RecipeDetailScreen(
     onMultiplierSelected: (Double) -> Unit,
     onResetScale: () -> Unit,
     onSaveScaledNewRecipe: (String) -> Unit,
-    onStartStepTimer: (recipeId: Long, recipeName: String, step: ScheduleStep) -> Unit,
+    onOpenTimer: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var showDeleteDialog by remember { mutableStateOf(false) }
@@ -91,7 +91,8 @@ fun RecipeDetailScreen(
                     Text(
                         text = recipeDetails?.recipe?.name
                             ?: stringResource(R.string.recipe_detail_title),
-                        maxLines = 1
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 },
                 navigationIcon = {
@@ -103,6 +104,12 @@ fun RecipeDetailScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = onOpenTimer) {
+                        Icon(
+                            imageVector = Icons.Default.Timer,
+                            contentDescription = stringResource(R.string.nav_timer)
+                        )
+                    }
                     if (recipeDetails != null) {
                         val copyName = stringResource(
                             R.string.recipe_copy_name_format,
@@ -265,16 +272,7 @@ fun RecipeDetailScreen(
 
                     // Schedule Steps
                     items(uiState.steps, key = { it.id }) { step ->
-                        ScheduleStepCard(
-                            step = step,
-                            onStartTimer = {
-                                onStartStepTimer(
-                                    recipeDetails.recipe.id,
-                                    recipeDetails.recipe.name,
-                                    step
-                                )
-                            }
-                        )
+                        ScheduleStepCard(step = step)
                     }
 
                     item(key = "bottom_spacer") {
@@ -395,17 +393,17 @@ private fun LoafScalerCard(
                 }
             }
 
-            Row(
+            Column(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 OutlinedButton(
                     onClick = onResetScale,
                     enabled = uiState.isScaled,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.fillMaxWidth()
                 ) {
                     Icon(Icons.Default.Refresh, contentDescription = null)
-                    Spacer(modifier = Modifier.width(4.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
                     Text(stringResource(R.string.scaler_reset_1x))
                 }
 
@@ -418,7 +416,7 @@ private fun LoafScalerCard(
                 Button(
                     onClick = { onSaveScaledNewRecipe(scaledName) },
                     enabled = uiState.isScaled && uiState.targetDoughWeight > 0.0,
-                    modifier = Modifier.weight(1.4f)
+                    modifier = Modifier.fillMaxWidth()
                 ) {
                     Icon(Icons.Default.SaveAs, contentDescription = null)
                     Spacer(modifier = Modifier.width(6.dp))
@@ -429,6 +427,7 @@ private fun LoafScalerCard(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun IngredientDetailRow(
     ingredient: ScaledIngredientUiModel,
@@ -442,9 +441,10 @@ private fun IngredientDetailRow(
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
                     text = ingredient.name,
@@ -476,7 +476,7 @@ private fun IngredientDetailRow(
             }
         }
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(12.dp))
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -488,7 +488,9 @@ private fun IngredientDetailRow(
                     BakerMath.formatWeightGrams(ingredient.scaledWeightGrams)
                 ),
                 style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                softWrap = false
             )
             BakersPercentageChip(
                 percentageText = BakerMath.formatPercentage(ingredient.bakersPercentage)
@@ -499,8 +501,7 @@ private fun IngredientDetailRow(
 
 @Composable
 private fun ScheduleStepCard(
-    step: ScheduleStep,
-    onStartTimer: () -> Unit
+    step: ScheduleStep
 ) {
     ElevatedCard(
         colors = CardDefaults.elevatedCardColors(
@@ -528,10 +529,20 @@ private fun ScheduleStepCard(
                         style = MaterialTheme.typography.titleMedium
                     )
                 }
-                AssistChip(
-                    onClick = onStartTimer,
-                    label = { Text(formatStepDuration(step.plannedDurationMinutes)) }
-                )
+                if (step.plannedDurationMinutes > 0) {
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Surface(
+                        shape = MaterialTheme.shapes.small,
+                        color = MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                    ) {
+                        Text(
+                            text = formatStepDuration(step.plannedDurationMinutes),
+                            style = MaterialTheme.typography.labelMedium,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                        )
+                    }
+                }
             }
 
             if (step.notes.isNotBlank()) {
@@ -540,17 +551,6 @@ private fun ScheduleStepCard(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End
-            ) {
-                Button(onClick = onStartTimer) {
-                    Icon(Icons.Default.Timer, contentDescription = null)
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.action_start_timer))
-                }
             }
         }
     }

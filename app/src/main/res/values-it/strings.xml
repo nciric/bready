@@ -14,7 +14,6 @@
     <string name="action_delete">Elimina</string>
     <string name="action_edit">Modifica</string>
     <string name="action_clone">Clona ricetta</string>
-    <string name="action_ok">OK</string>
 
     <!-- Lista ricette -->
     <string name="recipe_list_title">Ricette di pane</string>
@@ -22,7 +21,6 @@
     <string name="recipe_list_empty_subtitle">Tocca + per creare la tua prima ricetta di lievito madre o pane.</string>
     <string name="action_new_recipe">Nuova ricetta</string>
     <string name="recipe_summary_format">%1$dg impasto · %2$d ingredienti · %3$d fasi</string>
-    <string name="recipe_hydration_badge">Idratazione %1$s</string>
     <string name="recipe_flour_badge">Farina %1$dg</string>
     <string name="delete_recipe_title">Eliminare la ricetta?</string>
     <string name="delete_recipe_message">Sei sicuro di voler eliminare \"%1$s\"? L\'operazione non può essere annullata.</string>
@@ -48,7 +46,7 @@
     <string name="scaler_preset_2x">2x</string>
     <string name="scaled_recipe_name_format">%1$s (%2$sg)</string>
     <string name="scaled_recipe_saved_message">Ricetta scalata salvata \"%1$s\"</string>
-    <string name="section_ingredients">Ingredienti e % del panettiere</string>
+    <string name="section_ingredients" formatted="false">Ingredienti e % del panettiere</string>
     <string name="label_total_flour">Farina totale: %1$s g</string>
     <string name="label_flour_tag">Farina</string>
     <string name="label_zero_flour_warning">Nessuna farina selezionata — percentuali del panettiere non disponibili</string>
@@ -57,8 +55,8 @@
     <string name="weight_base_hint">(base %1$s g)</string>
     <string name="section_schedule">Tabella di lavorazione</string>
     <string name="step_duration_minutes">%1$d min</string>
+    <string name="step_duration_hours">%1$dh</string>
     <string name="step_duration_hours_minutes">%1$dh %2$dm</string>
-    <string name="action_start_timer">Avvia timer</string>
     <string name="step_order_format">Fase %1$d</string>
 
     <!-- Creazione / Modifica ricetta -->
@@ -72,7 +70,6 @@
     <string name="field_ingredient_name">Ingrediente</string>
     <string name="field_weight_grams">Peso (g)</string>
     <string name="label_is_flour">Farina</string>
-    <string name="label_bakers_pct_short">% panett.</string>
     <string name="action_remove_ingredient">Rimuovi ingrediente</string>
     <string name="action_add_step">Aggiungi fase</string>
     <string name="field_stage_name">Nome fase</string>
@@ -85,32 +82,36 @@
     <string name="validation_ingredient_required">Aggiungi almeno un ingrediente con nome e peso &gt; 0.</string>
     <string name="recipe_saved_message">Ricetta salvata</string>
 
-    <!-- Timer intelligente delle fasi -->
-    <string name="timer_title">Timer fase di panificazione</string>
+    <!-- Timer globale di cottura -->
+    <string name="timer_title">Timer cottura</string>
     <string name="timer_active_banner">Timer attivo: %1$s · %2$s rimanenti</string>
     <string name="timer_overtime_banner">Timer scaduto: %1$s · +%2$s oltre</string>
     <string name="timer_no_active">Nessun timer attivo</string>
-    <string name="timer_setup_subtitle">Avvia un timer personalizzato o tocca Avvia timer su qualsiasi fase della ricetta.</string>
-    <string name="timer_stage_name_label">Nome della fase</string>
-    <string name="timer_default_custom_stage">Fase di cottura personalizzata</string>
-    <string name="timer_duration_label">Durata prevista (minuti)</string>
-    <string name="timer_start_button">Avvia timer fase</string>
+    <string name="timer_setup_subtitle">Imposta un timer globale per monitorare tempo rimanente, durata totale e fine stimata.</string>
+    <string name="timer_stage_name_label">Etichetta timer (opzionale)</string>
+    <string name="timer_default_custom_stage">Timer cottura</string>
+    <string name="timer_duration_label">Durata (minuti)</string>
+    <string name="timer_start_button">Avvia timer</string>
     <string name="timer_remaining_label">Tempo rimanente</string>
     <string name="timer_overtime_label">Tempo extra</string>
-    <string name="timer_elapsed_label">Tempo totale trascorso</string>
-    <string name="timer_planned_plus_added">Previsto: %1$d min · Aggiunto: +%2$d min</string>
+    <string name="timer_elapsed_label">Totale trascorso</string>
+    <string name="timer_finish_time">Fine: %1$s</string>
+    <string name="timer_total_time">Tempo totale: %1$s</string>
+    <string name="timer_total_time_with_added">Tempo totale: %1$s (base %2$s + %3$dm aggiunti)</string>
+    <string name="timer_add_5m">+5m</string>
     <string name="timer_add_15m">+15m</string>
     <string name="timer_add_30m">+30m</string>
-    <string name="timer_finish_and_log">Termina e registra fase</string>
-    <string name="timer_cancel_button">Annulla timer</string>
-    <string name="timer_linked_recipe">Ricetta collegata: %1$s</string>
-    <string name="timer_notification_permission_rationale">Attiva le notifiche per ricevere un avviso al termine di una fase.</string>
+    <string name="timer_add_1h">+1h</string>
+    <string name="timer_reset_button">Reimposta</string>
+    <string name="timer_stop_button">Ferma</string>
+    <string name="timer_preset_15m">15m</string>
+    <string name="timer_preset_30m">30m</string>
+    <string name="timer_preset_1h">1h</string>
+    <string name="timer_preset_2h">2h</string>
+    <string name="timer_preset_4h">4h</string>
+    <string name="timer_notification_permission_rationale">Attiva le notifiche per ricevere un avviso al termine del timer.</string>
     <string name="timer_enable_notifications">Consenti notifiche</string>
     <string name="timer_exact_alarm_fallback_note">Pianificazione sveglia a risparmio energetico; gli allarmi esatti sono limitati nelle impostazioni di sistema.</string>
-    <string name="timer_logged_message">Registrato \"%1$s\" (%2$d min trascorsi)</string>
-    <string name="timer_finished_standalone">Completato \"%1$s\" (%2$d min trascorsi)</string>
-    <string name="timer_bake_log_entry">[%1$s] %2$s: %3$d min effettivi (previsti %4$d min, +%5$d min aggiunti)</string>
-    <string name="timer_step_log_entry">[%1$s] Effettivi: %2$d min (+%3$d min aggiunti)</string>
 
     <!-- Notifiche timer -->
     <string name="notification_channel_name">Allarmi fasi di panificazione</string>

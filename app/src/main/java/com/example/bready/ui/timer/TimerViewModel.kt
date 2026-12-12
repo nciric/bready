@@ -1,11 +1,7 @@
 package com.example.bready.ui.timer
 
 import android.content.Context
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import com.example.bready.R
-import com.example.bready.data.local.entity.ScheduleStep
-import com.example.bready.data.repository.RecipeRepository
 import com.example.bready.data.timer.NotificationHelper
 import com.example.bready.data.timer.TimerAlarmScheduler
 import com.example.bready.data.timer.TimerPreferences
@@ -16,15 +12,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 
 data class TimerUiState(
     val timer: TimerState = TimerState(),
     val nowMillis: Long = System.currentTimeMillis(),
-    val customStageName: String = "",
-    val customDurationText: String = "45",
+    val labelInput: String = "",
+    val durationMinutesInput: String = "60",
     val usedExactAlarm: Boolean = true
 ) {
     val remainingMillis: Long
@@ -38,7 +33,6 @@ data class TimerUiState(
 }
 
 class TimerViewModel(
-    private val repository: RecipeRepository,
     private val timerPreferences: TimerPreferences,
     private val alarmScheduler: TimerAlarmScheduler,
     private val appContext: Context
@@ -48,7 +42,6 @@ class TimerViewModel(
         TimerUiState(
             timer = timerPreferences.load(),
             nowMillis = System.currentTimeMillis(),
-            customStageName = appContext.getString(R.string.timer_default_custom_stage),
             usedExactAlarm = alarmScheduler.canScheduleExact()
         )
     )
@@ -65,66 +58,33 @@ class TimerViewModel(
         }
     }
 
-    fun updateCustomStageName(name: String) {
-        _uiState.update { it.copy(customStageName = name) }
+    fun updateLabelInput(name: String) {
+        _uiState.update { it.copy(labelInput = name) }
     }
 
-    fun updateCustomDurationText(text: String) {
-        _uiState.update { it.copy(customDurationText = text) }
+    fun updateDurationInput(text: String) {
+        _uiState.update { it.copy(durationMinutesInput = text) }
     }
 
-    fun startFromRecipeStep(
-        recipeId: Long,
-        recipeName: String,
-        step: ScheduleStep
-    ) {
-        startTimerInternal(
-            stageName = step.stageName,
-            plannedDurationMinutes = step.plannedDurationMinutes,
-            recipeId = recipeId,
-            recipeName = recipeName,
-            stepId = step.id,
-            stepOrder = step.stepOrder
-        )
+    fun selectPresetMinutes(minutes: Int) {
+        _uiState.update { it.copy(durationMinutesInput = minutes.toString()) }
     }
 
-    fun startCustomTimer() {
+    fun startTimer() {
         val state = _uiState.value
-        val stageName = state.customStageName.trim().ifEmpty {
+        val label = state.labelInput.trim().ifEmpty {
             appContext.getString(R.string.timer_default_custom_stage)
         }
-        val minutes = state.customDurationText.toIntOrNull()?.coerceAtLeast(1) ?: 1
-        startTimerInternal(
-            stageName = stageName,
-            plannedDurationMinutes = minutes,
-            recipeId = null,
-            recipeName = null,
-            stepId = null,
-            stepOrder = null
-        )
-    }
-
-    private fun startTimerInternal(
-        stageName: String,
-        plannedDurationMinutes: Int,
-        recipeId: Long?,
-        recipeName: String?,
-        stepId: Long?,
-        stepOrder: Int?
-    ) {
+        val minutes = state.durationMinutesInput.toIntOrNull()?.coerceAtLeast(1) ?: 60
         val now = System.currentTimeMillis()
         val newState = TimerState.startNew(
-            stageName = stageName,
-            plannedDurationMinutes = plannedDurationMinutes,
-            nowMillis = now,
-            recipeId = recipeId,
-            recipeName = recipeName,
-            stepId = stepId,
-            stepOrder = stepOrder
+            label = label,
+            plannedDurationMinutes = minutes,
+            nowMillis = now
         )
         NotificationHelper.cancelTimerNotification(appContext)
         timerPreferences.save(newState)
-        val exact = alarmScheduler.schedule(newState.targetEndTimeMillis, newState.stageName)
+        val exact = alarmScheduler.schedule(newState.targetEndTimeMillis, newState.label)
         _uiState.update {
             it.copy(
                 timer = newState,
@@ -140,7 +100,7 @@ class TimerViewModel(
         val updated = current.withAddedMinutes(minutes)
         NotificationHelper.cancelTimerNotification(appContext)
         timerPreferences.save(updated)
-        val exact = alarmScheduler.schedule(updated.targetEndTimeMillis, updated.stageName)
+        val exact = alarmScheduler.schedule(updated.targetEndTimeMillis, updated.label)
         _uiState.update {
             it.copy(
                 timer = updated,
@@ -150,55 +110,24 @@ class TimerViewModel(
         }
     }
 
-    fun finishAndLogStage(onCompleted: (stageName: String, elapsedMinutes: Int, loggedToRecipe: Boolean) -> Unit) {
+    fun resetTimer() {
         val current = _uiState.value.timer
         if (!current.isActive) return
         val now = System.currentTimeMillis()
-        val elapsedMins = current.elapsedMinutes(now)
-        val linkedRecipeId = current.recipeId
-
-        alarmScheduler.cancel()
+        val reset = current.resetFrom(now)
         NotificationHelper.cancelTimerNotification(appContext)
-        timerPreferences.clear()
-
+        timerPreferences.save(reset)
+        val exact = alarmScheduler.schedule(reset.targetEndTimeMillis, reset.label)
         _uiState.update {
             it.copy(
-                timer = TimerState(),
-                nowMillis = now
+                timer = reset,
+                nowMillis = now,
+                usedExactAlarm = exact
             )
-        }
-
-        if (linkedRecipeId != null) {
-            val timestamp = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date(now))
-            val bakeLogLine = appContext.getString(
-                R.string.timer_bake_log_entry,
-                timestamp,
-                current.stageName,
-                elapsedMins,
-                current.plannedDurationMinutes,
-                current.totalAddedMinutes
-            )
-            val stepLogLine = appContext.getString(
-                R.string.timer_step_log_entry,
-                timestamp,
-                elapsedMins,
-                current.totalAddedMinutes
-            )
-            viewModelScope.launch {
-                repository.appendBakeLog(
-                    recipeId = linkedRecipeId,
-                    stepId = current.stepId,
-                    bakeLogLine = bakeLogLine,
-                    stepLogLine = stepLogLine
-                )
-                onCompleted(current.stageName, elapsedMins, true)
-            }
-        } else {
-            onCompleted(current.stageName, elapsedMins, false)
         }
     }
 
-    fun discardTimer() {
+    fun clearTimer() {
         alarmScheduler.cancel()
         NotificationHelper.cancelTimerNotification(appContext)
         timerPreferences.clear()
@@ -207,12 +136,6 @@ class TimerViewModel(
                 timer = TimerState(),
                 nowMillis = System.currentTimeMillis()
             )
-        }
-    }
-
-    fun refreshAlarmCapability() {
-        _uiState.update {
-            it.copy(usedExactAlarm = alarmScheduler.canScheduleExact())
         }
     }
 }
