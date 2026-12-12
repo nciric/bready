@@ -3,12 +3,14 @@
 This document is the source of truth for **Bready**. Keep it updated whenever features, data models, or invariants intentionally change.
 
 ## 1. Product Invariants & Non-Goals
+- **Application ID & Package Root:** `org.kaziprst.bready` (both `applicationId` and Kotlin `namespace` / package root; never use `com.example.*`).
+- **Release Signing:** Release builds read gitignored `keystore.properties` (pointing to the upload keystore backed up in Google Drive `playstore-keys`); never commit `.jks`, `.keystore`, or `keystore.properties`.
 - **Strictly Offline-First:** No `INTERNET` permission, no network calls, no cloud sign-in, no analytics, and no ads. (See [PRIVACY.md](PRIVACY.md).)
 - **Free & Family-Friendly:** No monetized SDKs or offensive content.
 - **No Unsolicited Database Overwrites:** Previewing scaled weights or resetting UI state must never mutate saved Room recipes unless the user explicitly saves.
 
 ## 2. Data Model (Room) & Seeding
-Package: `com.example.bready.data.local`
+Package: `org.kaziprst.bready.data.local`
 - **`Recipe`**: `id`, `name`, `notes`, `createdAt`, `updatedAt`.
 - **`Ingredient`**: `id`, `recipeId` (FK -> `Recipe.id`, `ON DELETE CASCADE`, indexed), `name`, `weightGrams` (`Double`), `isFlour` (`Boolean`).
 - **`ScheduleStep`**: `id`, `recipeId` (FK -> `Recipe.id`, `ON DELETE CASCADE`, indexed), `stepOrder` (`Int`), `stageName`, `plannedDurationMinutes` (`Int`, `0` = untimed), `notes`.
