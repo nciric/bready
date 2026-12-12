@@ -1,0 +1,55 @@
+# Bready Product & Engineering Specification
+
+This document is the source of truth for **Bready**. Keep it updated whenever features, data models, or invariants intentionally change.
+
+## 1. Product Invariants & Non-Goals
+- **Strictly Offline-First:** No `INTERNET` permission, no network calls, no cloud sign-in, no analytics, and no ads. (See [PRIVACY.md](PRIVACY.md).)
+- **Free & Family-Friendly:** No monetized SDKs or offensive content.
+- **No Unsolicited Database Overwrites:** Previewing scaled weights or resetting UI state must never mutate saved Room recipes unless the user explicitly saves.
+
+## 2. Data Model (Room) & Seeding
+Package: `com.example.bready.data.local`
+- **`Recipe`**: `id`, `name`, `notes`, `createdAt`, `updatedAt`.
+- **`Ingredient`**: `id`, `recipeId` (FK -> `Recipe.id`, `ON DELETE CASCADE`, indexed), `name`, `weightGrams` (`Double`), `isFlour` (`Boolean`).
+- **`ScheduleStep`**: `id`, `recipeId` (FK -> `Recipe.id`, `ON DELETE CASCADE`, indexed), `stepOrder` (`Int`), `stageName`, `plannedDurationMinutes` (`Int`, `0` = untimed), `notes`.
+- **Schema History:** Exported to `app/schemas/` via KSP (`room.schemaLocation`). Any schema change requires a proper Room `Migration` or explicit destructive-fallback decision.
+- **Initial Seed (`DatabaseSeeder`):** Populated in `RoomDatabase.Callback.onCreate` from `strings.xml` with two starter sourdough formulas (*100% Home-Milled Whole Wheat Sourdough* and *60/40 Whole Wheat & White Sourdough*) and their 8-step schedule.
+
+## 3. Core Business Logic
+- **Baker's Percentages (`BakerMath`):**
+  - `(ingredient.weightGrams / totalFlourWeight) * 100`.
+  - When `totalFlourWeight <= 0.0`, return `null` and display `—` (never divide by zero or produce `NaN`/`Infinity`).
+- **Non-Destructive Loaf Scaler (`RecipeDetailViewModel`):**
+  - `targetDoughWeight` lives strictly in UI/ViewModel state, defaulting to `baseTotalDoughWeight`.
+  - `scaleFactor = targetDoughWeight / baseTotalWeight`.
+  - Scaled weights `< 20 g` round to `0.1 g`; weights `>= 20 g` round to the nearest whole gram.
+  - Baker's percentages remain constant while scaling.
+  - Includes **Reset to 1x** and **Save Scaled as New Recipe**.
+- **Recipe Cloning (`RecipeRepository.cloneRecipe`):**
+  - Copies recipe, ingredients, and ordered steps as `[Original Name] (Copy)` and navigates directly into `RecipeEdit` so flour ratios can be adjusted with live Baker's % updates.
+- **Global Bake Timer (`TimerState`, `TimerPreferences`, `TimerViewModel`):**
+  - Single global timer (not coupled to individual recipe steps).
+  - Persists timestamps (`startTimeMillis`, `targetEndTimeMillis`, `plannedDurationMinutes`, `totalAddedMinutes`) in `SharedPreferences` so background time survives process death.
+  - Displays **Time Remaining** (or `+MM:SS` **Overtime**), **Total Elapsed**, **Finish Time** (system 12h/24h format), and **Total Time** (base + added minutes).
+  - Quick-add buttons (`+5m`, `+15m`, `+30m`, `+1h`) push `targetEndTimeMillis` forward and reschedule `AlarmManager` without resetting elapsed time.
+  - **Reset** restarts countdown from `now` with `plannedDurationMinutes` and clears `totalAddedMinutes`; **Stop** clears the active timer.
+  - `TimerAlarmScheduler` uses exact alarms when allowed (`canScheduleExactAlarms()`) with graceful fallback to `setAndAllowWhileIdle`.
+- **Backup & Restore:**
+  - `android:allowBackup="true"` with `backup_rules.xml` and `data_extraction_rules.xml`.
+  - JSON export/import via Storage Access Framework (`CreateDocument` / `OpenDocument`) and `RecipeBackupSerializer` (`kotlinx.serialization.json`).
+
+## 4. UI, Localization & Lint Rules
+- **Theme & Backdrop:** Material 3 warm bakery light/dark palette (`BreadyTheme`) with `WheatBackdrop` behind transparent `Scaffold` containers.
+- **Responsive Flow:** Always use `FlowRow` when placing badges/chips next to dynamic text (e.g., ingredient name + `Flour` tag, summary chips, weight/flour controls) so long strings or translations never clip.
+- **Externalized Strings & Translations:**
+  - Zero hardcoded UI strings in Compose; all strings live in `res/values/strings.xml`.
+  - Supported locales: English (`values`), Serbian Cyrillic (`values-sr`), Romanian (`values-ro`), German (`values-de`), French (`values-fr`), Italian (`values-it`), declared in `res/xml/locales_config.xml` for Android system per-app language settings.
+  - Add `formatted="false"` on `<string>` entries containing literal `%` without format arguments.
+  - Inside `@Composable` functions, read string resources via `stringResource(...)` or `LocalResources.current.getString(...)` (never `LocalContext.current.getString(...)`).
+
+## 5. Verification Gate
+Before finishing any change, run:
+```bash
+./gradlew lintDebug assembleDebug testDebugUnitTest
+```
+All unit tests must pass and `lintDebug` must report 0 errors.
