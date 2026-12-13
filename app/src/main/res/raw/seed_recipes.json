@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "recipes": [
+    {
+      "seedId": "whole_wheat_sourdough",
+      "name": "100% Home-Milled Whole Wheat Sourdough",
+      "notes": "Total dough weight: 1505g. True hydration including 100% hydration starter is 79.5%. Ambient kitchen temp: 19–21°C.",
+      "ingredients": [
+        { "name": "Home-Milled Whole Wheat Flour", "weightGrams": 750.0, "isFlour": true },
+        { "name": "Water", "weightGrams": 580.0, "isFlour": false },
+        { "name": "Active Sourdough Starter (100% hydration)", "weightGrams": 160.0, "isFlour": false },
+        { "name": "Salt", "weightGrams": 15.0, "isFlour": false }
+      ],
+      "scheduleSteps": [
+        {
+          "stepOrder": 1,
+          "stageName": "Feed Starter (Build Levain)",
+          "plannedDurationMinutes": 240,
+          "notes": "Take 20g seed starter from fridge. Mix with 80g fresh-milled flour + 80g warm water (20–24°C, target 26–28°C mix temp; 180g total). Peaks in ~4.5–5.5h at 19–21°C."
+        },
+        {
+          "stepOrder": 2,
+          "stageName": "Mill Flour & Start Autolyse",
+          "plannedDurationMinutes": 60,
+          "notes": "Mill flour berries. Mix flour + cool/room-temp water (18–20°C) on Mixer Speed 2 (Fwd/Rev) just until all dry flour is scooped from bottom; rest covered for 60 min."
+        },
+        {
+          "stepOrder": 3,
+          "stageName": "Final Mix (Add Starter & Salt)",
+          "plannedDurationMinutes": 5,
+          "notes": "Add 160g peaked starter + 15g salt to autolysed dough. Mixer Speed 6–7 for 4–6 min (DDT 23–24°C, 26°C max). Stop as soon as dough clears bowl sides ('pumpkin' stage). Save remaining 20g starter in fridge unfed."
+        },
+        {
+          "stepOrder": 4,
+          "stageName": "Hands-Off Bulk Fermentation",
+          "plannedDurationMinutes": 270,
+          "notes": "Transfer dough to lightly oiled straight-sided tub. Leave untouched on counter at 19–21°C. No manual folding needed. Cap at 30–35% volume rise (~4.5–5 hrs) to prevent overproofing."
+        },
+        {
+          "stepOrder": 5,
+          "stageName": "Shape & Cold Retard",
+          "plannedDurationMinutes": 870,
+          "notes": "Gently turn out dough, shape without degassing, place in banneton, and put in fridge (~4°C coldest lower/back shelf) for 14–15 hours overnight."
+        },
+        {
+          "stepOrder": 6,
+          "stageName": "Preheat Oven & Cloche",
+          "plannedDurationMinutes": 45,
+          "notes": "Place cloche in oven and preheat thoroughly to 500°F (260°C) for 30–45 min so cloche fully saturates with heat."
+        },
+        {
+          "stepOrder": 7,
+          "stageName": "Bake Covered",
+          "plannedDurationMinutes": 20,
+          "notes": "Take cold dough straight from fridge (do not let warm up on counter), score, load into hot cloche, drop oven temp to 430°F (220°C), and bake 20 min covered."
+        },
+        {
+          "stepOrder": 8,
+          "stageName": "Bake Uncovered & Cool",
+          "plannedDurationMinutes": 15,
+          "notes": "Remove cloche lid and bake at 430°F (220°C) for 13–15 min uncovered until deep golden brown. Cool completely on wire rack before slicing."
+        }
+      ]
+    },
+    {
+      "seedId": "60_40_sourdough",
+      "name": "60/40 Whole Wheat & White Sourdough",
+      "notes": "60% home-milled whole wheat / 40% white flour variant with adjusted hydration (540g water). Total dough weight: 1465g.",
+      "ingredients": [
+        { "name": "Home-Milled Whole Wheat Flour", "weightGrams": 450.0, "isFlour": true },
+        { "name": "White Flour", "weightGrams": 300.0, "isFlour": true },
+        { "name": "Water", "weightGrams": 540.0, "isFlour": false },
+        { "name": "Active Sourdough Starter (100% hydration)", "weightGrams": 160.0, "isFlour": false },
+        { "name": "Salt", "weightGrams": 15.0, "isFlour": false }
+      ],
+      "scheduleSteps": [
+        {
+          "stepOrder": 1,
+          "stageName": "Feed Starter (Build Levain)",
+          "plannedDurationMinutes": 240,
+          "notes": "Take 20g seed starter from fridge. Mix with 80g fresh-milled flour + 80g warm water (20–24°C, target 26–28°C mix temp; 180g total). Peaks in ~4.5–5.5h at 19–21°C."
+        },
+        {
+          "stepOrder": 2,
+          "stageName": "Mill Flour & Start Autolyse",
+          "plannedDurationMinutes": 60,
+          "notes": "Mill flour berries. Mix flour + cool/room-temp water (18–20°C) on Mixer Speed 2 (Fwd/Rev) just until all dry flour is scooped from bottom; rest covered for 60 min."
+        },
+        {
+          "stepOrder": 3,
+          "stageName": "Final Mix (Add Starter & Salt)",
+          "plannedDurationMinutes": 5,
+          "notes": "Add 160g peaked starter + 15g salt to autolysed dough. Mixer Speed 6–7 for 4–6 min (DDT 23–24°C, 26°C max). Stop as soon as dough clears bowl sides ('pumpkin' stage). Save remaining 20g starter in fridge unfed."
+        },
+        {
+          "stepOrder": 4,
+          "stageName": "Hands-Off Bulk Fermentation",
+          "plannedDurationMinutes": 270,
+          "notes": "Transfer dough to lightly oiled straight-sided tub. Leave untouched on counter at 19–21°C. No manual folding needed. Cap at 30–35% volume rise (~4.5–5 hrs) to prevent overproofing."
+        },
+        {
+          "stepOrder": 5,
+          "stageName": "Shape & Cold Retard",
+          "plannedDurationMinutes": 870,
+          "notes": "Gently turn out dough, shape without degassing, place in banneton, and put in fridge (~4°C coldest lower/back shelf) for 14–15 hours overnight."
+        },
+        {
+          "stepOrder": 6,
+          "stageName": "Preheat Oven & Cloche",
+          "plannedDurationMinutes": 45,
+          "notes": "Place cloche in oven and preheat thoroughly to 500°F (260°C) for 30–45 min so cloche fully saturates with heat."
+        },
+        {
+          "stepOrder": 7,
+          "stageName": "Bake Covered",
+          "plannedDurationMinutes": 20,
+          "notes": "Take cold dough straight from fridge (do not let warm up on counter), score, load into hot cloche, drop oven temp to 430°F (220°C), and bake 20 min covered."
+        },
+        {
+          "stepOrder": 8,
+          "stageName": "Bake Uncovered & Cool",
+          "plannedDurationMinutes": 15,
+          "notes": "Remove cloche lid and bake at 430°F (220°C) for 13–15 min uncovered until deep golden brown. Cool completely on wire rack before slicing."
+        }
+      ]
+    },
+    {
+      "seedId": "pizza_00_yeast",
+      "name": "00 Pizza Dough (Yeast, Feeds 4)",
+      "notes": "Makes 4 × 255g dough balls (11–12\" pizzas). 65% hydration with 2% olive oil for home ovens (omit oil for 430–450°C pizza ovens). Total dough weight: 1020g.",
+      "ingredients": [
+        { "name": "Tipo 00 Pizza Flour", "weightGrams": 600.0, "isFlour": true },
+        { "name": "Water", "weightGrams": 390.0, "isFlour": false },
+        { "name": "Fine Sea Salt", "weightGrams": 16.5, "isFlour": false },
+        { "name": "Extra Virgin Olive Oil", "weightGrams": 12.0, "isFlour": false },
+        { "name": "Instant Dry Yeast", "weightGrams": 1.5, "isFlour": false }
+      ],
+      "scheduleSteps": [
+        {
+          "stepOrder": 1,
+          "stageName": "Mix & Autolyse",
+          "plannedDurationMinutes": 30,
+          "notes": "Combine 600g Tipo 00 flour + 390g cool/room-temp water (18–20°C) until no dry spots remain; rest covered for 30 min."
+        },
+        {
+          "stepOrder": 2,
+          "stageName": "Final Mix & Knead",
+          "plannedDurationMinutes": 10,
+          "notes": "Add 1.5g instant dry yeast, 16.5g fine sea salt, and 12g olive oil. Knead on low-medium speed (or by hand) for 8–10 min until smooth and elastic."
+        },
+        {
+          "stepOrder": 3,
+          "stageName": "Bulk Fermentation",
+          "plannedDurationMinutes": 120,
+          "notes": "Transfer to a lightly oiled covered tub at 19–21°C for ~2h, doing 1–2 gentle stretch-and-folds during the first hour."
+        },
+        {
+          "stepOrder": 4,
+          "stageName": "Cold Ferment",
+          "plannedDurationMinutes": 1440,
+          "notes": "Refrigerate covered at ~4°C for 24–48 hours for deeper flavor, digestibility, and an airy blistered crust."
+        },
+        {
+          "stepOrder": 5,
+          "stageName": "Divide, Ball & Final Proof",
+          "plannedDurationMinutes": 180,
+          "notes": "Divide into 4 × 255g tight dough balls, place in lightly oiled/floured containers, and proof covered at room temp 2.5–4h until relaxed and puffy."
+        },
+        {
+          "stepOrder": 6,
+          "stageName": "Preheat Oven & Steel/Stone",
+          "plannedDurationMinutes": 45,
+          "notes": "Preheat home oven to max (500–550°F / 260–290°C) with a baking steel or stone on the upper rack for 45 min (or preheat pizza oven to 430–450°C)."
+        },
+        {
+          "stepOrder": 7,
+          "stageName": "Stretch & Bake",
+          "plannedDurationMinutes": 8,
+          "notes": "Hand-stretch each ball to 11–12\", top lightly, and bake 5–8 min in a home oven (or 60–90 sec in a high-heat pizza oven) until blistered and golden."
+        }
+      ]
+    },
+    {
+      "seedId": "pizza_00_sourdough",
+      "name": "00 Pizza Dough (Sourdough, Feeds 4)",
+      "notes": "Makes 4 × 257g dough balls (11–12\" pizzas). True hydration including 100% hydration starter is 65.3%. Total dough weight: 1028g.",
+      "ingredients": [
+        { "name": "Tipo 00 Pizza Flour", "weightGrams": 550.0, "isFlour": true },
+        { "name": "Water", "weightGrams": 340.0, "isFlour": false },
+        { "name": "Active Sourdough Starter (100% hydration)", "weightGrams": 110.0, "isFlour": false },
+        { "name": "Fine Sea Salt", "weightGrams": 16.0, "isFlour": false },
+        { "name": "Extra Virgin Olive Oil", "weightGrams": 12.0, "isFlour": false }
+      ],
+      "scheduleSteps": [
+        {
+          "stepOrder": 1,
+          "stageName": "Feed Starter (Build Levain)",
+          "plannedDurationMinutes": 240,
+          "notes": "Mix 25g seed starter + 50g flour + 50g warm water (125g total). Peaks in ~4–5h at 19–21°C (use 110g, save remaining 15g in fridge)."
+        },
+        {
+          "stepOrder": 2,
+          "stageName": "Autolyse",
+          "plannedDurationMinutes": 45,
+          "notes": "Mix 550g Tipo 00 flour + 340g cool/room-temp water (18–20°C) until no dry spots remain; rest covered for 45 min."
+        },
+        {
+          "stepOrder": 3,
+          "stageName": "Final Mix & Knead",
+          "plannedDurationMinutes": 10,
+          "notes": "Add 110g peaked starter, 16g fine sea salt, and 12g olive oil. Mix/knead 6–8 min until smooth and cohesive."
+        },
+        {
+          "stepOrder": 4,
+          "stageName": "Bulk Fermentation",
+          "plannedDurationMinutes": 240,
+          "notes": "Rest covered in a lightly oiled tub at 19–21°C for ~4h with 2–3 gentle coil or stretch-and-folds during the first 2h, until ~40–50% risen."
+        },
+        {
+          "stepOrder": 5,
+          "stageName": "Cold Ferment",
+          "plannedDurationMinutes": 1440,
+          "notes": "Refrigerate covered at ~4°C for 24–48 hours to build sourdough flavor and extensibility."
+        },
+        {
+          "stepOrder": 6,
+          "stageName": "Divide, Ball & Final Proof",
+          "plannedDurationMinutes": 210,
+          "notes": "Divide into 4 × 257g tight dough balls and proof covered at room temp 3–4h until airy and relaxed."
+        },
+        {
+          "stepOrder": 7,
+          "stageName": "Preheat Oven & Steel/Stone",
+          "plannedDurationMinutes": 45,
+          "notes": "Preheat home oven to max (500–550°F / 260–290°C) with a baking steel or stone on the upper rack for 45 min (or preheat pizza oven to 430–450°C)."
+        },
+        {
+          "stepOrder": 8,
+          "stageName": "Stretch & Bake",
+          "plannedDurationMinutes": 8,
+          "notes": "Hand-stretch each ball to 11–12\", top lightly, and bake 5–8 min in a home oven (or 60–90 sec in a high-heat pizza oven) until blistered and golden."
+        }
+      ]
+    },
+    {
+      "seedId": "lepinja_somun_yeast",
+      "name": "Lepinja / Somun (Yeast, 4 Flatbreads)",
+      "notes": "Makes 4 × ~218g puffed Balkan flatbreads (~18–20cm). High 72% hydration + blazing-hot bake + towel wrap gives a hollow pocket and tender crust. Total dough weight: 873.5g.",
+      "ingredients": [
+        { "name": "White Bread Flour (T-500 / Bread)", "weightGrams": 500.0, "isFlour": true },
+        { "name": "Warm Water (26–28°C)", "weightGrams": 360.0, "isFlour": false },
+        { "name": "Salt", "weightGrams": 10.0, "isFlour": false },
+        { "name": "Instant Dry Yeast", "weightGrams": 3.5, "isFlour": false }
+      ],
+      "scheduleSteps": [
+        {
+          "stepOrder": 1,
+          "stageName": "Mix & Knead",
+          "plannedDurationMinutes": 10,
+          "notes": "Combine 500g bread/T-500 flour, 360g warm water (26–28°C), 3.5g instant yeast, and 10g salt. Mix/knead 8–10 min until smooth, elastic, and slightly tacky."
+        },
+        {
+          "stepOrder": 2,
+          "stageName": "Bulk Fermentation",
+          "plannedDurationMinutes": 75,
+          "notes": "Cover in a lightly oiled tub at room temp for ~75 min (doing 1–2 gentle stretch-and-folds at 25 and 50 min) until doubled and bubbly."
+        },
+        {
+          "stepOrder": 3,
+          "stageName": "Divide & Bench Rest",
+          "plannedDurationMinutes": 25,
+          "notes": "Turn out onto a well-floured counter, divide into 4 × ~218g pieces, shape gently into loose rounds, and rest covered 20–25 min."
+        },
+        {
+          "stepOrder": 4,
+          "stageName": "Preheat Oven & Steel/Stone",
+          "plannedDurationMinutes": 45,
+          "notes": "Preheat oven to max (500°F / 260°C) with a baking steel, pizza stone, or inverted heavy baking sheet on the middle-upper rack."
+        },
+        {
+          "stepOrder": 5,
+          "stageName": "Flatten, Diamond Score & Proof",
+          "plannedDurationMinutes": 20,
+          "notes": "Gently flatten each ball with fingertips into an ~18–20cm disc (~1cm thick). Press a classic diamond crosshatch with the back of a knife, brush/mist lightly with water, sprinkle with nigella (ćurekot) or sesame seeds, and rest 15–20 min until puffy."
+        },
+        {
+          "stepOrder": 6,
+          "stageName": "High-Heat Bake & Towel Wrap",
+          "plannedDurationMinutes": 15,
+          "notes": "Bake 6–8 min at 500°F (260°C) until puffed like pillows and lightly blistered (bake 2 at a time if needed). Immediately wrap in a clean kitchen towel for 10 min so the crust turns soft and pliable."
+        }
+      ]
+    },
+    {
+      "seedId": "lepinja_somun_sourdough",
+      "name": "Lepinja / Somun (Sourdough, 4 Flatbreads)",
+      "notes": "Makes 4 × ~217g sourdough Balkan flatbreads (~18–20cm). True hydration including 100% hydration starter is 72.0% (500g effective flour). Total dough weight: 870g.",
+      "ingredients": [
+        { "name": "White Bread Flour (T-500 / Bread)", "weightGrams": 450.0, "isFlour": true },
+        { "name": "Water", "weightGrams": 310.0, "isFlour": false },
+        { "name": "Active Sourdough Starter (100% hydration)", "weightGrams": 100.0, "isFlour": false },
+        { "name": "Salt", "weightGrams": 10.0, "isFlour": false }
+      ],
+      "scheduleSteps": [
+        {
+          "stepOrder": 1,
+          "stageName": "Feed Starter (Build Levain)",
+          "plannedDurationMinutes": 240,
+          "notes": "Mix 20g seed starter + 50g flour + 50g warm water (120g total). Peaks in ~4–5h at 19–21°C (use 100g, save remaining 20g in fridge)."
+        },
+        {
+          "stepOrder": 2,
+          "stageName": "Autolyse & Final Mix",
+          "plannedDurationMinutes": 40,
+          "notes": "Mix 450g bread/T-500 flour + 310g water (20–22°C) and rest 30 min. Add 100g peaked starter + 10g salt and mix/knead 6–8 min until smooth and tacky."
+        },
+        {
+          "stepOrder": 3,
+          "stageName": "Bulk Fermentation",
+          "plannedDurationMinutes": 240,
+          "notes": "Rest covered in a lightly oiled tub at 19–21°C for ~4h with 2–3 gentle stretch-and-folds in the first 2h, until ~50% risen and airy. Optional: refrigerate overnight at ~4°C here, then warm 1–2h before dividing."
+        },
+        {
+          "stepOrder": 4,
+          "stageName": "Divide & Bench Rest",
+          "plannedDurationMinutes": 30,
+          "notes": "Turn out onto a well-floured counter, divide into 4 × ~217g pieces, shape gently into loose rounds, and rest covered 30 min."
+        },
+        {
+          "stepOrder": 5,
+          "stageName": "Preheat Oven & Steel/Stone",
+          "plannedDurationMinutes": 45,
+          "notes": "Preheat oven to max (500°F / 260°C) with a baking steel, pizza stone, or inverted heavy baking sheet on the middle-upper rack."
+        },
+        {
+          "stepOrder": 6,
+          "stageName": "Flatten, Diamond Score & Final Proof",
+          "plannedDurationMinutes": 45,
+          "notes": "Gently flatten each round into an ~18–20cm disc (~1cm thick), press a diamond crosshatch with the back of a knife, brush lightly with water + nigella (ćurekot) or sesame seeds, and proof covered 40–60 min until noticeably puffy."
+        },
+        {
+          "stepOrder": 7,
+          "stageName": "High-Heat Bake & Towel Wrap",
+          "plannedDurationMinutes": 15,
+          "notes": "Bake 6–8 min at 500°F (260°C) until puffed and lightly blistered. Immediately wrap in a clean kitchen towel for 10 min so the crust turns soft and pliable."
+        }
+      ]
+    }
+  ]
+}

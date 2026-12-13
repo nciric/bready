@@ -15,7 +15,16 @@ Package: `org.kaziprst.bready.data.local`
 - **`Ingredient`**: `id`, `recipeId` (FK -> `Recipe.id`, `ON DELETE CASCADE`, indexed), `name`, `weightGrams` (`Double`), `isFlour` (`Boolean`).
 - **`ScheduleStep`**: `id`, `recipeId` (FK -> `Recipe.id`, `ON DELETE CASCADE`, indexed), `stepOrder` (`Int`), `stageName`, `plannedDurationMinutes` (`Int`, `0` = untimed), `notes`.
 - **Schema History:** Exported to `app/schemas/` via KSP (`room.schemaLocation`). Any schema change requires a proper Room `Migration` or explicit destructive-fallback decision.
-- **Initial Seed (`DatabaseSeeder`):** Populated in `RoomDatabase.Callback.onCreate` from `strings.xml` with two starter sourdough formulas (*100% Home-Milled Whole Wheat Sourdough* and *60/40 Whole Wheat & White Sourdough*) and their 8-step schedule.
+- **Incremental JSON Seeding (`DatabaseSeeder` + `res/raw/seed_recipes.json`):**
+  - Starter recipes are stored in `app/src/main/res/raw/seed_recipes.json` using the same `BreadyBackupPayload` JSON schema as backup/import (with an optional `seedId` per recipe, omitted from user JSON exports).
+  - `RoomDatabase.Callback.onOpen` calls `DatabaseSeeder.seedMissing(db, appContext)`, which tracks applied `seedId`s in `SharedPreferences` (`bready_seeder`) so new starter recipes added in future releases are automatically seeded into existing installs without overwriting user data or resurrecting deleted recipes (`onCreate` clears tracked IDs for fresh DBs; legacy v1 installs with existing rows automatically mark `whole_wheat_sourdough` and `60_40_sourdough` as applied).
+  - Currently bundles 6 starter formulas:
+    1. *100% Home-Milled Whole Wheat Sourdough* (`1505g`)
+    2. *60/40 Whole Wheat & White Sourdough* (`1465g`)
+    3. *00 Pizza Dough (Yeast, Feeds 4)* (`1020g`, 4 × 255g balls)
+    4. *00 Pizza Dough (Sourdough, Feeds 4)* (`1028g`, 4 × 257g balls)
+    5. *Lepinja / Somun (Yeast, 4 Flatbreads)* (`873.5g`, 4 × ~218g flatbreads)
+    6. *Lepinja / Somun (Sourdough, 4 Flatbreads)* (`870g`, 4 × ~217g flatbreads)
 
 ## 3. Core Business Logic
 - **Baker's Percentages (`BakerMath`):**
@@ -44,7 +53,7 @@ Package: `org.kaziprst.bready.data.local`
 - **Theme & Backdrop:** Material 3 warm bakery light/dark palette (`BreadyTheme`) with `WheatBackdrop` behind transparent `Scaffold` containers.
 - **Responsive Flow:** Always use `FlowRow` when placing badges/chips next to dynamic text (e.g., ingredient name + `Flour` tag, summary chips, weight/flour controls) so long strings or translations never clip.
 - **Externalized Strings & Translations:**
-  - Zero hardcoded UI strings in Compose; all strings live in `res/values/strings.xml`.
+  - Zero hardcoded UI strings in Compose; all UI chrome strings live in `res/values/strings.xml` (starter recipes live in `res/raw/seed_recipes.json`, which can optionally be localized per locale via `res/raw-<lang>/seed_recipes.json`).
   - Supported locales: English (`values`), Serbian Cyrillic (`values-sr`), Romanian (`values-ro`), German (`values-de`), French (`values-fr`), Italian (`values-it`), declared in `res/xml/locales_config.xml` for Android system per-app language settings.
   - Add `formatted="false"` on `<string>` entries containing literal `%` without format arguments.
   - Inside `@Composable` functions, read string resources via `stringResource(...)` or `LocalResources.current.getString(...)` (never `LocalContext.current.getString(...)`).

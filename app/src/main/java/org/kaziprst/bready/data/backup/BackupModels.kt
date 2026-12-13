@@ -11,6 +11,7 @@ data class BreadyBackupPayload(
 
 @Serializable
 data class RecipeBackupDto(
+    val seedId: String? = null,
     val name: String,
     val notes: String = "",
     val createdAt: Long = 0L,

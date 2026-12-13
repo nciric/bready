@@ -6,10 +6,13 @@ Bready is free, contains no ads or trackers, and stores all recipes and bake log
 
 ## Features
 
-- **Pre-Seeded Starter Formulas**
+- **Pre-Seeded Starter Formulas** *(loaded incrementally from `res/raw/seed_recipes.json`)*
   - *100% Home-Milled Whole Wheat Sourdough* (1505 g total dough weight)
   - *60/40 Whole Wheat & White Sourdough* (1465 g total dough weight)
-  - Shared 8-step sourdough schedule from levain build to cooling
+  - *00 Pizza Dough (Yeast, Feeds 4)* (1020 g total — 4 × 255 g dough balls, 65% hydration)
+  - *00 Pizza Dough (Sourdough, Feeds 4)* (1028 g total — 4 × 257 g dough balls, 65.3% true hydration)
+  - *Lepinja / Somun (Yeast, 4 Flatbreads)* (873.5 g total — 4 × ~218 g flatbreads, 72% hydration)
+  - *Lepinja / Somun (Sourdough, 4 Flatbreads)* (870 g total — 4 × ~217 g flatbreads, 72% true hydration)
 - **Baker's Percentages**
   - Automatically computes each ingredient's percentage relative to total flour weight (`(weight / totalFlour) * 100`), handling zero-flour edge cases safely.
 - **Non-Destructive Loaf Scaler**
@@ -39,18 +42,21 @@ Bready is free, contains no ads or trackers, and stores all recipes and bake log
 ## Project Structure
 
 ```text
-app/src/main/java/com/example/bready/
-├── data/
-│   ├── backup/       # JSON export/import models and serializer
-│   ├── local/        # Room entities, DAO, database, and first-launch seeder
-│   ├── repository/   # OfflineRecipeRepository
-│   └── timer/        # Timestamp state, AlarmManager scheduler, notifications
-├── domain/           # Pure Kotlin BakerMath calculations
-└── ui/
-    ├── components/   # Overflow menu, badges, subtle wheat backdrop
-    ├── recipes/      # Recipe List, Detail (+ Loaf Scaler), Create/Edit/Clone
-    ├── theme/        # Material 3 light & dark bakery color schemes
-    └── timer/        # Smart Stage Timer screen & ViewModel
+app/src/main/
+├── java/org/kaziprst/bready/
+│   ├── data/
+│   │   ├── backup/       # JSON export/import models and serializer
+│   │   ├── local/        # Room entities, DAO, database, and incremental JSON seeder
+│   │   ├── repository/   # OfflineRecipeRepository
+│   │   └── timer/        # Timestamp state, AlarmManager scheduler, notifications
+│   ├── domain/           # Pure Kotlin BakerMath calculations
+│   └── ui/
+│       ├── components/   # Overflow menu, badges, subtle wheat backdrop
+│       ├── recipes/      # Recipe List, Detail (+ Loaf Scaler), Create/Edit/Clone
+│       ├── theme/        # Material 3 light & dark bakery color schemes
+│       └── timer/        # Global Bake Timer screen & ViewModel
+└── res/raw/
+    └── seed_recipes.json # Pre-seeded starter recipes (JSON)
 ```
 
 ## Building & Testing

@@ -44,7 +44,12 @@ abstract class BreadyDatabase : RoomDatabase() {
                 .addCallback(object : Callback() {
                     override fun onCreate(db: SupportSQLiteDatabase) {
                         super.onCreate(db)
-                        DatabaseSeeder.seed(db, appContext)
+                        DatabaseSeeder.resetAppliedSeeds(appContext)
+                    }
+
+                    override fun onOpen(db: SupportSQLiteDatabase) {
+                        super.onOpen(db)
+                        DatabaseSeeder.seedMissing(db, appContext)
                     }
                 })
                 .build()

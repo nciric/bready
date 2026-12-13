@@ -129,40 +129,4 @@
     <string name="import_success">%1$d Rezepte aus JSON importiert</string>
     <string name="import_error">JSON-Import fehlgeschlagen: %1$s</string>
     <string name="import_empty_error">Die ausgewählte JSON-Datei enthält keine Rezepte.</string>
-
-    <!-- Vorgespeicherte Starter-Rezepte -->
-    <string name="seed_recipe1_name" formatted="false">100% frisch gemahlenes Vollkorn-Weizensauerteigbrot</string>
-    <string name="seed_recipe1_notes" formatted="false">Gesamtteiggewicht: 1505g. Wahre Hydration inklusive 100%-Hydration-Anstellgut beträgt 79.5%. Raumtemperatur: 19–21°C.</string>
-    <string name="seed_recipe2_name" formatted="false">60/40 Vollkorn- &amp; Weißmehl-Sauerteigbrot</string>
-    <string name="seed_recipe2_notes" formatted="false">Variante mit 60% frisch gemahlenem Vollkornmehl / 40% Weißmehl und angepasster Hydration (540g Wasser). Gesamtteiggewicht: 1465g.</string>
-
-    <string name="seed_ing_whole_wheat">Frisch gemahlenes Weizenvollkornmehl</string>
-    <string name="seed_ing_white_flour">Weißmehl</string>
-    <string name="seed_ing_water">Wasser</string>
-    <string name="seed_ing_starter" formatted="false">Aktiver Sauerteig-Starter (100% Hydration)</string>
-    <string name="seed_ing_salt">Salz</string>
-
-    <string name="seed_step1_name">Starter auffrischen (Levain ansetzen)</string>
-    <string name="seed_step1_notes">20g Anstellgut aus dem Kühlschrank nehmen. Mit 80g frisch gemahlenem Mehl + 80g warmem Wasser mischen (20–24°C, Zieltemperatur 26–28°C; 180g gesamt). Erreicht sein Maximum in ~4.5–5.5h bei 19–21°C.</string>
-
-    <string name="seed_step2_name">Mehl mahlen &amp; Autolyse starten</string>
-    <string name="seed_step2_notes">Getreide mahlen. Mehl + kühles/raumtemperiertes Wasser (18–20°C) auf Knetstufe 2 (Vor/Zurück) nur so lange mischen, bis alles trockene Mehl vom Boden aufgenommen ist; abgedeckt 60 Min. ruhen lassen.</string>
-
-    <string name="seed_step3_name">Hauptkneten (Starter &amp; Salz zugeben)</string>
-    <string name="seed_step3_notes">160g reifen Starter + 15g Salz zum Autolyseteig geben. Knetmaschine Stufe 6–7 für 4–6 Min. (Teigtemperatur 23–24°C, max. 26°C). Stoppen, sobald sich der Teig vom Schüsselrand löst (\'Kürbis\'-Stadium). Restliche 20g Starter ungefüttert im Kühlschrank aufbewahren.</string>
-
-    <string name="seed_step4_name">Ruhige Stockgare ohne Dehnen &amp; Falten</string>
-    <string name="seed_step4_notes" formatted="false">Teig in eine leicht geölte, geradwandige Teigwanne geben. Unberührt bei 19–21°C auf der Arbeitsfläche stehen lassen. Kein manuelles Falten nötig. Bei 30–35% Volumenzunahme (~4.5–5 Std.) beenden, um Übergare zu vermeiden.</string>
-
-    <string name="seed_step5_name">Formen &amp; kalte Stückgare</string>
-    <string name="seed_step5_notes">Teig vorsichtig herausholen, ohne Entgasen formen, ins Gärkörbchen legen und im Kühlschrank (~4°C kältestes unteres/hinteres Fach) 14–15 Stunden über Nacht reifen lassen.</string>
-
-    <string name="seed_step6_name">Ofen &amp; Backhaube vorheizen</string>
-    <string name="seed_step6_notes">Backhaube (Cloche) in den Ofen stellen und gründlich auf 500°F (260°C) für 30–45 Min. vorheizen, damit sie vollständig mit Hitze gesättigt ist.</string>
-
-    <string name="seed_step7_name">Bedeckt backen</string>
-    <string name="seed_step7_notes">Kalten Teig direkt aus dem Kühlschrank nehmen (nicht auf der Arbeitsfläche aufwärmen lassen), einschneiden, in die heiße Cloche setzen, Ofentemperatur auf 430°F (220°C) senken und 20 Min. bedeckt backen.</string>
-
-    <string name="seed_step8_name">Offen fertigbacken &amp; abkühlen</string>
-    <string name="seed_step8_notes">Deckel abnehmen und bei 430°F (220°C) 13–15 Min. offen backen, bis die Kruste tief goldbraun ist. Vor dem Anschneiden vollständig auf einem Kuchengitter abkühlen lassen.</string>
 </resources>

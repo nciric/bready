@@ -5,105 +5,129 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 import org.kaziprst.bready.R
+import org.kaziprst.bready.data.backup.RecipeBackupSerializer
+import org.kaziprst.bready.data.backup.SeedRecipeEntry
 
 object DatabaseSeeder {
 
-    data class SeedIngredient(
-        val nameRes: Int,
-        val weightGrams: Double,
-        val isFlour: Boolean
+    private const val PREFS_NAME = "bready_seeder"
+    private const val KEY_APPLIED_SEED_IDS = "applied_seed_ids"
+
+    /**
+     * Seed IDs that shipped in v1 (before JSON-backed incremental seeding existed).
+     * Used to avoid duplicating those two starter loaves when upgrading an existing v1 install.
+     */
+    internal val LEGACY_V1_SEED_IDS = setOf(
+        "whole_wheat_sourdough",
+        "60_40_sourdough"
     )
 
-    data class SeedStep(
-        val stepOrder: Int,
-        val stageNameRes: Int,
-        val plannedDurationMinutes: Int,
-        val notesRes: Int
-    )
+    fun resetAppliedSeeds(context: Context) {
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .remove(KEY_APPLIED_SEED_IDS)
+            .apply()
+    }
 
-    private val sharedSteps = listOf(
-        SeedStep(1, R.string.seed_step1_name, 240, R.string.seed_step1_notes),
-        SeedStep(2, R.string.seed_step2_name, 60, R.string.seed_step2_notes),
-        SeedStep(3, R.string.seed_step3_name, 5, R.string.seed_step3_notes),
-        SeedStep(4, R.string.seed_step4_name, 270, R.string.seed_step4_notes),
-        SeedStep(5, R.string.seed_step5_name, 870, R.string.seed_step5_notes),
-        SeedStep(6, R.string.seed_step6_name, 45, R.string.seed_step6_notes),
-        SeedStep(7, R.string.seed_step7_name, 20, R.string.seed_step7_notes),
-        SeedStep(8, R.string.seed_step8_name, 15, R.string.seed_step8_notes)
-    )
+    fun seedMissing(db: SupportSQLiteDatabase, context: Context) {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val storedIds = prefs.getStringSet(KEY_APPLIED_SEED_IDS, emptySet()).orEmpty()
 
-    fun seed(db: SupportSQLiteDatabase, context: Context) {
+        val rawJson = context.resources.openRawResource(R.raw.seed_recipes)
+            .bufferedReader(Charsets.UTF_8)
+            .use { it.readText() }
+
+        val seedEntries = RecipeBackupSerializer.importSeedEntries(rawJson)
+        if (seedEntries.isEmpty()) return
+
+        val effectiveApplied = storedIds.toMutableSet()
+        if (effectiveApplied.isEmpty() && hasExistingRecipes(db)) {
+            effectiveApplied.addAll(LEGACY_V1_SEED_IDS)
+        }
+
+        val pending = seedEntries.filter { it.seedId !in effectiveApplied }
+        if (pending.isEmpty()) {
+            if (effectiveApplied.size != storedIds.size) {
+                prefs.edit().putStringSet(KEY_APPLIED_SEED_IDS, effectiveApplied.toSet()).apply()
+            }
+            return
+        }
+
+        val existingNames = loadExistingRecipeNames(db)
         val now = System.currentTimeMillis()
+
         db.beginTransaction()
         try {
-            insertRecipe(
-                db = db,
-                context = context,
-                nameRes = R.string.seed_recipe1_name,
-                notesRes = R.string.seed_recipe1_notes,
-                timestamp = now,
-                ingredients = listOf(
-                    SeedIngredient(R.string.seed_ing_whole_wheat, 750.0, isFlour = true),
-                    SeedIngredient(R.string.seed_ing_water, 580.0, isFlour = false),
-                    SeedIngredient(R.string.seed_ing_starter, 160.0, isFlour = false),
-                    SeedIngredient(R.string.seed_ing_salt, 15.0, isFlour = false)
-                )
-            )
-
-            insertRecipe(
-                db = db,
-                context = context,
-                nameRes = R.string.seed_recipe2_name,
-                notesRes = R.string.seed_recipe2_notes,
-                timestamp = now - 1000L,
-                ingredients = listOf(
-                    SeedIngredient(R.string.seed_ing_whole_wheat, 450.0, isFlour = true),
-                    SeedIngredient(R.string.seed_ing_white_flour, 300.0, isFlour = true),
-                    SeedIngredient(R.string.seed_ing_water, 540.0, isFlour = false),
-                    SeedIngredient(R.string.seed_ing_starter, 160.0, isFlour = false),
-                    SeedIngredient(R.string.seed_ing_salt, 15.0, isFlour = false)
-                )
-            )
-
+            pending.forEachIndexed { index, entry ->
+                val normalizedName = entry.recipeWithDetails.recipe.name.trim().lowercase()
+                if (normalizedName !in existingNames) {
+                    insertSeedEntry(
+                        db = db,
+                        entry = entry,
+                        timestamp = now - index * 1000L
+                    )
+                    existingNames.add(normalizedName)
+                }
+                effectiveApplied.add(entry.seedId)
+            }
             db.setTransactionSuccessful()
         } finally {
             db.endTransaction()
         }
+
+        prefs.edit().putStringSet(KEY_APPLIED_SEED_IDS, effectiveApplied.toSet()).apply()
     }
 
-    private fun insertRecipe(
+    private fun hasExistingRecipes(db: SupportSQLiteDatabase): Boolean {
+        db.query("SELECT 1 FROM recipes LIMIT 1").use { cursor ->
+            return cursor.moveToFirst()
+        }
+    }
+
+    private fun loadExistingRecipeNames(db: SupportSQLiteDatabase): MutableSet<String> {
+        val names = mutableSetOf<String>()
+        db.query("SELECT name FROM recipes").use { cursor ->
+            while (cursor.moveToNext()) {
+                val name = cursor.getString(0)?.trim()?.lowercase()
+                if (!name.isNullOrEmpty()) {
+                    names.add(name)
+                }
+            }
+        }
+        return names
+    }
+
+    private fun insertSeedEntry(
         db: SupportSQLiteDatabase,
-        context: Context,
-        nameRes: Int,
-        notesRes: Int,
-        timestamp: Long,
-        ingredients: List<SeedIngredient>
+        entry: SeedRecipeEntry,
+        timestamp: Long
     ) {
+        val details = entry.recipeWithDetails
         val recipeValues = ContentValues().apply {
-            put("name", context.getString(nameRes))
-            put("notes", context.getString(notesRes))
+            put("name", details.recipe.name)
+            put("notes", details.recipe.notes)
             put("createdAt", timestamp)
             put("updatedAt", timestamp)
         }
         val recipeId = db.insert("recipes", SQLiteDatabase.CONFLICT_REPLACE, recipeValues)
 
-        for (ingredient in ingredients) {
+        for (ingredient in details.ingredients) {
             val ingValues = ContentValues().apply {
                 put("recipeId", recipeId)
-                put("name", context.getString(ingredient.nameRes))
+                put("name", ingredient.name)
                 put("weightGrams", ingredient.weightGrams)
                 put("isFlour", if (ingredient.isFlour) 1 else 0)
             }
             db.insert("ingredients", SQLiteDatabase.CONFLICT_REPLACE, ingValues)
         }
 
-        for (step in sharedSteps) {
+        for (step in details.orderedSteps) {
             val stepValues = ContentValues().apply {
                 put("recipeId", recipeId)
                 put("stepOrder", step.stepOrder)
-                put("stageName", context.getString(step.stageNameRes))
+                put("stageName", step.stageName)
                 put("plannedDurationMinutes", step.plannedDurationMinutes)
-                put("notes", context.getString(step.notesRes))
+                put("notes", step.notes)
             }
             db.insert("schedule_steps", SQLiteDatabase.CONFLICT_REPLACE, stepValues)
         }

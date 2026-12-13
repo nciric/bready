@@ -129,40 +129,4 @@
     <string name="import_success">%1$d recettes importées depuis JSON</string>
     <string name="import_error">Échec de l\'importation JSON : %1$s</string>
     <string name="import_empty_error">Le fichier JSON sélectionné ne contient aucune recette.</string>
-
-    <!-- Recettes pré-enregistrées -->
-    <string name="seed_recipe1_name" formatted="false">Pain au levain 100% blé complet moulu maison</string>
-    <string name="seed_recipe1_notes" formatted="false">Poids total de pâte : 1505g. L\'hydratation réelle incluant le levain à 100% d\'hydratation est de 79.5%. Température ambiante : 19–21°C.</string>
-    <string name="seed_recipe2_name" formatted="false">Pain au levain 60/40 blé complet et farine blanche</string>
-    <string name="seed_recipe2_notes" formatted="false">Variante 60% blé complet moulu maison / 40% farine blanche avec hydratation ajustée (540g d\'eau). Poids total de pâte : 1465g.</string>
-
-    <string name="seed_ing_whole_wheat">Farine de blé complet moulue maison</string>
-    <string name="seed_ing_white_flour">Farine blanche</string>
-    <string name="seed_ing_water">Eau</string>
-    <string name="seed_ing_starter" formatted="false">Levain actif (hydratation 100%)</string>
-    <string name="seed_ing_salt">Sel</string>
-
-    <string name="seed_step1_name">Rafraîchir le levain (Préparer le levain)</string>
-    <string name="seed_step1_notes">Prendre 20g de levain chef du réfrigérateur. Mélanger avec 80g de farine fraîchement moulue + 80g d\'eau tiède (20–24°C, température cible du mélange 26–28°C ; 180g total). Atteint son pic en ~4.5–5.5h à 19–21°C.</string>
-
-    <string name="seed_step2_name">Moudre la farine et lancer l\'autolyse</string>
-    <string name="seed_step2_notes">Moudre les grains de blé. Mélanger farine + eau fraîche/tempérée (18–20°C) au robot vitesse 2 (Avant/Arrière) juste jusqu\'à incorporer toute la farine sèche du fond ; laisser reposer couvert 60 min.</string>
-
-    <string name="seed_step3_name">Pétrissage final (Ajout du levain et du sel)</string>
-    <string name="seed_step3_notes">Ajouter 160g de levain au pic + 15g de sel à la pâte autolysée. Robot vitesse 6–7 pendant 4–6 min (T° pâte 23–24°C, 26°C max). Arrêter dès que la pâte se décolle des parois (stade \'citrouille\'). Conserver les 20g restants de levain au réfrigérateur sans rafraîchir.</string>
-
-    <string name="seed_step4_name">Pointage en masse sans manipulation</string>
-    <string name="seed_step4_notes" formatted="false">Transférer la pâte dans un bac droit légèrement huilé. Laisser sans toucher sur le plan de travail à 19–21°C. Aucun rabat manuel requis. Limiter la pousse à 30–35% de volume (~4.5–5 h) pour éviter la sur-fermentation.</string>
-
-    <string name="seed_step5_name">Façonnage et apprêt au froid</string>
-    <string name="seed_step5_notes">Renverser délicatement la pâte, façonner sans dégazer, placer en banneton et mettre au réfrigérateur (~4°C étagère la plus froide en bas/au fond) pendant 14–15 heures toute la nuit.</string>
-
-    <string name="seed_step6_name">Préchauffer le four et la cloche</string>
-    <string name="seed_step6_notes">Placer la cloche dans le four et préchauffer à fond à 500°F (260°C) pendant 30–45 min afin qu\'elle soit parfaitement saturée de chaleur.</string>
-
-    <string name="seed_step7_name">Cuisson couverte</string>
-    <string name="seed_step7_notes">Sortir la pâte froide directement du réfrigérateur (ne pas la laisser tiédir sur le comptoir), grigner, déposer dans la cloche brûlante, baisser le four à 430°F (220°C) et cuire 20 min à couvert.</string>
-
-    <string name="seed_step8_name">Cuisson découverte et refroidissement</string>
-    <string name="seed_step8_notes">Retirer le couvercle de la cloche et cuire à 430°F (220°C) pendant 13–15 min à découvert jusqu\'à obtenir une belle croûte dorée intense. Laisser refroidir complètement sur grille avant de trancher.</string>
 </resources>

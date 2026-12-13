@@ -129,40 +129,4 @@
     <string name="import_success">Importate %1$d ricette da JSON</string>
     <string name="import_error">Errore durante l\'importazione JSON: %1$s</string>
     <string name="import_empty_error">Il file JSON selezionato non contiene ricette.</string>
-
-    <!-- Ricette precaricate -->
-    <string name="seed_recipe1_name" formatted="false">Pane con lievito madre 100% grano integrale macinato in casa</string>
-    <string name="seed_recipe1_notes" formatted="false">Peso totale impasto: 1505g. Idratazione reale incluso lievito madre al 100% di idratazione: 79.5%. Temperatura ambiente cucina: 19–21°C.</string>
-    <string name="seed_recipe2_name" formatted="false">Pane con lievito madre 60/40 integrale e farina bianca</string>
-    <string name="seed_recipe2_notes" formatted="false">Variante 60% grano integrale macinato in casa / 40% farina bianca con idratazione regolata (540g acqua). Peso totale impasto: 1465g.</string>
-
-    <string name="seed_ing_whole_wheat">Farina di grano integrale macinata in casa</string>
-    <string name="seed_ing_white_flour">Farina bianca</string>
-    <string name="seed_ing_water">Acqua</string>
-    <string name="seed_ing_starter" formatted="false">Lievito madre attivo (idratazione 100%)</string>
-    <string name="seed_ing_salt">Sale</string>
-
-    <string name="seed_step1_name">Rinfresco lievito madre (Preparazione levain)</string>
-    <string name="seed_step1_notes">Prendi 20g di pasta madre dal frigo. Mescola con 80g di farina appena macinata + 80g di acqua tiepida (20–24°C, temp. impasto target 26–28°C; 180g totali). Raggiunge il picco in ~4.5–5.5h a 19–21°C.</string>
-
-    <string name="seed_step2_name">Macinatura farina e avvio autolisi</string>
-    <string name="seed_step2_notes">Macina i chicchi di grano. Mescola farina + acqua fresca/ambiente (18–20°C) in planetaria a velocità 2 (Avanti/Indietro) solo finché tutta la farina asciutta è raccolta dal fondo; lascia riposare coperto per 60 min.</string>
-
-    <string name="seed_step3_name">Impasto finale (Aggiunta lievito e sale)</string>
-    <string name="seed_step3_notes">Aggiungi 160g di lievito madre al picco + 15g di sale all\'impasto in autolisi. Planetaria velocità 6–7 per 4–6 min (T° impasto 23–24°C, 26°C max). Ferma appena l\'impasto si stacca dalle pareti (\'stadio zucca\'). Conserva i restanti 20g di lievito in frigo senza rinfrescare.</string>
-
-    <string name="seed_step4_name">Puntata in massa senza manipolazioni</string>
-    <string name="seed_step4_notes" formatted="false">Trasferisci l\'impasto in un contenitore dritto leggermente oliato. Lascia indisturbato sul piano a 19–21°C. Nessuna piega manuale necessaria. Limita la crescita al 30–35% del volume (~4.5–5 ore) per evitare sovramaturazione.</string>
-
-    <string name="seed_step5_name">Formatura e maturazione a freddo</string>
-    <string name="seed_step5_notes">Rovescia delicatamente l\'impasto, forma senza sgonfiare, metti nel cestino (banneton) e riponi in frigo (~4°C ripiano più freddo in basso/dietro) per 14–15 ore tutta la notte.</string>
-
-    <string name="seed_step6_name">Preriscaldamento forno e campana (cloche)</string>
-    <string name="seed_step6_notes">Metti la campana in forno e preriscalda a fondo a 500°F (260°C) per 30–45 min affinché si saturi completamente di calore.</string>
-
-    <string name="seed_step7_name">Cottura con coperchio</string>
-    <string name="seed_step7_notes">Prendi l\'impasto freddo direttamente dal frigo (non lasciarlo scaldare sul piano), incidi, inforna nella campana rovente, abbassa il forno a 430°F (220°C) e cuoci 20 min coperto.</string>
-
-    <string name="seed_step8_name">Cottura scoperta e raffreddamento</string>
-    <string name="seed_step8_notes">Togli il coperchio e cuoci a 430°F (220°C) per 13–15 min scoperto fino a doratura intensa. Lascia raffreddare completamente su griglia prima di tagliare.</string>
 </resources>
