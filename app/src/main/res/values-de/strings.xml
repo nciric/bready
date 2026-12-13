@@ -167,4 +167,27 @@
     <string name="import_action_keep_both">Beide behalten</string>
     <string name="import_action_replace">Ersetzen</string>
     <string name="import_action_skip">Überspringen</string>
+
+    <!-- Einstellungen & Anzeigeeinheiten -->
+    <string name="menu_settings">Einstellungen</string>
+    <string name="weight_base_unit_hint">(Basis %1$s)</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_section_sharing">Profil zum Teilen</string>
+    <string name="settings_shareable_name_label">Dein Name zum Teilen</string>
+    <string name="settings_shareable_name_placeholder">z. B. dein Name</string>
+    <string name="settings_share_name_default_title">Meinen Namen standardmäßig mitsenden</string>
+    <string name="settings_share_name_default_subtitle">Trägt deinen Namen beim Teilen von Rezepten automatisch ein.</string>
+    <string name="settings_section_units">Anzeigeeinheiten</string>
+    <string name="settings_units_display_only_note">Ändert nur die Anzeige von Zutaten und Temperaturen, ohne gespeicherte Rezepte zu verändern.</string>
+    <string name="settings_weight_unit_title">Zutaten-Einheiten</string>
+    <string name="unit_grams_option">Gramm (g)</string>
+    <string name="unit_volume_option">Cups / EL / TL</string>
+    <string name="settings_volume_approx_note">Ungefähre Küchenvolumen anhand typischer Backzutaten-Dichten; exakte Gramm bleiben als Hinweis sichtbar.</string>
+    <string name="settings_ambient_temp_title">Teig- &amp; Raumtemperatur</string>
+    <string name="settings_ambient_temp_subtitle">Gilt für Raum-, Wasser-, Teig- und Kühlschranktemperaturen (unter 100°C / 212°F).</string>
+    <string name="settings_oven_temp_title">Ofentemperatur</string>
+    <string name="settings_oven_temp_subtitle">Gilt für Backofen- und Pizzaofentemperaturen (ab 100°C / 212°F).</string>
+    <string name="unit_temp_as_written">Wie im Rezept</string>
+    <string name="unit_temp_celsius">°C</string>
+    <string name="unit_temp_fahrenheit">°F</string>
 </resources>

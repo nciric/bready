@@ -5,6 +5,7 @@ import org.kaziprst.bready.data.backup.SharePreferences
 import org.kaziprst.bready.data.local.BreadyDatabase
 import org.kaziprst.bready.data.repository.OfflineRecipeRepository
 import org.kaziprst.bready.data.repository.RecipeRepository
+import org.kaziprst.bready.data.settings.SettingsRepository
 import org.kaziprst.bready.data.timer.TimerAlarmScheduler
 import org.kaziprst.bready.data.timer.TimerPreferences
 
@@ -29,5 +30,9 @@ class AppContainer(context: Context) {
 
     val sharePreferences: SharePreferences by lazy {
         SharePreferences(appContext)
+    }
+
+    val settingsRepository: SettingsRepository by lazy {
+        SettingsRepository(appContext, sharePreferences)
     }
 }

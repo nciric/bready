@@ -32,6 +32,10 @@ Bready is free, contains no ads or trackers, and stores all recipes and bake log
   - Optional **"Shared by"** attribution is saved with imported recipes and displayed on recipe cards and details.
   - Incoming `.bready` shares and JSON imports open an interactive preview that detects identical duplicates and title conflicts (**Keep Both** with smart renaming, **Replace**, or **Skip**), with forward/backward format version checks across app versions.
   - Android Auto Backup (`android:allowBackup="true"`) plus manual **Export Recipes (JSON)** and **Import Recipes (JSON)** via Storage Access Framework.
+- **Settings & Display Units**
+  - Configure your local shareable name and whether to include it by default when sharing.
+  - Switch ingredient display between **Grams (`g`)** and approximate density-aware **Cups / tbsp / tsp** (keeping exact grams as a hint, without modifying saved recipes).
+  - Set independent display overrides for **Dough & Room Temperature** (`< 100°C`) and **Oven Temperature** (`≥ 100°C`) in `As written`, `°C`, or `°F`.
 - **Localized Strings**
   - Externalized resources for English (`en`), Serbian Cyrillic (`sr`), Romanian (`ro`), German (`de`), French (`fr`), and Italian (`it`), integrated with Android system per-app language settings (`locales_config.xml`).
 

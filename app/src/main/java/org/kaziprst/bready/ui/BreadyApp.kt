@@ -66,6 +66,7 @@ import org.kaziprst.bready.ui.recipes.RecipeEditScreen
 import org.kaziprst.bready.ui.recipes.RecipeEditViewModel
 import org.kaziprst.bready.ui.recipes.RecipeListScreen
 import org.kaziprst.bready.ui.recipes.RecipeListViewModel
+import org.kaziprst.bready.ui.settings.SettingsScreen
 import org.kaziprst.bready.ui.timer.TimerScreen
 import org.kaziprst.bready.ui.timer.TimerViewModel
 import org.kaziprst.bready.ui.timer.formatDurationMillis
@@ -83,6 +84,7 @@ private object Routes {
     const val RECIPE_CREATE = "recipe_create"
     const val RECIPE_EDIT = "recipe_edit/{recipeId}"
     const val TIMER = "timer"
+    const val SETTINGS = "settings"
 
     fun detail(recipeId: Long) = "recipe_detail/$recipeId"
     fun edit(recipeId: Long) = "recipe_edit/$recipeId"
@@ -109,6 +111,7 @@ fun BreadyApp(
         factory = BreadyViewModelFactory(container, appContext)
     )
     val timerUiState by timerViewModel.uiState.collectAsStateWithLifecycle()
+    val appSettings by container.settingsRepository.settings.collectAsStateWithLifecycle()
 
     var pendingImportSession by remember { mutableStateOf<PendingImportSession?>(null) }
     var pendingShareRecipes by remember { mutableStateOf<List<RecipeWithDetails>?>(null) }
@@ -312,12 +315,18 @@ fun BreadyApp(
                                         }
                                     }
                                 },
+                                onOpenSettings = {
+                                    navController.navigate(Routes.SETTINGS) {
+                                        launchSingleTop = true
+                                    }
+                                },
                                 onExportJson = {
                                     exportLauncher.launch(resources.getString(R.string.export_default_filename))
                                 },
                                 onImportJson = {
                                     importLauncher.launch(arrayOf("application/json", "application/octet-stream", "text/plain", "*/*"))
-                                }
+                                },
+                                appSettings = appSettings
                             )
                         }
 
@@ -370,7 +379,8 @@ fun BreadyApp(
                                     navController.navigate(Routes.TIMER) {
                                         launchSingleTop = true
                                     }
-                                }
+                                },
+                                appSettings = appSettings
                             )
                         }
 
@@ -456,12 +466,29 @@ fun BreadyApp(
                                 onAddMinutes = timerViewModel::addMinutes,
                                 onResetTimer = timerViewModel::resetTimer,
                                 onClearTimer = timerViewModel::clearTimer,
+                                onOpenSettings = {
+                                    navController.navigate(Routes.SETTINGS) {
+                                        launchSingleTop = true
+                                    }
+                                },
                                 onExportJson = {
                                     exportLauncher.launch(resources.getString(R.string.export_default_filename))
                                 },
                                 onImportJson = {
                                     importLauncher.launch(arrayOf("application/json", "application/octet-stream", "text/plain", "*/*"))
                                 }
+                            )
+                        }
+
+                        composable(Routes.SETTINGS) {
+                            SettingsScreen(
+                                settings = appSettings,
+                                onBack = { navController.popBackStack() },
+                                onShareableNameChange = container.settingsRepository::updateShareableName,
+                                onShareNameByDefaultChange = container.settingsRepository::updateShareNameByDefault,
+                                onWeightUnitChange = container.settingsRepository::updateWeightUnit,
+                                onAmbientTempUnitChange = container.settingsRepository::updateAmbientTempUnit,
+                                onOvenTempUnitChange = container.settingsRepository::updateOvenTempUnit
                             )
                         }
                     }
@@ -473,11 +500,11 @@ fun BreadyApp(
     pendingShareRecipes?.let { recipesToShare ->
         ShareRecipeDialog(
             recipeCount = recipesToShare.size,
-            initialSenderName = container.sharePreferences.getSenderName(),
+            initialSenderName = appSettings.defaultShareSenderName,
             allowPlainText = recipesToShare.size == 1,
             onDismiss = { pendingShareRecipes = null },
             onShareFile = { senderName ->
-                container.sharePreferences.setSenderName(senderName)
+                container.settingsRepository.rememberNameFromShareDialog(senderName)
                 pendingShareRecipes = null
                 scope.launch {
                     runCatching {
@@ -502,13 +529,15 @@ fun BreadyApp(
             },
             onSharePlainText = if (recipesToShare.size == 1) {
                 { senderName ->
-                    container.sharePreferences.setSenderName(senderName)
+                    container.settingsRepository.rememberNameFromShareDialog(senderName)
                     pendingShareRecipes = null
                     runCatching {
                         val chooserTitle = resources.getString(R.string.share_chooser_title)
                         val textIntent = RecipeShareHelper.createShareTextIntent(
+                            context = context,
                             recipe = recipesToShare.first(),
                             sharedBy = senderName,
+                            settings = appSettings,
                             chooserTitle = chooserTitle
                         )
                         context.startActivity(textIntent)

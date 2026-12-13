@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -24,6 +25,7 @@ import org.kaziprst.bready.R
 
 @Composable
 fun BreadyOverflowMenu(
+    onOpenSettings: () -> Unit,
     onExportJson: () -> Unit,
     onImportJson: () -> Unit
 ) {
@@ -40,6 +42,14 @@ fun BreadyOverflowMenu(
         expanded = menuExpanded,
         onDismissRequest = { menuExpanded = false }
     ) {
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.menu_settings)) },
+            leadingIcon = { Icon(Icons.Default.Settings, contentDescription = null) },
+            onClick = {
+                menuExpanded = false
+                onOpenSettings()
+            }
+        )
         DropdownMenuItem(
             text = { Text(stringResource(R.string.menu_export_json)) },
             leadingIcon = { Icon(Icons.Default.Upload, contentDescription = null) },

@@ -52,16 +52,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.os.ConfigurationCompat
 import org.kaziprst.bready.R
 import org.kaziprst.bready.data.local.entity.ScheduleStep
+import org.kaziprst.bready.data.settings.AppSettings
+import org.kaziprst.bready.domain.AndroidIcuUnitRenderer
 import org.kaziprst.bready.domain.BakerMath
+import org.kaziprst.bready.domain.LocaleUnitRenderer
+import org.kaziprst.bready.domain.UnitFormatter
 import org.kaziprst.bready.ui.components.BakersPercentageChip
 import org.kaziprst.bready.ui.components.formatStepDuration
+import java.util.Locale
 import kotlin.math.abs
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -78,9 +85,18 @@ fun RecipeDetailScreen(
     onResetScale: () -> Unit,
     onSaveScaledNewRecipe: (String) -> Unit,
     onOpenTimer: () -> Unit,
+    appSettings: AppSettings = AppSettings(),
     modifier: Modifier = Modifier
 ) {
     var showDeleteDialog by remember { mutableStateOf(false) }
+
+    val configuration = LocalConfiguration.current
+    val activeLocale = remember(configuration) {
+        ConfigurationCompat.getLocales(configuration)[0] ?: Locale.getDefault()
+    }
+    val unitRenderer: LocaleUnitRenderer = remember(activeLocale) {
+        AndroidIcuUnitRenderer(activeLocale)
+    }
 
     val recipeDetails = uiState.recipe
 
@@ -205,8 +221,21 @@ fun RecipeDetailScreen(
                                     }
                                 }
                                 Spacer(modifier = Modifier.height(6.dp))
+                                val displayedNotes = remember(
+                                    recipeDetails.recipe.notes,
+                                    appSettings.ambientTempUnit,
+                                    appSettings.ovenTempUnit,
+                                    unitRenderer
+                                ) {
+                                    UnitFormatter.formatTemperatureText(
+                                        rawText = recipeDetails.recipe.notes,
+                                        ambientTempUnit = appSettings.ambientTempUnit,
+                                        ovenTempUnit = appSettings.ovenTempUnit,
+                                        renderer = unitRenderer
+                                    )
+                                }
                                 Text(
-                                    text = recipeDetails.recipe.notes.ifBlank {
+                                    text = displayedNotes.ifBlank {
                                         stringResource(R.string.section_no_notes)
                                     },
                                     style = MaterialTheme.typography.bodyMedium,
@@ -272,7 +301,9 @@ fun RecipeDetailScreen(
                                 uiState.scaledIngredients.forEachIndexed { idx, ingredient ->
                                     IngredientDetailRow(
                                         ingredient = ingredient,
-                                        isScaled = uiState.isScaled
+                                        isScaled = uiState.isScaled,
+                                        appSettings = appSettings,
+                                        unitRenderer = unitRenderer
                                     )
                                     if (idx < uiState.scaledIngredients.lastIndex) {
                                         HorizontalDivider(
@@ -294,7 +325,11 @@ fun RecipeDetailScreen(
 
                     // Schedule Steps
                     items(uiState.steps, key = { it.id }) { step ->
-                        ScheduleStepCard(step = step)
+                        ScheduleStepCard(
+                            step = step,
+                            appSettings = appSettings,
+                            unitRenderer = unitRenderer
+                        )
                     }
 
                     item(key = "bottom_spacer") {
@@ -453,8 +488,58 @@ private fun LoafScalerCard(
 @Composable
 private fun IngredientDetailRow(
     ingredient: ScaledIngredientUiModel,
-    isScaled: Boolean
+    isScaled: Boolean,
+    appSettings: AppSettings,
+    unitRenderer: LocaleUnitRenderer
 ) {
+    val displayName = remember(
+        ingredient.name,
+        appSettings.ambientTempUnit,
+        appSettings.ovenTempUnit,
+        unitRenderer
+    ) {
+        UnitFormatter.formatTemperatureText(
+            rawText = ingredient.name,
+            ambientTempUnit = appSettings.ambientTempUnit,
+            ovenTempUnit = appSettings.ovenTempUnit,
+            renderer = unitRenderer
+        )
+    }
+    val formattedScaled = remember(
+        ingredient.scaledWeightGrams,
+        ingredient.name,
+        ingredient.isFlour,
+        appSettings.weightUnit,
+        unitRenderer
+    ) {
+        UnitFormatter.formatIngredientAmount(
+            grams = ingredient.scaledWeightGrams,
+            ingredientName = ingredient.name,
+            isFlour = ingredient.isFlour,
+            weightUnit = appSettings.weightUnit,
+            renderer = unitRenderer
+        )
+    }
+    val formattedBase = if (isScaled) {
+        remember(
+            ingredient.baseWeightGrams,
+            ingredient.name,
+            ingredient.isFlour,
+            appSettings.weightUnit,
+            unitRenderer
+        ) {
+            UnitFormatter.formatIngredientAmount(
+                grams = ingredient.baseWeightGrams,
+                ingredientName = ingredient.name,
+                isFlour = ingredient.isFlour,
+                weightUnit = appSettings.weightUnit,
+                renderer = unitRenderer
+            )
+        }
+    } else {
+        null
+    }
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -469,7 +554,7 @@ private fun IngredientDetailRow(
                 itemVerticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = ingredient.name,
+                    text = displayName,
                     style = MaterialTheme.typography.bodyLarge
                 )
                 if (ingredient.isFlour) {
@@ -486,11 +571,11 @@ private fun IngredientDetailRow(
                     }
                 }
             }
-            if (isScaled) {
+            if (formattedBase != null) {
                 Text(
                     text = stringResource(
-                        R.string.weight_base_hint,
-                        BakerMath.formatWeightGrams(ingredient.baseWeightGrams)
+                        R.string.weight_base_unit_hint,
+                        formattedBase.primaryText
                     ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -504,16 +589,26 @@ private fun IngredientDetailRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text(
-                text = stringResource(
-                    R.string.weight_grams_format,
-                    BakerMath.formatWeightGrams(ingredient.scaledWeightGrams)
-                ),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                softWrap = false
-            )
+            Column(horizontalAlignment = Alignment.End) {
+                Text(
+                    text = formattedScaled.primaryText,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    softWrap = false
+                )
+                if (formattedScaled.exactGramsHint != null) {
+                    Text(
+                        text = formattedScaled.exactGramsHint,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        softWrap = false
+                    )
+                }
+            }
             BakersPercentageChip(
                 percentageText = BakerMath.formatPercentage(ingredient.bakersPercentage)
             )
@@ -523,8 +618,37 @@ private fun IngredientDetailRow(
 
 @Composable
 private fun ScheduleStepCard(
-    step: ScheduleStep
+    step: ScheduleStep,
+    appSettings: AppSettings,
+    unitRenderer: LocaleUnitRenderer
 ) {
+    val displayedStageName = remember(
+        step.stageName,
+        appSettings.ambientTempUnit,
+        appSettings.ovenTempUnit,
+        unitRenderer
+    ) {
+        UnitFormatter.formatTemperatureText(
+            rawText = step.stageName,
+            ambientTempUnit = appSettings.ambientTempUnit,
+            ovenTempUnit = appSettings.ovenTempUnit,
+            renderer = unitRenderer
+        )
+    }
+    val displayedNotes = remember(
+        step.notes,
+        appSettings.ambientTempUnit,
+        appSettings.ovenTempUnit,
+        unitRenderer
+    ) {
+        UnitFormatter.formatTemperatureText(
+            rawText = step.notes,
+            ambientTempUnit = appSettings.ambientTempUnit,
+            ovenTempUnit = appSettings.ovenTempUnit,
+            renderer = unitRenderer
+        )
+    }
+
     ElevatedCard(
         colors = CardDefaults.elevatedCardColors(
             containerColor = MaterialTheme.colorScheme.surface
@@ -547,7 +671,7 @@ private fun ScheduleStepCard(
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = step.stageName,
+                        text = displayedStageName,
                         style = MaterialTheme.typography.titleMedium
                     )
                 }
@@ -567,9 +691,9 @@ private fun ScheduleStepCard(
                 }
             }
 
-            if (step.notes.isNotBlank()) {
+            if (displayedNotes.isNotBlank()) {
                 Text(
-                    text = step.notes,
+                    text = displayedNotes,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

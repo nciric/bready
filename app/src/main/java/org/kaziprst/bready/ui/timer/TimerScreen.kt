@@ -78,6 +78,7 @@ fun TimerScreen(
     onAddMinutes: (Int) -> Unit,
     onResetTimer: () -> Unit,
     onClearTimer: () -> Unit,
+    onOpenSettings: () -> Unit,
     onExportJson: () -> Unit,
     onImportJson: () -> Unit,
     modifier: Modifier = Modifier
@@ -103,6 +104,7 @@ fun TimerScreen(
                 ),
                 actions = {
                     BreadyOverflowMenu(
+                        onOpenSettings = onOpenSettings,
                         onExportJson = onExportJson,
                         onImportJson = onImportJson
                     )

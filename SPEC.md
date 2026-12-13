@@ -54,13 +54,18 @@ Package: `org.kaziprst.bready.data.local`
   - JSON export/import via Storage Access Framework (`CreateDocument` / `OpenDocument`) and `RecipeBackupSerializer` (`kotlinx.serialization.json`).
   - **Offline Peer Sharing (`.bready` files & Plain Text):**
     - Single-recipe share from `RecipeDetailScreen` (`.bready` file or formatted plain text) and multi-recipe selection share from `RecipeListScreen` (compact title-only checkbox mode) via `FileProvider` (`cacheDir/shared/`) and Android's Share Sheet (`ACTION_SEND`) — zero network permissions.
-    - Optional local sender name saved in `SharedPreferences` (`bready_share_prefs`), attached as `sharedBy` on exported payloads and persisted on imported `Recipe.sharedBy` (editable in `RecipeEditScreen`, displayed on cards and detail views).
+    - Optional local sender name stored in `SharedPreferences` (`bready_app_settings`, migrated from legacy `bready_share_prefs`), attached as `sharedBy` on exported payloads and persisted on imported `Recipe.sharedBy` (editable in `RecipeEditScreen`, displayed on cards and detail views).
     - `MainActivity` registers `ACTION_VIEW` (`.bready`) and `ACTION_SEND` (`application/json`, `application/octet-stream`, `text/plain`) intent filters.
   - **Collision Resolution (`RecipeImportResolver` + `ImportPreviewDialog`):**
     - All incoming `.bready` shares and JSON imports route through an interactive preview classifying each recipe as `NEW`, `IDENTICAL_DUPLICATE` (default **Skip**), or `TITLE_CONFLICT` (default **Keep Both** with smart unique naming: `"Name (Sender)"` or `"Name (2)"`, plus **Replace** preserving `id`/`sortOrder`, or **Skip**).
   - **Forward & Backward Format Compatibility:**
     - Envelope carries `app = "bready"`, `version`, `minFormatVersion`, `appVersionName`, and `appVersionCode` with `ignoreUnknownKeys = true` and `coerceInputValues = true`.
     - All future additive fields MUST be nullable or have defaults while keeping `minFormatVersion` unchanged so older app versions import newer files cleanly (showing a non-blocking newer-version notice). Only breaking changes bump `minFormatVersion`, which older versions detect upfront and report with a clear update prompt.
+- **Settings & Display Unit Overrides (`SettingsRepository`, `UnitFormatter`, `SettingsScreen`):**
+  - Reachable from the upper-right `⋮` overflow menu (`Routes.SETTINGS`); stored locally in `SharedPreferences` (`bready_app_settings`) as a reactive `StateFlow<AppSettings>` without modifying stored Room recipes.
+  - **Sharing Profile:** Local `shareableName` + `shareNameByDefault` toggle controlling whether `ShareRecipeDialog` pre-fills the user's name automatically.
+  - **Ingredient Display Units (`WeightUnit`):** `GRAMS` (default) or `KITCHEN_VOLUME` (approximate density-aware `cups / tbsp / tsp` with subtle exact-gram hint; unrecognized ingredients fall back to grams; editing always remains in canonical grams). Formatted via `AndroidIcuUnitRenderer` (`android.icu.number.NumberFormatter` / `NumberRangeFormatter` on API 30+, `android.icu.text.MeasureFormat` on API 24–29) for native locale unit names, pluralization, spacing, and decimal separators across all 6 supported locales.
+  - **Split Temperature Overrides (`TemperatureUnit`):** Independent `ambientTempUnit` (`< 100°C` / `212°F`, rounded to 1°) and `ovenTempUnit` (`>= 100°C` / `212°F`, rounded to 5°), each selectable as `AS_WRITTEN`, `CELSIUS`, or `FAHRENHEIT`; simplifies dual-unit strings like `500°F (260°C)` and `500–550°F / 260–290°C` cleanly at render time and in plain-text sharing.
 
 ## 4. UI, Localization & Lint Rules
 - **Theme & Backdrop:** Material 3 warm bakery light/dark palette (`BreadyTheme`) with `WheatBackdrop` behind transparent `Scaffold` containers.

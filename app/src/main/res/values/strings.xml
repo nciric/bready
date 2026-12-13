@@ -167,4 +167,27 @@
     <string name="import_action_keep_both">Keep Both</string>
     <string name="import_action_replace">Replace</string>
     <string name="import_action_skip">Skip</string>
+
+    <!-- Settings & Display Units -->
+    <string name="menu_settings">Settings</string>
+    <string name="weight_base_unit_hint">(base %1$s)</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_sharing">Sharing Profile</string>
+    <string name="settings_shareable_name_label">Your shareable name</string>
+    <string name="settings_shareable_name_placeholder">e.g. Your name</string>
+    <string name="settings_share_name_default_title">Include my name by default</string>
+    <string name="settings_share_name_default_subtitle">Pre-fill your name when sharing recipes with others.</string>
+    <string name="settings_section_units">Display Units</string>
+    <string name="settings_units_display_only_note">Changes how ingredients and temperatures are displayed without modifying your saved recipes.</string>
+    <string name="settings_weight_unit_title">Ingredient Units</string>
+    <string name="unit_grams_option">Grams (g)</string>
+    <string name="unit_volume_option">Cups / tbsp / tsp</string>
+    <string name="settings_volume_approx_note">Approximate kitchen volume based on baking ingredient densities; exact gram weights stay shown as a hint.</string>
+    <string name="settings_ambient_temp_title">Dough &amp; Room Temperature</string>
+    <string name="settings_ambient_temp_subtitle">Applies to ambient, water, dough, and fridge temperatures (below 100°C / 212°F).</string>
+    <string name="settings_oven_temp_title">Oven Temperature</string>
+    <string name="settings_oven_temp_subtitle">Applies to oven and pizza-oven baking temperatures (100°C / 212°F and above).</string>
+    <string name="unit_temp_as_written">As written</string>
+    <string name="unit_temp_celsius">°C</string>
+    <string name="unit_temp_fahrenheit">°F</string>
 </resources>

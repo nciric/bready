@@ -3,8 +3,14 @@ package org.kaziprst.bready.data.backup
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.FileProvider
+import androidx.core.os.ConfigurationCompat
 import org.kaziprst.bready.data.local.entity.RecipeWithDetails
+import org.kaziprst.bready.data.settings.AppSettings
+import org.kaziprst.bready.domain.AndroidIcuUnitRenderer
 import org.kaziprst.bready.domain.BakerMath
+import org.kaziprst.bready.domain.FallbackUnitRenderer
+import org.kaziprst.bready.domain.LocaleUnitRenderer
+import org.kaziprst.bready.domain.UnitFormatter
 import java.io.File
 import java.util.Locale
 
@@ -28,7 +34,9 @@ object RecipeShareHelper {
 
     fun formatRecipeAsPlainText(
         recipeWithDetails: RecipeWithDetails,
-        senderOverride: String? = null
+        senderOverride: String? = null,
+        settings: AppSettings = AppSettings(),
+        renderer: LocaleUnitRenderer = FallbackUnitRenderer()
     ): String {
         val recipe = recipeWithDetails.recipe
         val totalFlour = BakerMath.totalFlourWeight(recipeWithDetails.ingredients)
@@ -43,21 +51,46 @@ object RecipeShareHelper {
             }
             if (recipe.notes.isNotBlank()) {
                 appendLine()
-                appendLine(recipe.notes.trim())
+                appendLine(
+                    UnitFormatter.formatTemperatureText(
+                        rawText = recipe.notes.trim(),
+                        ambientTempUnit = settings.ambientTempUnit,
+                        ovenTempUnit = settings.ovenTempUnit,
+                        renderer = renderer
+                    )
+                )
             }
             appendLine()
             appendLine(
-                "Ingredients (Total dough: ${BakerMath.formatWeightGrams(totalDough)}g" +
+                "Ingredients (Total dough: ${UnitFormatter.formatGrams(totalDough, renderer)}" +
                     if (totalFlour > 0.0) {
-                        ", Flour: ${BakerMath.formatWeightGrams(totalFlour)}g)"
+                        ", Flour: ${UnitFormatter.formatGrams(totalFlour, renderer)})"
                     } else {
                         ")"
                     }
             )
             for (ing in recipeWithDetails.ingredients) {
+                val displayName = UnitFormatter.formatTemperatureText(
+                    rawText = ing.name,
+                    ambientTempUnit = settings.ambientTempUnit,
+                    ovenTempUnit = settings.ovenTempUnit,
+                    renderer = renderer
+                )
+                val formattedAmount = UnitFormatter.formatIngredientAmount(
+                    grams = ing.weightGrams,
+                    ingredientName = ing.name,
+                    isFlour = ing.isFlour,
+                    weightUnit = settings.weightUnit,
+                    renderer = renderer
+                )
+                val amountText = if (formattedAmount.exactGramsHint != null) {
+                    "${formattedAmount.primaryText} (${formattedAmount.exactGramsHint})"
+                } else {
+                    formattedAmount.primaryText
+                }
                 val pct = BakerMath.bakersPercentage(ing.weightGrams, totalFlour)
                 val pctSuffix = BakerMath.formatPercentage(pct)?.let { " ($it)" }.orEmpty()
-                appendLine("- ${ing.name}: ${BakerMath.formatWeightGrams(ing.weightGrams)}g$pctSuffix")
+                appendLine("- $displayName: $amountText$pctSuffix")
             }
             val steps = recipeWithDetails.orderedSteps
             if (steps.isNotEmpty()) {
@@ -66,9 +99,21 @@ object RecipeShareHelper {
                 for (step in steps) {
                     val dur = formatMinutesPlain(step.plannedDurationMinutes)
                     val durSuffix = if (dur.isNotEmpty()) " ($dur)" else ""
-                    appendLine("${step.stepOrder}. ${step.stageName}$durSuffix")
+                    val stageTitle = UnitFormatter.formatTemperatureText(
+                        rawText = step.stageName,
+                        ambientTempUnit = settings.ambientTempUnit,
+                        ovenTempUnit = settings.ovenTempUnit,
+                        renderer = renderer
+                    )
+                    appendLine("${step.stepOrder}. $stageTitle$durSuffix")
                     if (step.notes.isNotBlank()) {
-                        appendLine("   ${step.notes.trim()}")
+                        val stepNotes = UnitFormatter.formatTemperatureText(
+                            rawText = step.notes.trim(),
+                            ambientTempUnit = settings.ambientTempUnit,
+                            ovenTempUnit = settings.ovenTempUnit,
+                            renderer = renderer
+                        )
+                        appendLine("   $stepNotes")
                     }
                 }
             }
@@ -112,11 +157,20 @@ object RecipeShareHelper {
     }
 
     fun createShareTextIntent(
+        context: Context,
         recipe: RecipeWithDetails,
         sharedBy: String?,
+        settings: AppSettings = AppSettings(),
         chooserTitle: String
     ): Intent {
-        val text = formatRecipeAsPlainText(recipe, senderOverride = sharedBy)
+        val activeLocale = ConfigurationCompat.getLocales(context.resources.configuration)[0]
+            ?: Locale.getDefault()
+        val text = formatRecipeAsPlainText(
+            recipeWithDetails = recipe,
+            senderOverride = sharedBy,
+            settings = settings,
+            renderer = AndroidIcuUnitRenderer(activeLocale)
+        )
         val sendIntent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_SUBJECT, recipe.recipe.name)

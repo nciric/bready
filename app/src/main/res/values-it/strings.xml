@@ -167,4 +167,27 @@
     <string name="import_action_keep_both">Tieni entrambe</string>
     <string name="import_action_replace">Sostituisci</string>
     <string name="import_action_skip">Salta</string>
+
+    <!-- Impostazioni e unità di visualizzazione -->
+    <string name="menu_settings">Impostazioni</string>
+    <string name="weight_base_unit_hint">(base %1$s)</string>
+    <string name="settings_title">Impostazioni</string>
+    <string name="settings_section_sharing">Profilo di condivisione</string>
+    <string name="settings_shareable_name_label">Il tuo nome per la condivisione</string>
+    <string name="settings_shareable_name_placeholder">es. Il tuo nome</string>
+    <string name="settings_share_name_default_title">Includi il mio nome per impostazione predefinita</string>
+    <string name="settings_share_name_default_subtitle">Precompila il tuo nome quando condividi le ricette.</string>
+    <string name="settings_section_units">Unità di visualizzazione</string>
+    <string name="settings_units_display_only_note">Cambia solo la visualizzazione di ingredienti e temperature senza modificare le ricette salvate.</string>
+    <string name="settings_weight_unit_title">Unità ingredienti</string>
+    <string name="unit_grams_option">Grammi (g)</string>
+    <string name="unit_volume_option">Tazze / cucchiai / cucchiaini</string>
+    <string name="settings_volume_approx_note">Volume approssimativo basato sulla densità degli ingredienti; il peso esatto in grammi rimane visibile.</string>
+    <string name="settings_ambient_temp_title">Temperatura impasto e ambiente</string>
+    <string name="settings_ambient_temp_subtitle">Si applica a temperature ambiente, acqua, impasto e frigo (sotto 100°C / 212°F).</string>
+    <string name="settings_oven_temp_title">Temperatura forno</string>
+    <string name="settings_oven_temp_subtitle">Si applica alle temperature di cottura in forno (100°C / 212°F e oltre).</string>
+    <string name="unit_temp_as_written">Come scritto</string>
+    <string name="unit_temp_celsius">°C</string>
+    <string name="unit_temp_fahrenheit">°F</string>
 </resources>

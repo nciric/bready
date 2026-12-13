@@ -60,12 +60,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import androidx.core.os.ConfigurationCompat
 import org.kaziprst.bready.R
+import org.kaziprst.bready.data.settings.AppSettings
+import org.kaziprst.bready.domain.AndroidIcuUnitRenderer
+import org.kaziprst.bready.domain.LocaleUnitRenderer
+import org.kaziprst.bready.domain.UnitFormatter
 import org.kaziprst.bready.ui.components.BreadyOverflowMenu
+import java.util.Locale
 
 private enum class RecipeListMode {
     BROWSE,
@@ -93,10 +100,20 @@ fun RecipeListScreen(
     onDeleteRecipe: (Long) -> Unit,
     onReorderRecipes: (List<Long>) -> Unit,
     onShareSelectedRecipes: (List<Long>) -> Unit,
+    onOpenSettings: () -> Unit,
     onExportJson: () -> Unit,
     onImportJson: () -> Unit,
+    appSettings: AppSettings = AppSettings(),
     modifier: Modifier = Modifier
 ) {
+    val configuration = LocalConfiguration.current
+    val activeLocale = remember(configuration) {
+        ConfigurationCompat.getLocales(configuration)[0] ?: Locale.getDefault()
+    }
+    val unitRenderer: LocaleUnitRenderer = remember(activeLocale) {
+        AndroidIcuUnitRenderer(activeLocale)
+    }
+
     var pendingDelete by remember { mutableStateOf<RecipeSummaryUiModel?>(null) }
     var mode by remember { mutableStateOf(RecipeListMode.BROWSE) }
     var reorderItems by remember { mutableStateOf<List<RecipeSummaryUiModel>>(emptyList()) }
@@ -262,6 +279,7 @@ fun RecipeListScreen(
                                 }
                             }
                             BreadyOverflowMenu(
+                                onOpenSettings = onOpenSettings,
                                 onExportJson = onExportJson,
                                 onImportJson = onImportJson
                             )
@@ -442,6 +460,8 @@ fun RecipeListScreen(
                         val copiedName = stringResource(R.string.recipe_copy_name_format, recipe.name)
                         RecipeSummaryCard(
                             recipe = recipe,
+                            appSettings = appSettings,
+                            unitRenderer = unitRenderer,
                             onClick = { onRecipeClick(recipe.id) },
                             onCloneClick = { onCloneRecipe(recipe.id, copiedName) },
                             onDeleteClick = { pendingDelete = recipe }
@@ -652,10 +672,25 @@ private fun ReorderRecipeRow(
 @Composable
 private fun RecipeSummaryCard(
     recipe: RecipeSummaryUiModel,
+    appSettings: AppSettings,
+    unitRenderer: LocaleUnitRenderer,
     onClick: () -> Unit,
     onCloneClick: () -> Unit,
     onDeleteClick: () -> Unit
 ) {
+    val displayedNotes = remember(
+        recipe.notes,
+        appSettings.ambientTempUnit,
+        appSettings.ovenTempUnit,
+        unitRenderer
+    ) {
+        UnitFormatter.formatTemperatureText(
+            rawText = recipe.notes,
+            ambientTempUnit = appSettings.ambientTempUnit,
+            ovenTempUnit = appSettings.ovenTempUnit,
+            renderer = unitRenderer
+        )
+    }
     ElevatedCard(
         modifier = Modifier
             .fillMaxWidth()
@@ -703,10 +738,10 @@ private fun RecipeSummaryCard(
                 }
             }
 
-            if (recipe.notes.isNotBlank()) {
+            if (displayedNotes.isNotBlank()) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = recipe.notes,
+                    text = displayedNotes,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,

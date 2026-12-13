@@ -167,4 +167,27 @@
     <string name="import_action_keep_both">Garder les deux</string>
     <string name="import_action_replace">Remplacer</string>
     <string name="import_action_skip">Ignorer</string>
+
+    <!-- Paramètres et unités d'affichage -->
+    <string name="menu_settings">Paramètres</string>
+    <string name="weight_base_unit_hint">(base %1$s)</string>
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_section_sharing">Profil de partage</string>
+    <string name="settings_shareable_name_label">Votre nom de partage</string>
+    <string name="settings_shareable_name_placeholder">ex. Votre nom</string>
+    <string name="settings_share_name_default_title">Inclure mon nom par défaut</string>
+    <string name="settings_share_name_default_subtitle">Pré-remplit votre nom lorsque vous partagez des recettes.</string>
+    <string name="settings_section_units">Unités d\'affichage</string>
+    <string name="settings_units_display_only_note">Modifie l\'affichage des ingrédients et températures sans altérer les recettes enregistrées.</string>
+    <string name="settings_weight_unit_title">Unités des ingrédients</string>
+    <string name="unit_grams_option">Grammes (g)</string>
+    <string name="unit_volume_option">Tasses / c. à s. / c. à c.</string>
+    <string name="settings_volume_approx_note">Volume culinaire approximatif selon la densité des ingrédients ; le poids exact en grammes reste affiché.</string>
+    <string name="settings_ambient_temp_title">Température pâte et pièce</string>
+    <string name="settings_ambient_temp_subtitle">S\'applique aux températures ambiante, d\'eau, de pâte et de réfrigérateur (sous 100°C / 212°F).</string>
+    <string name="settings_oven_temp_title">Température du four</string>
+    <string name="settings_oven_temp_subtitle">S\'applique aux températures de cuisson au four (100°C / 212°F et plus).</string>
+    <string name="unit_temp_as_written">Tel qu\'écrit</string>
+    <string name="unit_temp_celsius">°C</string>
+    <string name="unit_temp_fahrenheit">°F</string>
 </resources>
