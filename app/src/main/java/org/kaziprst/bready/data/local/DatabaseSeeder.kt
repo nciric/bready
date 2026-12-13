@@ -54,6 +54,7 @@ object DatabaseSeeder {
         }
 
         val existingNames = loadExistingRecipeNames(db)
+        var nextSortOrder = loadMaxSortOrder(db) + 1
         val now = System.currentTimeMillis()
 
         db.beginTransaction()
@@ -64,7 +65,8 @@ object DatabaseSeeder {
                     insertSeedEntry(
                         db = db,
                         entry = entry,
-                        timestamp = now - index * 1000L
+                        timestamp = now - index * 1000L,
+                        sortOrder = nextSortOrder++
                     )
                     existingNames.add(normalizedName)
                 }
@@ -84,6 +86,12 @@ object DatabaseSeeder {
         }
     }
 
+    private fun loadMaxSortOrder(db: SupportSQLiteDatabase): Int {
+        db.query("SELECT COALESCE(MAX(sortOrder), -1) FROM recipes").use { cursor ->
+            return if (cursor.moveToFirst()) cursor.getInt(0) else -1
+        }
+    }
+
     private fun loadExistingRecipeNames(db: SupportSQLiteDatabase): MutableSet<String> {
         val names = mutableSetOf<String>()
         db.query("SELECT name FROM recipes").use { cursor ->
@@ -100,7 +108,8 @@ object DatabaseSeeder {
     private fun insertSeedEntry(
         db: SupportSQLiteDatabase,
         entry: SeedRecipeEntry,
-        timestamp: Long
+        timestamp: Long,
+        sortOrder: Int
     ) {
         val details = entry.recipeWithDetails
         val recipeValues = ContentValues().apply {
@@ -108,6 +117,7 @@ object DatabaseSeeder {
             put("notes", details.recipe.notes)
             put("createdAt", timestamp)
             put("updatedAt", timestamp)
+            put("sortOrder", sortOrder)
         }
         val recipeId = db.insert("recipes", SQLiteDatabase.CONFLICT_REPLACE, recipeValues)
 

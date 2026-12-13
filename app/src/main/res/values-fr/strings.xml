@@ -14,9 +14,13 @@
     <string name="action_delete">Supprimer</string>
     <string name="action_edit">Modifier</string>
     <string name="action_clone">Cloner la recette</string>
+    <string name="action_done">Terminé</string>
+    <string name="action_reorder_recipes">Réorganiser les recettes</string>
+    <string name="action_drag_to_reorder">Glisser pour réorganiser</string>
 
     <!-- Liste des recettes -->
     <string name="recipe_list_title">Recettes de pain</string>
+    <string name="recipe_reorder_title">Réorganiser les recettes</string>
     <string name="recipe_list_empty_title">Aucune recette pour l\'instant</string>
     <string name="recipe_list_empty_subtitle">Appuyez sur + pour créer votre première formule de pain ou levain.</string>
     <string name="action_new_recipe">Nouvelle recette</string>

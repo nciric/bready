@@ -14,9 +14,13 @@
     <string name="action_delete">Elimina</string>
     <string name="action_edit">Modifica</string>
     <string name="action_clone">Clona ricetta</string>
+    <string name="action_done">Fatto</string>
+    <string name="action_reorder_recipes">Riordina ricette</string>
+    <string name="action_drag_to_reorder">Trascina per riordinare</string>
 
     <!-- Lista ricette -->
     <string name="recipe_list_title">Ricette di pane</string>
+    <string name="recipe_reorder_title">Riordina ricette</string>
     <string name="recipe_list_empty_title">Nessuna ricetta ancora</string>
     <string name="recipe_list_empty_subtitle">Tocca + per creare la tua prima ricetta di lievito madre o pane.</string>
     <string name="action_new_recipe">Nuova ricetta</string>

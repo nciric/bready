@@ -11,7 +11,7 @@ This document is the source of truth for **Bready**. Keep it updated whenever fe
 
 ## 2. Data Model (Room) & Seeding
 Package: `org.kaziprst.bready.data.local`
-- **`Recipe`**: `id`, `name`, `notes`, `createdAt`, `updatedAt`.
+- **`Recipe`**: `id`, `name`, `notes`, `createdAt`, `updatedAt`, `sortOrder` (`Int`, default `0`, added in Room schema v2 via `MIGRATION_1_2` which backfills existing rows in their prior `updatedAt DESC, id DESC` order).
 - **`Ingredient`**: `id`, `recipeId` (FK -> `Recipe.id`, `ON DELETE CASCADE`, indexed), `name`, `weightGrams` (`Double`), `isFlour` (`Boolean`).
 - **`ScheduleStep`**: `id`, `recipeId` (FK -> `Recipe.id`, `ON DELETE CASCADE`, indexed), `stepOrder` (`Int`), `stageName`, `plannedDurationMinutes` (`Int`, `0` = untimed), `notes`.
 - **Schema History:** Exported to `app/schemas/` via KSP (`room.schemaLocation`). Any schema change requires a proper Room `Migration` or explicit destructive-fallback decision.
@@ -38,6 +38,10 @@ Package: `org.kaziprst.bready.data.local`
   - Includes **Reset to 1x** and **Save Scaled as New Recipe**.
 - **Recipe Cloning (`RecipeRepository.cloneRecipe`):**
   - Copies recipe, ingredients, and ordered steps as `[Original Name] (Copy)` and navigates directly into `RecipeEdit` so flour ratios can be adjusted with live Baker's % updates.
+- **Persistent Recipe Reordering (`RecipeListScreen`, `RecipeDao.updateRecipeOrder`):**
+  - Recipes display in `ORDER BY sortOrder ASC, updatedAt DESC, id DESC`.
+  - Top bar **Reorder** button enters compact title-only **Reorder Mode** (hides notes/badges/Clone/Delete/FAB), supporting both drag-handle drag-and-drop and up/down arrow buttons.
+  - Changes persist immediately to Room via atomic `updateRecipeOrder` without altering `updatedAt`; editing a recipe preserves its `sortOrder`, newly created/cloned recipes appear at the top (`minSortOrder - 1`), and JSON export/import preserves order.
 - **Global Bake Timer (`TimerState`, `TimerPreferences`, `TimerViewModel`):**
   - Single global timer (not coupled to individual recipe steps).
   - Persists timestamps (`startTimeMillis`, `targetEndTimeMillis`, `plannedDurationMinutes`, `totalAddedMinutes`) in `SharedPreferences` so background time survives process death.

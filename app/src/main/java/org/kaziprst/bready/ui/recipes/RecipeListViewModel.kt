@@ -50,6 +50,13 @@ class RecipeListViewModel(
         }
     }
 
+    fun reorderRecipes(orderedRecipeIds: List<Long>) {
+        if (orderedRecipeIds.size < 2) return
+        viewModelScope.launch {
+            repository.updateRecipeOrder(orderedRecipeIds)
+        }
+    }
+
     fun cloneRecipe(
         recipeId: Long,
         copiedName: String,

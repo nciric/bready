@@ -1,6 +1,8 @@
 package org.kaziprst.bready.ui.recipes
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,11 +18,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.BakeryDining
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.DragHandle
+import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -37,18 +45,34 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import org.kaziprst.bready.R
 import org.kaziprst.bready.ui.components.BreadyOverflowMenu
+
+internal fun <T> moveItemInList(items: List<T>, fromIndex: Int, toIndex: Int): List<T> {
+    if (fromIndex == toIndex || fromIndex !in items.indices || toIndex !in items.indices) {
+        return items
+    }
+    val mutable = items.toMutableList()
+    val moved = mutable.removeAt(fromIndex)
+    mutable.add(toIndex, moved)
+    return mutable
+}
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -58,35 +82,101 @@ fun RecipeListScreen(
     onCreateRecipe: () -> Unit,
     onCloneRecipe: (Long, String) -> Unit,
     onDeleteRecipe: (Long) -> Unit,
+    onReorderRecipes: (List<Long>) -> Unit,
     onExportJson: () -> Unit,
     onImportJson: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var pendingDelete by remember { mutableStateOf<RecipeSummaryUiModel?>(null) }
+    var isReordering by remember { mutableStateOf(false) }
+    var reorderItems by remember { mutableStateOf<List<RecipeSummaryUiModel>>(emptyList()) }
+    var draggedId by remember { mutableStateOf<Long?>(null) }
+    var dragOffsetY by remember { mutableFloatStateOf(0f) }
+
+    LaunchedEffect(isReordering, uiState.recipes) {
+        if (isReordering) {
+            if (uiState.recipes.size < 2) {
+                isReordering = false
+                draggedId = null
+                dragOffsetY = 0f
+            } else if (draggedId == null) {
+                val currentIds = reorderItems.map { it.id }.toSet()
+                val latestIds = uiState.recipes.map { it.id }.toSet()
+                if (reorderItems.isEmpty() || currentIds != latestIds) {
+                    reorderItems = uiState.recipes
+                }
+            }
+        }
+    }
+
+    BackHandler(enabled = isReordering) {
+        if (reorderItems.size > 1) {
+            onReorderRecipes(reorderItems.map { it.id })
+        }
+        isReordering = false
+        draggedId = null
+        dragOffsetY = 0f
+    }
 
     Scaffold(
         modifier = modifier,
         containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.recipe_list_title)) },
+                title = {
+                    Text(
+                        stringResource(
+                            if (isReordering) R.string.recipe_reorder_title else R.string.recipe_list_title
+                        )
+                    )
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface
                 ),
                 actions = {
-                    BreadyOverflowMenu(
-                        onExportJson = onExportJson,
-                        onImportJson = onImportJson
-                    )
+                    if (isReordering) {
+                        TextButton(
+                            onClick = {
+                                if (reorderItems.size > 1) {
+                                    onReorderRecipes(reorderItems.map { it.id })
+                                }
+                                isReordering = false
+                                draggedId = null
+                                dragOffsetY = 0f
+                            }
+                        ) {
+                            Text(stringResource(R.string.action_done))
+                        }
+                    } else {
+                        if (uiState.recipes.size > 1) {
+                            IconButton(
+                                onClick = {
+                                    reorderItems = uiState.recipes
+                                    isReordering = true
+                                }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.SwapVert,
+                                    contentDescription = stringResource(R.string.action_reorder_recipes)
+                                )
+                            }
+                        }
+                        BreadyOverflowMenu(
+                            onExportJson = onExportJson,
+                            onImportJson = onImportJson
+                        )
+                    }
                 }
             )
         },
         floatingActionButton = {
-            ExtendedFloatingActionButton(
-                onClick = onCreateRecipe,
-                icon = { Icon(Icons.Default.Add, contentDescription = null) },
-                text = { Text(stringResource(R.string.action_new_recipe)) }
-            )
+            if (!isReordering) {
+                ExtendedFloatingActionButton(
+                    onClick = onCreateRecipe,
+                    icon = { Icon(Icons.Default.Add, contentDescription = null) },
+                    text = { Text(stringResource(R.string.action_new_recipe)) }
+                )
+            }
         }
     ) { innerPadding ->
         when {
@@ -127,6 +217,79 @@ fun RecipeListScreen(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                }
+            }
+
+            isReordering -> {
+                val listState = rememberLazyListState()
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding),
+                    contentPadding = PaddingValues(
+                        start = 16.dp,
+                        end = 16.dp,
+                        top = 12.dp,
+                        bottom = 24.dp
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    itemsIndexed(reorderItems, key = { _, item -> item.id }) { index, recipe ->
+                        val isDragged = draggedId == recipe.id
+                        ReorderRecipeRow(
+                            recipeId = recipe.id,
+                            title = recipe.name,
+                            canMoveUp = index > 0,
+                            canMoveDown = index < reorderItems.lastIndex,
+                            isDragged = isDragged,
+                            dragOffsetY = if (isDragged) dragOffsetY else 0f,
+                            modifier = if (isDragged) Modifier else Modifier.animateItem(),
+                            onMoveUp = {
+                                val updated = moveItemInList(reorderItems, index, index - 1)
+                                reorderItems = updated
+                                onReorderRecipes(updated.map { it.id })
+                            },
+                            onMoveDown = {
+                                val updated = moveItemInList(reorderItems, index, index + 1)
+                                reorderItems = updated
+                                onReorderRecipes(updated.map { it.id })
+                            },
+                            onDragStart = {
+                                draggedId = recipe.id
+                                dragOffsetY = 0f
+                            },
+                            onDragDelta = { deltaY ->
+                                dragOffsetY += deltaY
+                                val currentIndex = reorderItems.indexOfFirst { it.id == recipe.id }
+                                if (currentIndex != -1) {
+                                    val visibleItems = listState.layoutInfo.visibleItemsInfo
+                                    val currentInfo = visibleItems.firstOrNull { it.key == recipe.id }
+                                    if (currentInfo != null) {
+                                        val draggedCenter = currentInfo.offset + currentInfo.size / 2f + dragOffsetY
+                                        val targetInfo = visibleItems.firstOrNull { info ->
+                                            info.key != recipe.id &&
+                                                draggedCenter >= info.offset &&
+                                                draggedCenter <= info.offset + info.size
+                                        }
+                                        if (targetInfo != null) {
+                                            val targetIndex = reorderItems.indexOfFirst { it.id == targetInfo.key }
+                                            if (targetIndex != -1 && targetIndex != currentIndex) {
+                                                val offsetDiff = targetInfo.offset - currentInfo.offset
+                                                reorderItems = moveItemInList(reorderItems, currentIndex, targetIndex)
+                                                dragOffsetY -= offsetDiff
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            onDragEnd = {
+                                draggedId = null
+                                dragOffsetY = 0f
+                                onReorderRecipes(reorderItems.map { it.id })
+                            }
+                        )
+                    }
                 }
             }
 
@@ -181,6 +344,115 @@ fun RecipeListScreen(
                 }
             }
         )
+    }
+}
+
+@Composable
+private fun ReorderRecipeRow(
+    recipeId: Long,
+    title: String,
+    canMoveUp: Boolean,
+    canMoveDown: Boolean,
+    isDragged: Boolean,
+    dragOffsetY: Float,
+    onMoveUp: () -> Unit,
+    onMoveDown: () -> Unit,
+    onDragStart: () -> Unit,
+    onDragDelta: (Float) -> Unit,
+    onDragEnd: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val latestOnDragStart by rememberUpdatedState(onDragStart)
+    val latestOnDragDelta by rememberUpdatedState(onDragDelta)
+    val latestOnDragEnd by rememberUpdatedState(onDragEnd)
+
+    ElevatedCard(
+        modifier = modifier
+            .fillMaxWidth()
+            .zIndex(if (isDragged) 1f else 0f)
+            .graphicsLayer {
+                translationY = dragOffsetY
+                if (isDragged) {
+                    scaleX = 1.02f
+                    scaleY = 1.02f
+                }
+            },
+        colors = CardDefaults.elevatedCardColors(
+            containerColor = if (isDragged) {
+                MaterialTheme.colorScheme.primaryContainer
+            } else {
+                MaterialTheme.colorScheme.surface
+            }
+        ),
+        elevation = CardDefaults.elevatedCardElevation(
+            defaultElevation = if (isDragged) 8.dp else 2.dp
+        )
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 4.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .pointerInput(recipeId) {
+                        detectDragGestures(
+                            onDragStart = { latestOnDragStart() },
+                            onDragEnd = { latestOnDragEnd() },
+                            onDragCancel = { latestOnDragEnd() },
+                            onDrag = { change, dragAmount ->
+                                change.consume()
+                                latestOnDragDelta(dragAmount.y)
+                            }
+                        )
+                    },
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.DragHandle,
+                    contentDescription = stringResource(R.string.action_drag_to_reorder),
+                    tint = if (isDragged) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    }
+                )
+            }
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = if (isDragged) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                },
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 4.dp)
+            )
+            IconButton(
+                onClick = onMoveUp,
+                enabled = canMoveUp
+            ) {
+                Icon(
+                    imageVector = Icons.Default.ArrowUpward,
+                    contentDescription = stringResource(R.string.action_move_up)
+                )
+            }
+            IconButton(
+                onClick = onMoveDown,
+                enabled = canMoveDown
+            ) {
+                Icon(
+                    imageVector = Icons.Default.ArrowDownward,
+                    contentDescription = stringResource(R.string.action_move_down)
+                )
+            }
+        }
     }
 }
 

@@ -14,9 +14,13 @@
     <string name="action_delete">Löschen</string>
     <string name="action_edit">Bearbeiten</string>
     <string name="action_clone">Rezept klonen</string>
+    <string name="action_done">Fertig</string>
+    <string name="action_reorder_recipes">Rezepte sortieren</string>
+    <string name="action_drag_to_reorder">Zum Sortieren ziehen</string>
 
     <!-- Rezeptliste -->
     <string name="recipe_list_title">Brotrezepte</string>
+    <string name="recipe_reorder_title">Rezepte sortieren</string>
     <string name="recipe_list_empty_title">Noch keine Rezepte</string>
     <string name="recipe_list_empty_subtitle">Tippe auf +, um dein erstes Sauerteig- oder Brotrezept zu erstellen.</string>
     <string name="action_new_recipe">Neues Rezept</string>

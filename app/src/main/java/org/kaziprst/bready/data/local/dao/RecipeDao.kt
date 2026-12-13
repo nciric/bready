@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.Flow
 interface RecipeDao {
 
     @Transaction
-    @Query("SELECT * FROM recipes ORDER BY updatedAt DESC, id DESC")
+    @Query("SELECT * FROM recipes ORDER BY sortOrder ASC, updatedAt DESC, id DESC")
     fun observeAllRecipesWithDetails(): Flow<List<RecipeWithDetails>>
 
     @Transaction
@@ -28,14 +28,38 @@ interface RecipeDao {
     suspend fun getRecipeWithDetails(recipeId: Long): RecipeWithDetails?
 
     @Transaction
-    @Query("SELECT * FROM recipes ORDER BY id ASC")
+    @Query("SELECT * FROM recipes ORDER BY sortOrder ASC, updatedAt DESC, id DESC")
     suspend fun getAllRecipesWithDetails(): List<RecipeWithDetails>
+
+    @Query("SELECT MIN(sortOrder) FROM recipes")
+    suspend fun getMinSortOrder(): Int?
+
+    @Query("SELECT MAX(sortOrder) FROM recipes")
+    suspend fun getMaxSortOrder(): Int?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertRecipe(recipe: Recipe): Long
 
     @Update
     suspend fun updateRecipe(recipe: Recipe)
+
+    @Query("UPDATE recipes SET name = :name, notes = :notes, updatedAt = :updatedAt WHERE id = :recipeId")
+    suspend fun updateRecipeMetadata(
+        recipeId: Long,
+        name: String,
+        notes: String,
+        updatedAt: Long
+    )
+
+    @Query("UPDATE recipes SET sortOrder = :sortOrder WHERE id = :recipeId")
+    suspend fun updateRecipeSortOrder(recipeId: Long, sortOrder: Int)
+
+    @Transaction
+    suspend fun updateRecipeOrder(orderedRecipeIds: List<Long>) {
+        orderedRecipeIds.forEachIndexed { index, recipeId ->
+            updateRecipeSortOrder(recipeId = recipeId, sortOrder = index)
+        }
+    }
 
     @Query("DELETE FROM recipes WHERE id = :recipeId")
     suspend fun deleteRecipeById(recipeId: Long)
@@ -66,14 +90,21 @@ interface RecipeDao {
     ): Long {
         val now = System.currentTimeMillis()
         val recipeId = if (recipe.id == 0L) {
+            val nextTopSortOrder = (getMinSortOrder() ?: 1) - 1
             insertRecipe(
                 recipe.copy(
                     createdAt = if (recipe.createdAt > 0L) recipe.createdAt else now,
-                    updatedAt = now
+                    updatedAt = now,
+                    sortOrder = nextTopSortOrder
                 )
             )
         } else {
-            updateRecipe(recipe.copy(updatedAt = now))
+            updateRecipeMetadata(
+                recipeId = recipe.id,
+                name = recipe.name,
+                notes = recipe.notes,
+                updatedAt = now
+            )
             deleteIngredientsForRecipe(recipe.id)
             deleteScheduleStepsForRecipe(recipe.id)
             recipe.id
@@ -104,12 +135,14 @@ interface RecipeDao {
     suspend fun importRecipes(items: List<RecipeWithDetails>): List<Long> {
         val insertedIds = mutableListOf<Long>()
         val now = System.currentTimeMillis()
+        var nextSortOrder = (getMaxSortOrder() ?: -1) + 1
         for (item in items) {
             val recipeId = insertRecipe(
                 item.recipe.copy(
                     id = 0L,
                     createdAt = if (item.recipe.createdAt > 0L) item.recipe.createdAt else now,
-                    updatedAt = if (item.recipe.updatedAt > 0L) item.recipe.updatedAt else now
+                    updatedAt = if (item.recipe.updatedAt > 0L) item.recipe.updatedAt else now,
+                    sortOrder = nextSortOrder++
                 )
             )
             if (item.ingredients.isNotEmpty()) {

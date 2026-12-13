@@ -19,8 +19,9 @@ Bready is free, contains no ads or trackers, and stores all recipes and bake log
   - Scale any recipe by target dough weight or quick presets (`0.5x`, `1x`, `1.5x`, `2x`) without modifying the saved formula.
   - Rounds scaled weights to `0.1 g` under `20 g` (for salt/starter/yeast) and to the nearest whole gram at `20 g` and above.
   - Includes **Reset to 1x** and **Save Scaled as New Recipe**.
-- **Recipe Cloning & Live Formula Editor**
+- **Recipe Cloning, Reordering & Live Formula Editor**
   - Clone any recipe into `[Name] (Copy)` and open directly in edit mode to tweak flour ratios while watching baker's percentages update live.
+  - Toggle compact title-only **Reorder Mode** from the top bar to arrange recipes via drag-and-drop or up/down arrows, persisted across app launches.
 - **Timestamp-Based Smart Stage Timer**
   - One-tap **Start Timer** from any schedule step, or start a standalone custom timer.
   - Persists `stageStartTimeMillis`, `targetEndTimeMillis`, and `totalAddedMinutes` so timing stays accurate across backgrounding and app restarts.

@@ -14,9 +14,13 @@
     <string name="action_delete">Обриши</string>
     <string name="action_edit">Измени</string>
     <string name="action_clone">Дуплирај рецепт</string>
+    <string name="action_done">Готово</string>
+    <string name="action_reorder_recipes">Промени редослед рецепата</string>
+    <string name="action_drag_to_reorder">Превуци за промену редоследа</string>
 
     <!-- Листа рецепата -->
     <string name="recipe_list_title">Рецепти за хлеб</string>
+    <string name="recipe_reorder_title">Редослед рецепата</string>
     <string name="recipe_list_empty_title">Још нема рецепата</string>
     <string name="recipe_list_empty_subtitle">Додирните + да направите свој први рецепт за кисело тесто или хлеб.</string>
     <string name="action_new_recipe">Нови рецепт</string>

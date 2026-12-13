@@ -235,6 +235,7 @@ fun BreadyApp(
                                 }
                             }
                         },
+                        onReorderRecipes = listViewModel::reorderRecipes,
                         onExportJson = {
                             exportLauncher.launch(resources.getString(R.string.export_default_filename))
                         },

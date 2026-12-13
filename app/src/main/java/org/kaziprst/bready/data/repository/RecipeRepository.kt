@@ -26,6 +26,7 @@ interface RecipeRepository {
         stepLogLine: String?
     )
     suspend fun importRecipes(items: List<RecipeWithDetails>): List<Long>
+    suspend fun updateRecipeOrder(orderedRecipeIds: List<Long>)
 }
 
 class OfflineRecipeRepository(
@@ -104,4 +105,8 @@ class OfflineRecipeRepository(
 
     override suspend fun importRecipes(items: List<RecipeWithDetails>): List<Long> =
         recipeDao.importRecipes(items)
+
+    override suspend fun updateRecipeOrder(orderedRecipeIds: List<Long>) {
+        recipeDao.updateRecipeOrder(orderedRecipeIds)
+    }
 }

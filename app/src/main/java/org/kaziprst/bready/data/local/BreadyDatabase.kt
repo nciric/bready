@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import org.kaziprst.bready.data.local.dao.RecipeDao
 import org.kaziprst.bready.data.local.entity.Ingredient
@@ -16,7 +17,7 @@ import org.kaziprst.bready.data.local.entity.ScheduleStep
         Ingredient::class,
         ScheduleStep::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 abstract class BreadyDatabase : RoomDatabase() {
@@ -25,6 +26,21 @@ abstract class BreadyDatabase : RoomDatabase() {
 
     companion object {
         private const val DATABASE_NAME = "bready.db"
+
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE recipes ADD COLUMN sortOrder INTEGER NOT NULL DEFAULT 0")
+                val orderedIds = mutableListOf<Long>()
+                db.query("SELECT id FROM recipes ORDER BY updatedAt DESC, id DESC").use { cursor ->
+                    while (cursor.moveToNext()) {
+                        orderedIds.add(cursor.getLong(0))
+                    }
+                }
+                orderedIds.forEachIndexed { index, id ->
+                    db.execSQL("UPDATE recipes SET sortOrder = ? WHERE id = ?", arrayOf<Any>(index, id))
+                }
+            }
+        }
 
         @Volatile
         private var INSTANCE: BreadyDatabase? = null
@@ -41,6 +57,7 @@ abstract class BreadyDatabase : RoomDatabase() {
                 BreadyDatabase::class.java,
                 DATABASE_NAME
             )
+                .addMigrations(MIGRATION_1_2)
                 .addCallback(object : Callback() {
                     override fun onCreate(db: SupportSQLiteDatabase) {
                         super.onCreate(db)

@@ -14,9 +14,13 @@
     <string name="action_delete">Delete</string>
     <string name="action_edit">Edit</string>
     <string name="action_clone">Clone Recipe</string>
+    <string name="action_done">Done</string>
+    <string name="action_reorder_recipes">Reorder Recipes</string>
+    <string name="action_drag_to_reorder">Drag to reorder</string>
 
     <!-- Recipe List -->
     <string name="recipe_list_title">Bread Recipes</string>
+    <string name="recipe_reorder_title">Reorder Recipes</string>
     <string name="recipe_list_empty_title">No recipes yet</string>
     <string name="recipe_list_empty_subtitle">Tap + to create your first sourdough or bread formula.</string>
     <string name="action_new_recipe">New Recipe</string>

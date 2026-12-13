@@ -14,9 +14,13 @@
     <string name="action_delete">Șterge</string>
     <string name="action_edit">Editează</string>
     <string name="action_clone">Clonează rețeta</string>
+    <string name="action_done">Gata</string>
+    <string name="action_reorder_recipes">Reordonează rețetele</string>
+    <string name="action_drag_to_reorder">Trage pentru a reordona</string>
 
     <!-- Lista de rețete -->
     <string name="recipe_list_title">Rețete de pâine</string>
+    <string name="recipe_reorder_title">Reordonează rețetele</string>
     <string name="recipe_list_empty_title">Nicio rețetă încă</string>
     <string name="recipe_list_empty_subtitle">Atinge + pentru a crea prima ta formulă de pâine sau maia.</string>
     <string name="action_new_recipe">Rețetă nouă</string>
