@@ -26,6 +26,10 @@ interface RecipeRepository {
         stepLogLine: String?
     )
     suspend fun importRecipes(items: List<RecipeWithDetails>): List<Long>
+    suspend fun applyImportOperations(
+        inserts: List<RecipeWithDetails>,
+        replacements: List<Pair<Long, RecipeWithDetails>>
+    ): Int
     suspend fun updateRecipeOrder(orderedRecipeIds: List<Long>)
 }
 
@@ -64,7 +68,8 @@ class OfflineRecipeRepository(
                 name = copiedName,
                 notes = source.recipe.notes,
                 createdAt = now,
-                updatedAt = now
+                updatedAt = now,
+                sharedBy = source.recipe.sharedBy
             ),
             ingredients = source.ingredients.map { it.copy(id = 0L, recipeId = 0L) },
             steps = source.orderedSteps.map { it.copy(id = 0L, recipeId = 0L) }
@@ -105,6 +110,11 @@ class OfflineRecipeRepository(
 
     override suspend fun importRecipes(items: List<RecipeWithDetails>): List<Long> =
         recipeDao.importRecipes(items)
+
+    override suspend fun applyImportOperations(
+        inserts: List<RecipeWithDetails>,
+        replacements: List<Pair<Long, RecipeWithDetails>>
+    ): Int = recipeDao.applyImportOperations(inserts, replacements)
 
     override suspend fun updateRecipeOrder(orderedRecipeIds: List<Long>) {
         recipeDao.updateRecipeOrder(orderedRecipeIds)

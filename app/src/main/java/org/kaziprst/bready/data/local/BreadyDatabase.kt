@@ -17,7 +17,7 @@ import org.kaziprst.bready.data.local.entity.ScheduleStep
         Ingredient::class,
         ScheduleStep::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 abstract class BreadyDatabase : RoomDatabase() {
@@ -42,6 +42,12 @@ abstract class BreadyDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE recipes ADD COLUMN sharedBy TEXT")
+            }
+        }
+
         @Volatile
         private var INSTANCE: BreadyDatabase? = null
 
@@ -57,7 +63,7 @@ abstract class BreadyDatabase : RoomDatabase() {
                 BreadyDatabase::class.java,
                 DATABASE_NAME
             )
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .addCallback(object : Callback() {
                     override fun onCreate(db: SupportSQLiteDatabase) {
                         super.onCreate(db)

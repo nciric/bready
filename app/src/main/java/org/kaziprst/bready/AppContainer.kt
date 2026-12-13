@@ -1,6 +1,7 @@
 package org.kaziprst.bready
 
 import android.content.Context
+import org.kaziprst.bready.data.backup.SharePreferences
 import org.kaziprst.bready.data.local.BreadyDatabase
 import org.kaziprst.bready.data.repository.OfflineRecipeRepository
 import org.kaziprst.bready.data.repository.RecipeRepository
@@ -24,5 +25,9 @@ class AppContainer(context: Context) {
 
     val timerAlarmScheduler: TimerAlarmScheduler by lazy {
         TimerAlarmScheduler(appContext)
+    }
+
+    val sharePreferences: SharePreferences by lazy {
+        SharePreferences(appContext)
     }
 }

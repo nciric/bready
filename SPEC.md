@@ -11,7 +11,7 @@ This document is the source of truth for **Bready**. Keep it updated whenever fe
 
 ## 2. Data Model (Room) & Seeding
 Package: `org.kaziprst.bready.data.local`
-- **`Recipe`**: `id`, `name`, `notes`, `createdAt`, `updatedAt`, `sortOrder` (`Int`, default `0`, added in Room schema v2 via `MIGRATION_1_2` which backfills existing rows in their prior `updatedAt DESC, id DESC` order).
+- **`Recipe`**: `id`, `name`, `notes`, `createdAt`, `updatedAt`, `sortOrder` (`Int`, default `0`, added in Room schema v2 via `MIGRATION_1_2` which backfills existing rows in their prior `updatedAt DESC, id DESC` order), `sharedBy` (`String?`, nullable, added in Room schema v3 via `MIGRATION_2_3` to persist optional recipe attribution).
 - **`Ingredient`**: `id`, `recipeId` (FK -> `Recipe.id`, `ON DELETE CASCADE`, indexed), `name`, `weightGrams` (`Double`), `isFlour` (`Boolean`).
 - **`ScheduleStep`**: `id`, `recipeId` (FK -> `Recipe.id`, `ON DELETE CASCADE`, indexed), `stepOrder` (`Int`), `stageName`, `plannedDurationMinutes` (`Int`, `0` = untimed), `notes`.
 - **Schema History:** Exported to `app/schemas/` via KSP (`room.schemaLocation`). Any schema change requires a proper Room `Migration` or explicit destructive-fallback decision.
@@ -49,9 +49,18 @@ Package: `org.kaziprst.bready.data.local`
   - Quick-add buttons (`+5m`, `+15m`, `+30m`, `+1h`) push `targetEndTimeMillis` forward and reschedule `AlarmManager` without resetting elapsed time.
   - **Reset** restarts countdown from `now` with `plannedDurationMinutes` and clears `totalAddedMinutes`; **Stop** clears the active timer.
   - `TimerAlarmScheduler` uses exact alarms when allowed (`canScheduleExactAlarms()`) with graceful fallback to `setAndAllowWhileIdle`.
-- **Backup & Restore:**
+- **Backup, Sharing & Format Compatibility:**
   - `android:allowBackup="true"` with `backup_rules.xml` and `data_extraction_rules.xml`.
   - JSON export/import via Storage Access Framework (`CreateDocument` / `OpenDocument`) and `RecipeBackupSerializer` (`kotlinx.serialization.json`).
+  - **Offline Peer Sharing (`.bready` files & Plain Text):**
+    - Single-recipe share from `RecipeDetailScreen` (`.bready` file or formatted plain text) and multi-recipe selection share from `RecipeListScreen` (compact title-only checkbox mode) via `FileProvider` (`cacheDir/shared/`) and Android's Share Sheet (`ACTION_SEND`) — zero network permissions.
+    - Optional local sender name saved in `SharedPreferences` (`bready_share_prefs`), attached as `sharedBy` on exported payloads and persisted on imported `Recipe.sharedBy` (editable in `RecipeEditScreen`, displayed on cards and detail views).
+    - `MainActivity` registers `ACTION_VIEW` (`.bready`) and `ACTION_SEND` (`application/json`, `application/octet-stream`, `text/plain`) intent filters.
+  - **Collision Resolution (`RecipeImportResolver` + `ImportPreviewDialog`):**
+    - All incoming `.bready` shares and JSON imports route through an interactive preview classifying each recipe as `NEW`, `IDENTICAL_DUPLICATE` (default **Skip**), or `TITLE_CONFLICT` (default **Keep Both** with smart unique naming: `"Name (Sender)"` or `"Name (2)"`, plus **Replace** preserving `id`/`sortOrder`, or **Skip**).
+  - **Forward & Backward Format Compatibility:**
+    - Envelope carries `app = "bready"`, `version`, `minFormatVersion`, `appVersionName`, and `appVersionCode` with `ignoreUnknownKeys = true` and `coerceInputValues = true`.
+    - All future additive fields MUST be nullable or have defaults while keeping `minFormatVersion` unchanged so older app versions import newer files cleanly (showing a non-blocking newer-version notice). Only breaking changes bump `minFormatVersion`, which older versions detect upfront and report with a clear update prompt.
 
 ## 4. UI, Localization & Lint Rules
 - **Theme & Backdrop:** Material 3 warm bakery light/dark palette (`BreadyTheme`) with `WheatBackdrop` behind transparent `Scaffold` containers.

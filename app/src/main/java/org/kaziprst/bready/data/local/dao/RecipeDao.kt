@@ -43,12 +43,13 @@ interface RecipeDao {
     @Update
     suspend fun updateRecipe(recipe: Recipe)
 
-    @Query("UPDATE recipes SET name = :name, notes = :notes, updatedAt = :updatedAt WHERE id = :recipeId")
+    @Query("UPDATE recipes SET name = :name, notes = :notes, updatedAt = :updatedAt, sharedBy = :sharedBy WHERE id = :recipeId")
     suspend fun updateRecipeMetadata(
         recipeId: Long,
         name: String,
         notes: String,
-        updatedAt: Long
+        updatedAt: Long,
+        sharedBy: String?
     )
 
     @Query("UPDATE recipes SET sortOrder = :sortOrder WHERE id = :recipeId")
@@ -103,7 +104,8 @@ interface RecipeDao {
                 recipeId = recipe.id,
                 name = recipe.name,
                 notes = recipe.notes,
-                updatedAt = now
+                updatedAt = now,
+                sharedBy = recipe.sharedBy?.trim()?.takeIf { it.isNotEmpty() }
             )
             deleteIngredientsForRecipe(recipe.id)
             deleteScheduleStepsForRecipe(recipe.id)
@@ -160,5 +162,69 @@ interface RecipeDao {
             insertedIds.add(recipeId)
         }
         return insertedIds
+    }
+
+    @Transaction
+    suspend fun applyImportOperations(
+        inserts: List<RecipeWithDetails>,
+        replacements: List<Pair<Long, RecipeWithDetails>>
+    ): Int {
+        val now = System.currentTimeMillis()
+        var appliedCount = 0
+
+        for ((existingId, item) in replacements) {
+            updateRecipeMetadata(
+                recipeId = existingId,
+                name = item.recipe.name,
+                notes = item.recipe.notes,
+                updatedAt = now,
+                sharedBy = item.recipe.sharedBy?.trim()?.takeIf { it.isNotEmpty() }
+            )
+            deleteIngredientsForRecipe(existingId)
+            deleteScheduleStepsForRecipe(existingId)
+            if (item.ingredients.isNotEmpty()) {
+                insertIngredients(item.ingredients.map { it.copy(id = 0L, recipeId = existingId) })
+            }
+            if (item.scheduleSteps.isNotEmpty()) {
+                insertScheduleSteps(
+                    item.scheduleSteps
+                        .sortedBy { it.stepOrder }
+                        .mapIndexed { index, step ->
+                            step.copy(id = 0L, recipeId = existingId, stepOrder = index + 1)
+                        }
+                )
+            }
+            appliedCount++
+        }
+
+        if (inserts.isNotEmpty()) {
+            var nextSortOrder = (getMaxSortOrder() ?: -1) + 1
+            for (item in inserts) {
+                val recipeId = insertRecipe(
+                    item.recipe.copy(
+                        id = 0L,
+                        createdAt = if (item.recipe.createdAt > 0L) item.recipe.createdAt else now,
+                        updatedAt = if (item.recipe.updatedAt > 0L) item.recipe.updatedAt else now,
+                        sortOrder = nextSortOrder++,
+                        sharedBy = item.recipe.sharedBy?.trim()?.takeIf { it.isNotEmpty() }
+                    )
+                )
+                if (item.ingredients.isNotEmpty()) {
+                    insertIngredients(item.ingredients.map { it.copy(id = 0L, recipeId = recipeId) })
+                }
+                if (item.scheduleSteps.isNotEmpty()) {
+                    insertScheduleSteps(
+                        item.scheduleSteps
+                            .sortedBy { it.stepOrder }
+                            .mapIndexed { index, step ->
+                                step.copy(id = 0L, recipeId = recipeId, stepOrder = index + 1)
+                            }
+                    )
+                }
+                appliedCount++
+            }
+        }
+
+        return appliedCount
     }
 }

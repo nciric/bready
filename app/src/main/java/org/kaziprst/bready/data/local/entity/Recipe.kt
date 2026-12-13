@@ -13,5 +13,6 @@ data class Recipe(
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = System.currentTimeMillis(),
     @ColumnInfo(defaultValue = "0")
-    val sortOrder: Int = 0
+    val sortOrder: Int = 0,
+    val sharedBy: String? = null
 )

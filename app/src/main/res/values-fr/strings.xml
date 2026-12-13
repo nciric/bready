@@ -133,4 +133,38 @@
     <string name="import_success">%1$d recettes importées depuis JSON</string>
     <string name="import_error">Échec de l\'importation JSON : %1$s</string>
     <string name="import_empty_error">Le fichier JSON sélectionné ne contient aucune recette.</string>
+
+    <!-- Partage de recettes et résolution des conflits -->
+    <string name="action_share">Partager</string>
+    <string name="action_share_recipes">Partager des recettes</string>
+    <string name="action_select_all">Tout sélectionner</string>
+    <string name="action_clear_selection">Effacer</string>
+    <string name="action_share_bready_file">Partager le fichier .bready</string>
+    <string name="action_share_as_text">Partager en texte</string>
+    <string name="action_import_count">Importer (%1$d)</string>
+    <string name="recipe_share_select_title">Sélectionner (%1$d)</string>
+    <string name="label_shared_by">Partagée par %1$s</string>
+    <string name="field_shared_by_optional">Partagée par (optionnel)</string>
+    <string name="field_shared_by_placeholder">ex. Votre nom ou celui d\'un ami</string>
+    <string name="share_dialog_title_single">Partager la recette</string>
+    <string name="share_dialog_title_multi">Partager %1$d recettes</string>
+    <string name="share_dialog_subtitle">Les destinataires ayant Bready peuvent ouvrir directement le fichier .bready pour l\'importer.</string>
+    <string name="share_chooser_title">Partager des recettes Bready</string>
+    <string name="share_error">Échec du partage : %1$s</string>
+    <string name="import_preview_title_single">Importer la recette</string>
+    <string name="import_preview_title_multi">Importer %1$d recettes</string>
+    <string name="import_newer_version_notice">Créé avec une version plus récente de Bready — certains champs récents peuvent ne pas apparaître avant la mise à jour.</string>
+    <string name="import_newer_version_notice_named">Créé avec une version plus récente de Bready (v%1$s) — certains champs récents peuvent ne pas apparaître avant la mise à jour.</string>
+    <string name="import_unsupported_version">Ce fichier nécessite une version plus récente de Bready. Veuillez mettre à jour l\'application.</string>
+    <string name="import_unsupported_version_named">Ce fichier nécessite une version plus récente de Bready (v%1$s). Veuillez mettre à jour l\'application.</string>
+    <string name="import_batch_keep_all">Tout garder en copies</string>
+    <string name="import_batch_skip_conflicts">Ignorer les conflits</string>
+    <string name="import_status_new">Nouvelle recette</string>
+    <string name="import_status_identical">Déjà présente (identique)</string>
+    <string name="import_status_conflict">Une autre recette portant ce nom existe déjà</string>
+    <string name="import_renamed_preview">Sera enregistrée sous : %1$s</string>
+    <string name="import_action_import">Importer</string>
+    <string name="import_action_keep_both">Garder les deux</string>
+    <string name="import_action_replace">Remplacer</string>
+    <string name="import_action_skip">Ignorer</string>
 </resources>

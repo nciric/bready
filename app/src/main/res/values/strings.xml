@@ -133,4 +133,38 @@
     <string name="import_success">Imported %1$d recipes from JSON</string>
     <string name="import_error">Failed to import JSON: %1$s</string>
     <string name="import_empty_error">The selected JSON file contains no recipes.</string>
+
+    <!-- Recipe Sharing & Conflict Resolution -->
+    <string name="action_share">Share</string>
+    <string name="action_share_recipes">Share Recipes</string>
+    <string name="action_select_all">Select All</string>
+    <string name="action_clear_selection">Clear</string>
+    <string name="action_share_bready_file">Share .bready File</string>
+    <string name="action_share_as_text">Share as Readable Text</string>
+    <string name="action_import_count">Import (%1$d)</string>
+    <string name="recipe_share_select_title">Select Recipes (%1$d)</string>
+    <string name="label_shared_by">Shared by %1$s</string>
+    <string name="field_shared_by_optional">Shared by (optional)</string>
+    <string name="field_shared_by_placeholder">e.g. Your name or friend\'s name</string>
+    <string name="share_dialog_title_single">Share Recipe</string>
+    <string name="share_dialog_title_multi">Share %1$d Recipes</string>
+    <string name="share_dialog_subtitle">Recipients with Bready can open the .bready file directly to import your recipes.</string>
+    <string name="share_chooser_title">Share Bready Recipes</string>
+    <string name="share_error">Failed to share recipes: %1$s</string>
+    <string name="import_preview_title_single">Import Recipe</string>
+    <string name="import_preview_title_multi">Import %1$d Recipes</string>
+    <string name="import_newer_version_notice">Created with a newer version of Bready — some newer fields may not be shown until you update.</string>
+    <string name="import_newer_version_notice_named">Created with a newer version of Bready (v%1$s) — some newer fields may not be shown until you update.</string>
+    <string name="import_unsupported_version">This recipe file requires a newer version of Bready. Please update the app to import it.</string>
+    <string name="import_unsupported_version_named">This recipe file requires a newer version of Bready (v%1$s). Please update the app to import it.</string>
+    <string name="import_batch_keep_all">Keep all as copies</string>
+    <string name="import_batch_skip_conflicts">Skip conflicts</string>
+    <string name="import_status_new">New recipe</string>
+    <string name="import_status_identical">Already in library (identical)</string>
+    <string name="import_status_conflict">A different recipe with this name already exists</string>
+    <string name="import_renamed_preview">Will save as: %1$s</string>
+    <string name="import_action_import">Import</string>
+    <string name="import_action_keep_both">Keep Both</string>
+    <string name="import_action_replace">Replace</string>
+    <string name="import_action_skip">Skip</string>
 </resources>

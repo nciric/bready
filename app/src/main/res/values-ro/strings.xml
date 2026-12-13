@@ -133,4 +133,38 @@
     <string name="import_success">Importate %1$d rețete din JSON</string>
     <string name="import_error">Eroare la importul JSON: %1$s</string>
     <string name="import_empty_error">Fișierul JSON selectat nu conține rețete.</string>
+
+    <!-- Partajare rețete și rezolvare conflicte -->
+    <string name="action_share">Partajează</string>
+    <string name="action_share_recipes">Partajează rețete</string>
+    <string name="action_select_all">Selectează tot</string>
+    <string name="action_clear_selection">Șterge</string>
+    <string name="action_share_bready_file">Partajează fișier .bready</string>
+    <string name="action_share_as_text">Partajează ca text</string>
+    <string name="action_import_count">Importă (%1$d)</string>
+    <string name="recipe_share_select_title">Selectează rețete (%1$d)</string>
+    <string name="label_shared_by">Partajată de %1$s</string>
+    <string name="field_shared_by_optional">Partajată de (opțional)</string>
+    <string name="field_shared_by_placeholder">ex. Numele tău sau al unui prieten</string>
+    <string name="share_dialog_title_single">Partajează rețeta</string>
+    <string name="share_dialog_title_multi">Partajează %1$d rețete</string>
+    <string name="share_dialog_subtitle">Destinatarii care au Bready pot deschide direct fișierul .bready pentru a importa rețetele.</string>
+    <string name="share_chooser_title">Partajează rețete Bready</string>
+    <string name="share_error">Partajarea rețetelor a eșuat: %1$s</string>
+    <string name="import_preview_title_single">Importă rețeta</string>
+    <string name="import_preview_title_multi">Importă %1$d rețete</string>
+    <string name="import_newer_version_notice">Creat cu o versiune mai nouă de Bready — unele câmpuri noi pot lipsi până la actualizare.</string>
+    <string name="import_newer_version_notice_named">Creat cu o versiune mai nouă de Bready (v%1$s) — unele câmpuri noi pot lipsi până la actualizare.</string>
+    <string name="import_unsupported_version">Acest fișier necesită o versiune mai nouă de Bready. Actualizează aplicația pentru import.</string>
+    <string name="import_unsupported_version_named">Acest fișier necesită o versiune mai nouă de Bready (v%1$s). Actualizează aplicația pentru import.</string>
+    <string name="import_batch_keep_all">Păstrează toate ca copii</string>
+    <string name="import_batch_skip_conflicts">Sari peste conflicte</string>
+    <string name="import_status_new">Rețetă nouă</string>
+    <string name="import_status_identical">Deja în bibliotecă (identică)</string>
+    <string name="import_status_conflict">Există deja o rețetă diferită cu acest nume</string>
+    <string name="import_renamed_preview">Se va salva ca: %1$s</string>
+    <string name="import_action_import">Importă</string>
+    <string name="import_action_keep_both">Păstrează ambele</string>
+    <string name="import_action_replace">Înlocuiește</string>
+    <string name="import_action_skip">Sari</string>
 </resources>

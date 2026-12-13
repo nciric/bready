@@ -57,6 +57,7 @@ fun RecipeEditScreen(
     onBack: () -> Unit,
     onNameChange: (String) -> Unit,
     onNotesChange: (String) -> Unit,
+    onSharedByChange: (String) -> Unit,
     onAddIngredient: () -> Unit,
     onUpdateIngredient: (Long, String?, String?, Boolean?) -> Unit,
     onRemoveIngredient: (Long) -> Unit,
@@ -157,6 +158,14 @@ fun RecipeEditScreen(
                         label = { Text(stringResource(R.string.field_recipe_notes)) },
                         minLines = 3,
                         maxLines = 6,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = uiState.sharedBy,
+                        onValueChange = onSharedByChange,
+                        label = { Text(stringResource(R.string.field_shared_by_optional)) },
+                        placeholder = { Text(stringResource(R.string.field_shared_by_placeholder)) },
+                        singleLine = true,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }

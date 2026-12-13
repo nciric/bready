@@ -42,6 +42,7 @@ data class RecipeEditUiState(
     val recipeId: Long? = null,
     val name: String = "",
     val notes: String = "",
+    val sharedBy: String = "",
     val ingredients: List<EditableIngredient> = emptyList(),
     val steps: List<EditableScheduleStep> = emptyList(),
     val totalFlourWeight: Double = 0.0,
@@ -106,6 +107,7 @@ class RecipeEditViewModel(
                         recipeId = loaded.recipe.id,
                         name = loaded.recipe.name,
                         notes = loaded.recipe.notes,
+                        sharedBy = loaded.recipe.sharedBy.orEmpty(),
                         ingredients = loaded.ingredients.map { ing ->
                             EditableIngredient(
                                 localKey = nextLocalKey(),
@@ -135,6 +137,10 @@ class RecipeEditViewModel(
 
     fun updateNotes(notes: String) {
         _uiState.update { it.copy(notes = notes) }
+    }
+
+    fun updateSharedBy(sharedBy: String) {
+        _uiState.update { it.copy(sharedBy = sharedBy) }
     }
 
     fun addIngredient() {
@@ -279,7 +285,8 @@ class RecipeEditViewModel(
                     name = trimmedName,
                     notes = current.notes.trim(),
                     createdAt = if (originalCreatedAt > 0L) originalCreatedAt else now,
-                    updatedAt = now
+                    updatedAt = now,
+                    sharedBy = current.sharedBy.trim().takeIf { it.isNotEmpty() }
                 ),
                 ingredients = validIngredients,
                 steps = validSteps

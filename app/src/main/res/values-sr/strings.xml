@@ -133,4 +133,38 @@
     <string name="import_success">Увезено %1$d рецепата из JSON-а</string>
     <string name="import_error">Неуспешан увоз JSON-а: %1$s</string>
     <string name="import_empty_error">Изабрана JSON датотека не садржи рецепте.</string>
+
+    <!-- Дељење рецепата и решавање сукоба -->
+    <string name="action_share">Подели</string>
+    <string name="action_share_recipes">Подели рецепте</string>
+    <string name="action_select_all">Изабери све</string>
+    <string name="action_clear_selection">Очисти</string>
+    <string name="action_share_bready_file">Подели .bready датотеку</string>
+    <string name="action_share_as_text">Подели као текст</string>
+    <string name="action_import_count">Увези (%1$d)</string>
+    <string name="recipe_share_select_title">Изабери рецепте (%1$d)</string>
+    <string name="label_shared_by">Поделио/ла: %1$s</string>
+    <string name="field_shared_by_optional">Поделио/ла (опционо)</string>
+    <string name="field_shared_by_placeholder">нпр. Ваше име или име пријатеља</string>
+    <string name="share_dialog_title_single">Подели рецепт</string>
+    <string name="share_dialog_title_multi">Подели %1$d рецепата</string>
+    <string name="share_dialog_subtitle">Корисници апликације Bready могу директно да отворе .bready датотеку и увезу рецепте.</string>
+    <string name="share_chooser_title">Подели Bready рецепте</string>
+    <string name="share_error">Неуспешно дељење рецепата: %1$s</string>
+    <string name="import_preview_title_single">Увези рецепт</string>
+    <string name="import_preview_title_multi">Увези %1$d рецепата</string>
+    <string name="import_newer_version_notice">Направљено у новијој верзији апликације Bready — нека новија поља можда неће бити приказана док не ажурирате апликацију.</string>
+    <string name="import_newer_version_notice_named">Направљено у новијој верзији апликације Bready (v%1$s) — нека новија поља можда неће бити приказана док не ажурирате апликацију.</string>
+    <string name="import_unsupported_version">Ова датотека захтева новију верзију апликације Bready. Ажурирајте апликацију да бисте је увезли.</string>
+    <string name="import_unsupported_version_named">Ова датотека захтева новију верзију апликације Bready (v%1$s). Ажурирајте апликацију да бисте је увезли.</string>
+    <string name="import_batch_keep_all">Сачувај све као копије</string>
+    <string name="import_batch_skip_conflicts">Прескочи сукобе</string>
+    <string name="import_status_new">Нови рецепт</string>
+    <string name="import_status_identical">Већ постоји (идентичан)</string>
+    <string name="import_status_conflict">Другачији рецепт са овим називом већ постоји</string>
+    <string name="import_renamed_preview">Сачуваће се као: %1$s</string>
+    <string name="import_action_import">Увези</string>
+    <string name="import_action_keep_both">Сачувај оба</string>
+    <string name="import_action_replace">Замени</string>
+    <string name="import_action_skip">Прескочи</string>
 </resources>

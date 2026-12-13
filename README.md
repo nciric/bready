@@ -27,8 +27,11 @@ Bready is free, contains no ads or trackers, and stores all recipes and bake log
   - Persists `stageStartTimeMillis`, `targetEndTimeMillis`, and `totalAddedMinutes` so timing stays accurate across backgrounding and app restarts.
   - Displays both **Time Remaining** (or overtime) and **Total Elapsed Time**, with `+15m` / `+30m` quick-add buttons and **Finish & Log Stage** to record actual durations into your recipe and step notes.
   - Schedules `AlarmManager` notifications (with graceful fallback when exact alarms are restricted).
-- **Backup & Restore**
-  - Android Auto Backup (`android:allowBackup="true"`) plus manual **Export Recipes (JSON)** and **Import Recipes (JSON)** via Android's Storage Access Framework (`CreateDocument` / `OpenDocument`).
+- **Offline Sharing, Attribution & Backup/Restore**
+  - Share a single recipe (`.bready` file or formatted plain text) or select multiple recipes at once to share via WhatsApp, Messages, Email, or Quick Share — completely offline.
+  - Optional **"Shared by"** attribution is saved with imported recipes and displayed on recipe cards and details.
+  - Incoming `.bready` shares and JSON imports open an interactive preview that detects identical duplicates and title conflicts (**Keep Both** with smart renaming, **Replace**, or **Skip**), with forward/backward format version checks across app versions.
+  - Android Auto Backup (`android:allowBackup="true"`) plus manual **Export Recipes (JSON)** and **Import Recipes (JSON)** via Storage Access Framework.
 - **Localized Strings**
   - Externalized resources for English (`en`), Serbian Cyrillic (`sr`), Romanian (`ro`), German (`de`), French (`fr`), and Italian (`it`), integrated with Android system per-app language settings (`locales_config.xml`).
 

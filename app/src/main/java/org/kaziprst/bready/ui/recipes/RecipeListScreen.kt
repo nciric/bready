@@ -25,12 +25,15 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.BakeryDining
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.DragHandle
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -64,6 +67,12 @@ import androidx.compose.ui.zIndex
 import org.kaziprst.bready.R
 import org.kaziprst.bready.ui.components.BreadyOverflowMenu
 
+private enum class RecipeListMode {
+    BROWSE,
+    REORDER,
+    SHARE_SELECT
+}
+
 internal fun <T> moveItemInList(items: List<T>, fromIndex: Int, toIndex: Int): List<T> {
     if (fromIndex == toIndex || fromIndex !in items.indices || toIndex !in items.indices) {
         return items
@@ -83,39 +92,56 @@ fun RecipeListScreen(
     onCloneRecipe: (Long, String) -> Unit,
     onDeleteRecipe: (Long) -> Unit,
     onReorderRecipes: (List<Long>) -> Unit,
+    onShareSelectedRecipes: (List<Long>) -> Unit,
     onExportJson: () -> Unit,
     onImportJson: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var pendingDelete by remember { mutableStateOf<RecipeSummaryUiModel?>(null) }
-    var isReordering by remember { mutableStateOf(false) }
+    var mode by remember { mutableStateOf(RecipeListMode.BROWSE) }
     var reorderItems by remember { mutableStateOf<List<RecipeSummaryUiModel>>(emptyList()) }
     var draggedId by remember { mutableStateOf<Long?>(null) }
     var dragOffsetY by remember { mutableFloatStateOf(0f) }
+    var selectedShareIds by remember { mutableStateOf<Set<Long>>(emptySet()) }
 
-    LaunchedEffect(isReordering, uiState.recipes) {
-        if (isReordering) {
-            if (uiState.recipes.size < 2) {
-                isReordering = false
-                draggedId = null
-                dragOffsetY = 0f
-            } else if (draggedId == null) {
-                val currentIds = reorderItems.map { it.id }.toSet()
-                val latestIds = uiState.recipes.map { it.id }.toSet()
-                if (reorderItems.isEmpty() || currentIds != latestIds) {
-                    reorderItems = uiState.recipes
+    LaunchedEffect(mode, uiState.recipes) {
+        when (mode) {
+            RecipeListMode.REORDER -> {
+                if (uiState.recipes.size < 2) {
+                    mode = RecipeListMode.BROWSE
+                    draggedId = null
+                    dragOffsetY = 0f
+                } else if (draggedId == null) {
+                    val currentIds = reorderItems.map { it.id }.toSet()
+                    val latestIds = uiState.recipes.map { it.id }.toSet()
+                    if (reorderItems.isEmpty() || currentIds != latestIds) {
+                        reorderItems = uiState.recipes
+                    }
                 }
             }
+
+            RecipeListMode.SHARE_SELECT -> {
+                if (uiState.recipes.isEmpty()) {
+                    mode = RecipeListMode.BROWSE
+                    selectedShareIds = emptySet()
+                } else {
+                    val validIds = uiState.recipes.map { it.id }.toSet()
+                    selectedShareIds = selectedShareIds.intersect(validIds)
+                }
+            }
+
+            RecipeListMode.BROWSE -> Unit
         }
     }
 
-    BackHandler(enabled = isReordering) {
-        if (reorderItems.size > 1) {
+    BackHandler(enabled = mode != RecipeListMode.BROWSE) {
+        if (mode == RecipeListMode.REORDER && reorderItems.size > 1) {
             onReorderRecipes(reorderItems.map { it.id })
         }
-        isReordering = false
+        mode = RecipeListMode.BROWSE
         draggedId = null
         dragOffsetY = 0f
+        selectedShareIds = emptySet()
     }
 
     Scaffold(
@@ -124,53 +150,128 @@ fun RecipeListScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
-                        stringResource(
-                            if (isReordering) R.string.recipe_reorder_title else R.string.recipe_list_title
+                    val titleText = when (mode) {
+                        RecipeListMode.BROWSE -> stringResource(R.string.recipe_list_title)
+                        RecipeListMode.REORDER -> stringResource(R.string.recipe_reorder_title)
+                        RecipeListMode.SHARE_SELECT -> stringResource(
+                            R.string.recipe_share_select_title,
+                            selectedShareIds.size
                         )
+                    }
+                    Text(
+                        text = titleText,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
+                },
+                navigationIcon = {
+                    if (mode == RecipeListMode.SHARE_SELECT) {
+                        IconButton(
+                            onClick = {
+                                mode = RecipeListMode.BROWSE
+                                selectedShareIds = emptySet()
+                            }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = stringResource(R.string.action_cancel)
+                            )
+                        }
+                    }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface
                 ),
                 actions = {
-                    if (isReordering) {
-                        TextButton(
-                            onClick = {
-                                if (reorderItems.size > 1) {
-                                    onReorderRecipes(reorderItems.map { it.id })
-                                }
-                                isReordering = false
-                                draggedId = null
-                                dragOffsetY = 0f
-                            }
-                        ) {
-                            Text(stringResource(R.string.action_done))
-                        }
-                    } else {
-                        if (uiState.recipes.size > 1) {
-                            IconButton(
+                    when (mode) {
+                        RecipeListMode.REORDER -> {
+                            TextButton(
                                 onClick = {
-                                    reorderItems = uiState.recipes
-                                    isReordering = true
+                                    if (reorderItems.size > 1) {
+                                        onReorderRecipes(reorderItems.map { it.id })
+                                    }
+                                    mode = RecipeListMode.BROWSE
+                                    draggedId = null
+                                    dragOffsetY = 0f
                                 }
                             ) {
-                                Icon(
-                                    imageVector = Icons.Default.SwapVert,
-                                    contentDescription = stringResource(R.string.action_reorder_recipes)
-                                )
+                                Text(stringResource(R.string.action_done))
                             }
                         }
-                        BreadyOverflowMenu(
-                            onExportJson = onExportJson,
-                            onImportJson = onImportJson
-                        )
+
+                        RecipeListMode.SHARE_SELECT -> {
+                            val allSelected = uiState.recipes.isNotEmpty() &&
+                                selectedShareIds.size == uiState.recipes.size
+                            TextButton(
+                                onClick = {
+                                    selectedShareIds = if (allSelected) {
+                                        emptySet()
+                                    } else {
+                                        uiState.recipes.map { it.id }.toSet()
+                                    }
+                                }
+                            ) {
+                                Text(
+                                    stringResource(
+                                        if (allSelected) R.string.action_clear_selection else R.string.action_select_all
+                                    )
+                                )
+                            }
+                            TextButton(
+                                onClick = {
+                                    val orderedSelection = uiState.recipes
+                                        .map { it.id }
+                                        .filter { it in selectedShareIds }
+                                    if (orderedSelection.isNotEmpty()) {
+                                        onShareSelectedRecipes(orderedSelection)
+                                        mode = RecipeListMode.BROWSE
+                                        selectedShareIds = emptySet()
+                                    }
+                                },
+                                enabled = selectedShareIds.isNotEmpty()
+                            ) {
+                                Text(stringResource(R.string.action_share))
+                            }
+                        }
+
+                        RecipeListMode.BROWSE -> {
+                            if (uiState.recipes.isNotEmpty()) {
+                                IconButton(
+                                    onClick = {
+                                        selectedShareIds = emptySet()
+                                        mode = RecipeListMode.SHARE_SELECT
+                                    }
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Share,
+                                        contentDescription = stringResource(R.string.action_share_recipes)
+                                    )
+                                }
+                            }
+                            if (uiState.recipes.size > 1) {
+                                IconButton(
+                                    onClick = {
+                                        reorderItems = uiState.recipes
+                                        mode = RecipeListMode.REORDER
+                                    }
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.SwapVert,
+                                        contentDescription = stringResource(R.string.action_reorder_recipes)
+                                    )
+                                }
+                            }
+                            BreadyOverflowMenu(
+                                onExportJson = onExportJson,
+                                onImportJson = onImportJson
+                            )
+                        }
                     }
                 }
             )
         },
         floatingActionButton = {
-            if (!isReordering) {
+            if (mode == RecipeListMode.BROWSE) {
                 ExtendedFloatingActionButton(
                     onClick = onCreateRecipe,
                     icon = { Icon(Icons.Default.Add, contentDescription = null) },
@@ -220,7 +321,7 @@ fun RecipeListScreen(
                 }
             }
 
-            isReordering -> {
+            mode == RecipeListMode.REORDER -> {
                 val listState = rememberLazyListState()
                 LazyColumn(
                     state = listState,
@@ -293,6 +394,37 @@ fun RecipeListScreen(
                 }
             }
 
+            mode == RecipeListMode.SHARE_SELECT -> {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding),
+                    contentPadding = PaddingValues(
+                        start = 16.dp,
+                        end = 16.dp,
+                        top = 12.dp,
+                        bottom = 24.dp
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(uiState.recipes, key = { it.id }) { recipe ->
+                        val isSelected = recipe.id in selectedShareIds
+                        ShareSelectRecipeRow(
+                            title = recipe.name,
+                            sharedBy = recipe.sharedBy,
+                            selected = isSelected,
+                            onToggle = {
+                                selectedShareIds = if (isSelected) {
+                                    selectedShareIds - recipe.id
+                                } else {
+                                    selectedShareIds + recipe.id
+                                }
+                            }
+                        )
+                    }
+                }
+            }
+
             else -> {
                 LazyColumn(
                     modifier = Modifier
@@ -344,6 +476,67 @@ fun RecipeListScreen(
                 }
             }
         )
+    }
+}
+
+@Composable
+private fun ShareSelectRecipeRow(
+    title: String,
+    sharedBy: String?,
+    selected: Boolean,
+    onToggle: () -> Unit
+) {
+    ElevatedCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onToggle),
+        colors = CardDefaults.elevatedCardColors(
+            containerColor = if (selected) {
+                MaterialTheme.colorScheme.primaryContainer
+            } else {
+                MaterialTheme.colorScheme.surface
+            }
+        )
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Checkbox(
+                checked = selected,
+                onCheckedChange = { onToggle() }
+            )
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 6.dp)
+            ) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = if (selected) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    },
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                if (!sharedBy.isNullOrBlank()) {
+                    Text(
+                        text = stringResource(R.string.label_shared_by, sharedBy),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (selected) {
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.primary
+                        }
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -477,12 +670,21 @@ private fun RecipeSummaryCard(
                 verticalAlignment = Alignment.Top,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(
-                    text = recipe.name,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f)
-                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = recipe.name,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    if (!recipe.sharedBy.isNullOrBlank()) {
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = stringResource(R.string.label_shared_by, recipe.sharedBy),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
                 Row {
                     IconButton(onClick = onCloneClick) {
                         Icon(

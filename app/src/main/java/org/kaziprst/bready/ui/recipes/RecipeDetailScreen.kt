@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.SaveAs
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -69,6 +70,7 @@ fun RecipeDetailScreen(
     uiState: RecipeDetailUiState,
     onBack: () -> Unit,
     onEditClick: (Long) -> Unit,
+    onShareClick: (org.kaziprst.bready.data.local.entity.RecipeWithDetails) -> Unit,
     onCloneClick: (String) -> Unit,
     onDeleteConfirm: () -> Unit,
     onTargetWeightChange: (String) -> Unit,
@@ -115,6 +117,12 @@ fun RecipeDetailScreen(
                             R.string.recipe_copy_name_format,
                             recipeDetails.recipe.name
                         )
+                        IconButton(onClick = { onShareClick(recipeDetails) }) {
+                            Icon(
+                                imageVector = Icons.Default.Share,
+                                contentDescription = stringResource(R.string.action_share)
+                            )
+                        }
                         IconButton(onClick = { onEditClick(recipeDetails.recipe.id) }) {
                             Icon(
                                 imageVector = Icons.Default.Edit,
@@ -178,10 +186,24 @@ fun RecipeDetailScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
-                                Text(
-                                    text = stringResource(R.string.section_notes),
-                                    style = MaterialTheme.typography.titleMedium
-                                )
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                    itemVerticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.section_notes),
+                                        style = MaterialTheme.typography.titleMedium
+                                    )
+                                    val sharedBy = recipeDetails.recipe.sharedBy?.trim()
+                                    if (!sharedBy.isNullOrEmpty()) {
+                                        Text(
+                                            text = stringResource(R.string.label_shared_by, sharedBy),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                }
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
                                     text = recipeDetails.recipe.notes.ifBlank {
